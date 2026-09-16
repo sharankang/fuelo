@@ -98,12 +98,19 @@ class _OwnMealsTab extends ConsumerWidget {
 
   Future<void> _delete(BuildContext context, WidgetRef ref, SavedMeal meal) async {
     final messenger = ScaffoldMessenger.of(context);
+    final confirmed = await confirmAction(
+      context,
+      title: 'Delete this recipe?',
+      message: '${meal.title} and its steps will be removed. This cannot be undone.',
+      confirmLabel: 'Delete',
+    );
+    if (!confirmed) return;
     try {
       await ref.read(apiClientProvider).deleteMeal(meal.id);
       ref.invalidate(ownMealsProvider);
-      messenger.showSnackBar(SnackBar(content: Text('Deleted ${meal.title}')));
+      showInfoSnackVia(messenger, 'Deleted ${meal.title}');
     } on ApiException catch (error) {
-      messenger.showSnackBar(SnackBar(content: Text(error.message)));
+      showErrorSnackVia(messenger, error.message);
     }
   }
 
@@ -147,9 +154,9 @@ class _OwnMealFormState extends ConsumerState<_OwnMealForm> {
           .saveOwnMeal(_title.text.trim(), _steps.text.trim());
       ref.invalidate(ownMealsProvider);
       navigator.pop();
-      messenger.showSnackBar(const SnackBar(content: Text('Recipe saved to My Meals')));
+      showInfoSnackVia(messenger, 'Recipe saved to My Meals');
     } on ApiException catch (error) {
-      messenger.showSnackBar(SnackBar(content: Text(error.message)));
+      showErrorSnackVia(messenger, error.message);
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -243,13 +250,20 @@ class _SavedTab extends ConsumerWidget {
                   tooltip: 'Remove',
                   onPressed: () async {
                     final messenger = ScaffoldMessenger.of(context);
+                    final confirmed = await confirmAction(
+                      context,
+                      title: 'Remove this dish?',
+                      message: '${meal.title} will be removed from Saved '
+                          'Recommendations. You can save it again from Recommend.',
+                      confirmLabel: 'Remove',
+                    );
+                    if (!confirmed) return;
                     try {
                       await ref.read(apiClientProvider).deleteMeal(meal.id);
                       ref.invalidate(savedRecommendationsProvider);
-                      messenger.showSnackBar(
-                          SnackBar(content: Text('Removed ${meal.title}')));
+                      showInfoSnackVia(messenger, 'Removed ${meal.title}');
                     } on ApiException catch (error) {
-                      messenger.showSnackBar(SnackBar(content: Text(error.message)));
+                      showErrorSnackVia(messenger, error.message);
                     }
                   },
                 ),

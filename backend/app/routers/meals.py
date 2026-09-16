@@ -66,7 +66,7 @@ def save_meal(
     else:
         recipe = db.get(Recipe, body.recipe_id)
         if recipe is None:
-            raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Unknown recipe")
+            raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="That recipe no longer exists.")
         # The title is copied from the recipe so the list renders without a join.
         meal = SavedMeal(
             user_id=user.id, kind=body.kind, title=recipe.name, recipe_id=recipe.id, steps=None
@@ -85,7 +85,7 @@ def delete_meal(
         select(SavedMeal).where(SavedMeal.id == meal_id, SavedMeal.user_id == user.id)
     )
     if meal is None:
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Unknown saved meal")
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="That saved meal no longer exists.")
     db.delete(meal)
     db.commit()
 
@@ -99,13 +99,13 @@ def _snapshot_for(db: Session, body: LogIn) -> tuple[str, NutritionValue, int | 
     if body.recipe_id is not None:
         recipe = db.get(Recipe, body.recipe_id)
         if recipe is None:
-            raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Unknown recipe")
+            raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="That recipe no longer exists.")
         _, per_serving = recipe_totals(recipe)
         return recipe.name, per_serving, recipe.id, None
 
     meal = db.get(SavedMeal, body.saved_meal_id)
     if meal is None:
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Unknown saved meal")
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="That saved meal no longer exists.")
     if meal.recipe_id is not None:
         recipe = db.get(Recipe, meal.recipe_id)
         _, per_serving = recipe_totals(recipe)
@@ -168,11 +168,11 @@ def _window(period: str, from_: date | None, to: date | None) -> tuple[date, dat
     if from_ is None or to is None:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
-            detail="a custom period needs both from and to",
+            detail="Choose both a start and an end date for a custom period.",
         )
     if from_ > to:
         raise HTTPException(
-            status_code=status.HTTP_400_BAD_REQUEST, detail="from must not be after to"
+            status_code=status.HTTP_400_BAD_REQUEST, detail="The start date must come before the end date."
         )
     return from_, to
 

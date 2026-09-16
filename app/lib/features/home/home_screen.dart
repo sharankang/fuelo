@@ -43,11 +43,16 @@ class HomeScreen extends ConsumerWidget {
           ),
           data: (envelope) {
             final targets = envelope.targets;
+            // A failed stats call used to fall through to zero, which looks
+            // exactly like a day with nothing logged. Track the failure so the
+            // card can say which it is.
             final intake = today.maybeWhen(
-              data: (stats) => _todayIntake(stats),
+              data: _todayIntake,
               orElse: () => NutritionValue.zero,
             );
+            final intakeFailed = today.hasError;
             return ListView(
+              physics: const AlwaysScrollableScrollPhysics(),
               padding: const EdgeInsets.all(16),
               children: [
                 if (targets == null)
@@ -57,13 +62,18 @@ class HomeScreen extends ConsumerWidget {
                     message: 'Add your profile to see your daily calorie and macro targets.',
                   )
                 else ...[
-                  _TargetCard(targets: targets, intake: intake),
+                  _TargetCard(
+                    targets: targets,
+                    intake: intake,
+                    intakeFailed: intakeFailed,
+                  ),
                   const SizedBox(height: 20),
                 ],
                 FilledButton.icon(
                   icon: const Icon(Icons.restaurant),
                   label: const Text('Recommend a meal'),
-                  onPressed: () => _goToRecommendTab(context),
+                  onPressed: () =>
+                      ref.read(selectedTabProvider.notifier).go(SelectedTab.recommend),
                 ),
                 const SizedBox(height: 12),
                 FilledButton.tonalIcon(
@@ -93,21 +103,21 @@ class HomeScreen extends ConsumerWidget {
     return NutritionValue.zero;
   }
 
-  void _goToRecommendTab(BuildContext context) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Open the Recommend tab below')),
-    );
-  }
 }
 
-class _TargetCard extends StatelessWidget {
-  const _TargetCard({required this.targets, required this.intake});
+class _TargetCard extends ConsumerWidget {
+  const _TargetCard({
+    required this.targets,
+    required this.intake,
+    required this.intakeFailed,
+  });
 
   final Targets targets;
   final NutritionValue intake;
+  final bool intakeFailed;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
     return Card(
       child: Padding(
@@ -117,6 +127,29 @@ class _TargetCard extends StatelessWidget {
           children: [
             Text('Today against your targets', style: theme.textTheme.titleMedium),
             const SizedBox(height: 16),
+            if (intakeFailed) ...[
+              // Say the intake is unknown rather than drawing empty bars, which
+              // would read as a confident zero.
+              Row(
+                children: [
+                  Icon(Icons.cloud_off, size: 18, color: theme.colorScheme.error),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Text(
+                      "Could not load today's meals, so the bars below show your "
+                      'targets only.',
+                      style: theme.textTheme.bodySmall
+                          ?.copyWith(color: theme.colorScheme.error),
+                    ),
+                  ),
+                  TextButton(
+                    onPressed: () => ref.invalidate(todayStatsProvider),
+                    child: const Text('Retry'),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 8),
+            ],
             _Bar(
               label: 'Calories',
               actual: intake.calories.toDouble(),
@@ -141,7 +174,7 @@ class _TargetCard extends StatelessWidget {
               target: targets.fatG.toDouble(),
               unit: 'g',
             ),
-            if (intake.calories == 0) ...[
+            if (intake.calories == 0 && !intakeFailed) ...[
               const SizedBox(height: 8),
               Text(
                 'Nothing logged yet today.',

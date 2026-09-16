@@ -101,8 +101,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
       if (widget.isOnboarding) {
         ref.read(authProvider.notifier).markProfileComplete();
       } else {
-        ScaffoldMessenger.of(context)
-            .showSnackBar(const SnackBar(content: Text('Profile saved')));
+        showInfoSnack(context, 'Profile saved');
       }
     } on ApiException catch (error) {
       if (mounted) setState(() => _error = error.message);
@@ -224,16 +223,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
               ),
               if (_error != null) ...[
                 const SizedBox(height: 16),
-                Container(
-                  padding: const EdgeInsets.all(12),
-                  decoration: BoxDecoration(
-                    color: Theme.of(context).colorScheme.errorContainer,
-                    borderRadius: BorderRadius.circular(8),
-                  ),
-                  child: Text(_error!,
-                      style: TextStyle(
-                          color: Theme.of(context).colorScheme.onErrorContainer)),
-                ),
+                ErrorBanner(message: _error!),
               ],
               const SizedBox(height: 24),
               FilledButton(

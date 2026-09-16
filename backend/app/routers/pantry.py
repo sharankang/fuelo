@@ -86,7 +86,7 @@ def set_ingredient_state(
     db: Session = Depends(get_db),
 ) -> IngredientState:
     if db.get(Ingredient, ingredient_id) is None:
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Unknown ingredient")
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="That ingredient is not in the catalog.")
     _set_state(db, UserPantry, UserPantry.ingredient_id, user.id, ingredient_id, body.state)
     return IngredientState(ingredient_id=ingredient_id, state=body.state)
 
@@ -99,7 +99,7 @@ def set_equipment_state(
     db: Session = Depends(get_db),
 ) -> EquipmentState:
     if db.get(Equipment, equipment_id) is None:
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Unknown equipment")
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="That equipment is not in the catalog.")
     _set_state(db, UserEquipment, UserEquipment.equipment_id, user.id, equipment_id, body.state)
     return EquipmentState(equipment_id=equipment_id, state=body.state)
 

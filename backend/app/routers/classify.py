@@ -80,11 +80,11 @@ async def classify(
     payload = await image.read()
     if not payload:
         raise HTTPException(
-            status_code=status.HTTP_400_BAD_REQUEST, detail="The image file is empty"
+            status_code=status.HTTP_400_BAD_REQUEST, detail="That photo came through empty. Take or choose another one."
         )
     if len(payload) > MAX_IMAGE_BYTES:
         raise HTTPException(
-            status_code=status.HTTP_400_BAD_REQUEST, detail="The image is too large"
+            status_code=status.HTTP_400_BAD_REQUEST, detail="That photo is too large. Try one under 10MB."
         )
 
     label, recipe_key, confidence = await _predict(
@@ -97,7 +97,7 @@ async def classify(
         # than inventing numbers for a dish that is not in the database.
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
-            detail=f"No recipe matches the predicted dish '{label}'",
+            detail=f"Fuelo recognised this as {label}, but that dish is not in the recipe list yet, so it cannot estimate its nutrition.",
         )
 
     _, per_serving = recipe_totals(recipe)

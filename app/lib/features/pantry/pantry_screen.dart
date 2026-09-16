@@ -139,8 +139,7 @@ Future<void> _write(
     await action();
   } on ApiException catch (error) {
     if (context.mounted) {
-      ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text(error.message)));
+      showErrorSnack(context, error.message);
     }
   }
 }
@@ -167,6 +166,17 @@ class _IngredientsTab extends ConsumerWidget {
             message: 'The ingredient catalog is empty. Seed the database and try again.',
           );
         }
+        // A failed pantry load must not fall through to "everything unset".
+        // A crossed allergen would render as not crossed, which is the one
+        // wrong state this screen must never show.
+        if (pantry.hasError) {
+          return ErrorView(
+            message: '${pantry.error}',
+            onRetry: () => ref.read(pantryProvider.notifier).reload(),
+          );
+        }
+        if (pantry.isLoading) return const LoadingView();
+
         final grouped = <String, List<CatalogItem>>{};
         for (final item in items) {
           grouped.putIfAbsent(item.category ?? 'other', () => []).add(item);
@@ -178,7 +188,13 @@ class _IngredientsTab extends ConsumerWidget {
           children: [
             const _Legend(),
             Expanded(
-              child: ListView.builder(
+              child: RefreshIndicator(
+                onRefresh: () async {
+                  ref.invalidate(ingredientCatalogProvider);
+                  await ref.read(pantryProvider.notifier).reload();
+                },
+                child: ListView.builder(
+                physics: const AlwaysScrollableScrollPhysics(),
                 itemCount: categories.length,
                 itemBuilder: (context, index) {
                   final category = categories[index];
@@ -200,6 +216,7 @@ class _IngredientsTab extends ConsumerWidget {
                     ],
                   );
                 },
+              ),
               ),
             ),
           ],
@@ -239,6 +256,14 @@ class _EquipmentTab extends ConsumerWidget {
         onRetry: () => ref.invalidate(equipmentCatalogProvider),
       ),
       data: (items) {
+        if (pantry.hasError) {
+          return ErrorView(
+            message: '${pantry.error}',
+            onRetry: () => ref.read(pantryProvider.notifier).reload(),
+          );
+        }
+        if (pantry.isLoading) return const LoadingView();
+
         final current = pantry.value ?? Pantry.empty;
         return Column(
           children: [

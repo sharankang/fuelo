@@ -120,11 +120,9 @@ class RecipeDetailScreen extends ConsumerWidget {
     try {
       await ref.read(apiClientProvider).saveRecommendation(detail.summary.id);
       ref.invalidate(savedRecommendationsProvider);
-      messenger.showSnackBar(
-        SnackBar(content: Text('${detail.summary.name} saved to Saved Recommendations')),
-      );
+      showInfoSnackVia(messenger, '${detail.summary.name} saved to Saved Recommendations');
     } on ApiException catch (error) {
-      messenger.showSnackBar(SnackBar(content: Text(error.message)));
+      showErrorSnackVia(messenger, error.message);
     }
   }
 
@@ -135,9 +133,9 @@ class RecipeDetailScreen extends ConsumerWidget {
       ref.invalidate(statsProvider);
       ref.invalidate(todayStatsProvider);
       ref.invalidate(recommendationsProvider);
-      messenger.showSnackBar(SnackBar(content: Text('Logged ${detail.summary.name}')));
+      showInfoSnackVia(messenger, 'Logged ${detail.summary.name}');
     } on ApiException catch (error) {
-      messenger.showSnackBar(SnackBar(content: Text(error.message)));
+      showErrorSnackVia(messenger, error.message);
     }
   }
 }

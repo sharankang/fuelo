@@ -21,7 +21,7 @@ def _normalise(email: str) -> str:
 def signup(body: Credentials, db: Session = Depends(get_db)) -> AuthResponse:
     email = _normalise(body.email)
     if db.scalar(select(User).where(User.email == email)) is not None:
-        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="Email already in use")
+        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="That email is already registered. Log in instead, or use a different address.")
     user = User(email=email, password_hash=hash_password(body.password))
     db.add(user)
     db.commit()
@@ -34,6 +34,6 @@ def login(body: Credentials, db: Session = Depends(get_db)) -> AuthResponse:
     user = db.scalar(select(User).where(User.email == _normalise(body.email)))
     if user is None or not verify_password(body.password, user.password_hash):
         raise HTTPException(
-            status_code=status.HTTP_401_UNAUTHORIZED, detail="Wrong email or password"
+            status_code=status.HTTP_401_UNAUTHORIZED, detail="That email and password do not match an account. Check both and try again."
         )
     return AuthResponse(token=create_access_token(user.id), user=UserOut.model_validate(user))

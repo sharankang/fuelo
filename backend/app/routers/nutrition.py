@@ -73,5 +73,5 @@ def build_detail(recipe: Recipe, match_ratio: float = 0.0) -> RecipeDetail:
 def read_recipe(recipe_id: int, db: Session = Depends(get_db)) -> RecipeDetail:
     recipe = db.get(Recipe, recipe_id)
     if recipe is None:
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Unknown recipe")
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="That recipe no longer exists.")
     return build_detail(recipe)

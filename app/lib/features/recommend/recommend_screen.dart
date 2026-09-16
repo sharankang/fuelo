@@ -39,6 +39,7 @@ class RecommendScreen extends ConsumerWidget {
           data: (result) {
             if (result.dishes.isEmpty) {
               return ListView(
+                physics: const AlwaysScrollableScrollPhysics(),
                 children: const [
                   SizedBox(height: 80),
                   EmptyView(
@@ -53,6 +54,7 @@ class RecommendScreen extends ConsumerWidget {
               );
             }
             return ListView.builder(
+              physics: const AlwaysScrollableScrollPhysics(),
               padding: const EdgeInsets.only(bottom: 16),
               itemCount: result.dishes.length + (result.gapFiller != null ? 1 : 0),
               itemBuilder: (context, index) {

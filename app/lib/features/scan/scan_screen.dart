@@ -34,6 +34,7 @@ class _ScanScreenState extends ConsumerState<ScanScreen> {
   bool _busy = false;
   String? _error;
   bool _permissionDenied = false;
+  bool _logging = false;
 
   Future<void> _pick(ImageSource source) async {
     setState(() {
@@ -66,11 +67,19 @@ class _ScanScreenState extends ConsumerState<ScanScreen> {
     setState(() {
       _image = File(picked!.path);
       _result = null;
-      _busy = true;
     });
+    await _classifyCurrent();
+  }
 
+  Future<void> _classifyCurrent() async {
+    final image = _image;
+    if (image == null) return;
+    setState(() {
+      _busy = true;
+      _error = null;
+    });
     try {
-      final result = await ref.read(apiClientProvider).classify(_image!);
+      final result = await ref.read(apiClientProvider).classify(image);
       if (mounted) setState(() => _result = result);
     } on ApiException catch (error) {
       if (mounted) setState(() => _error = error.message);
@@ -86,43 +95,27 @@ class _ScanScreenState extends ConsumerState<ScanScreen> {
 
     // Logging goes through the recipe the classifier matched, so the logged
     // numbers are the same grounded figures shown on the recipe screen.
-    final dishes = await ref.read(apiClientProvider).recommendations(limit: 100);
-    int? recipeId;
-    for (final dish in dishes.dishes) {
-      if (dish.key == result.recipeKey) recipeId = dish.id;
-    }
-    recipeId ??= await _findRecipeIdByKey(result.recipeKey);
-
-    if (recipeId == null) {
-      messenger.showSnackBar(
-        const SnackBar(content: Text('That dish is not in the recipe list, so it cannot be logged.')),
-      );
-      return;
-    }
+    setState(() => _logging = true);
     try {
+      final index = await ref.read(recipeIndexProvider.future);
+      final recipeId = result.recipeKey == null ? null : index[result.recipeKey];
+
+      if (recipeId == null) {
+        showErrorSnackVia(
+          messenger,
+          'That dish is not in the recipe list yet, so it cannot be logged.',
+        );
+        return;
+      }
       await ref.read(apiClientProvider).logRecipe(recipeId);
       ref.invalidate(statsProvider);
       ref.invalidate(todayStatsProvider);
-      messenger.showSnackBar(SnackBar(content: Text('Logged ${result.label}')));
+      showInfoSnackVia(messenger, 'Logged ${result.label}');
     } on ApiException catch (error) {
-      messenger.showSnackBar(SnackBar(content: Text(error.message)));
+      showErrorSnackVia(messenger, error.message);
+    } finally {
+      if (mounted) setState(() => _logging = false);
     }
-  }
-
-  /// The classified dish may not be in the current recommendation list, since
-  /// that list is filtered by the pantry. Fall back to scanning recipe ids.
-  Future<int?> _findRecipeIdByKey(String? key) async {
-    if (key == null) return null;
-    final api = ref.read(apiClientProvider);
-    for (var id = 1; id <= 80; id++) {
-      try {
-        final detail = await api.recipe(id);
-        if (detail.summary.key == key) return detail.summary.id;
-      } on ApiException {
-        continue;
-      }
-    }
-    return null;
   }
 
   @override
@@ -192,7 +185,11 @@ class _ScanScreenState extends ConsumerState<ScanScreen> {
           ],
           if (_error != null) ...[
             const SizedBox(height: 20),
-            ErrorView(message: _error!),
+            ErrorView(
+              message: _error!,
+              // Retry the same photo rather than making the user pick it again.
+              onRetry: _image == null ? null : _classifyCurrent,
+            ),
           ],
           if (_result != null && !_busy) ...[
             const SizedBox(height: 24),
@@ -227,9 +224,12 @@ class _ScanScreenState extends ConsumerState<ScanScreen> {
             ),
             const SizedBox(height: 20),
             FilledButton.icon(
-              icon: const Icon(Icons.add_circle_outline),
-              label: const Text('Log this estimate'),
-              onPressed: _log,
+              icon: _logging
+                  ? const SizedBox(
+                      height: 18, width: 18, child: CircularProgressIndicator(strokeWidth: 2))
+                  : const Icon(Icons.add_circle_outline),
+              label: Text(_logging ? 'Logging' : 'Log this estimate'),
+              onPressed: _logging ? null : _log,
             ),
           ],
           if (_image == null && !_busy && _result == null && _error == null) ...[

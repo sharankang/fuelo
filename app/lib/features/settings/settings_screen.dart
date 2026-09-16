@@ -44,7 +44,16 @@ class SettingsScreen extends ConsumerWidget {
           ListTile(
             leading: const Icon(Icons.logout),
             title: const Text('Sign out'),
-            onTap: () => ref.read(authProvider.notifier).signOut(),
+            onTap: () async {
+              final confirmed = await confirmAction(
+                context,
+                title: 'Sign out?',
+                message: 'Your profile, pantry and meals stay on the server and '
+                    'will be here when you log back in.',
+                confirmLabel: 'Sign out',
+              );
+              if (confirmed) ref.read(authProvider.notifier).signOut();
+            },
           ),
           const Divider(height: 1),
           Padding(
@@ -156,7 +165,7 @@ class _ExclusionsScreen extends ConsumerWidget {
     try {
       await action();
     } on ApiException catch (error) {
-      messenger.showSnackBar(SnackBar(content: Text(error.message)));
+      showErrorSnackVia(messenger, error.message);
     }
   }
 }

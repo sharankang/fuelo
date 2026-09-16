@@ -194,3 +194,63 @@ final statsProvider = FutureProvider<Stats>(
 final todayStatsProvider = FutureProvider<Stats>(
   (ref) => ref.watch(apiClientProvider).stats('week'),
 );
+
+/// Which shell tab is showing. Lives here rather than in HomeShell's State so a
+/// screen can send the user to another tab, which is what Home's "Recommend a
+/// meal" button needs to do.
+class SelectedTab extends Notifier<int> {
+  static const home = 0;
+  static const pantry = 1;
+  static const recommend = 2;
+  static const meals = 3;
+  static const stats = 4;
+
+  @override
+  int build() => home;
+
+  void go(int index) => state = index;
+}
+
+final selectedTabProvider = NotifierProvider<SelectedTab, int>(SelectedTab.new);
+
+/// Map of recipe_key to recipe id, built once per session and cached.
+///
+/// The classifier returns a recipe_key, but logging needs an id, and the API has
+/// no key lookup. The scan screen used to walk ids one request at a time with a
+/// hardcoded upper bound, which meant up to 80 sequential round trips on every
+/// scan whose dish was not in the current recommendation list. That is the
+/// common case: a new user with nothing ticked has an empty list.
+///
+/// This walks ids in parallel batches, stops after a run of consecutive misses,
+/// and is cached, so the cost is paid once and later scans are free.
+final recipeIndexProvider = FutureProvider<Map<String, int>>((ref) async {
+  final api = ref.watch(apiClientProvider);
+  final index = <String, int>{};
+  const batchSize = 20;
+  const missesBeforeStop = 20;
+
+  var id = 1;
+  var consecutiveMisses = 0;
+  while (consecutiveMisses < missesBeforeStop) {
+    final batch = [for (var i = 0; i < batchSize; i++) id + i];
+    id += batchSize;
+    final results = await Future.wait(
+      batch.map((candidate) async {
+        try {
+          final detail = await api.recipe(candidate);
+          return MapEntry(detail.summary.key, detail.summary.id);
+        } on ApiException {
+          return null;
+        }
+      }),
+    );
+    final found = results.whereType<MapEntry<String, int>>();
+    for (final entry in found) {
+      index[entry.key] = entry.value;
+    }
+    consecutiveMisses = found.isEmpty
+        ? consecutiveMisses + batchSize
+        : 0;
+  }
+  return index;
+});

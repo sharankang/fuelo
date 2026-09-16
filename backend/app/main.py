@@ -1,9 +1,12 @@
 """Fuelo backend entrypoint. Routers are included here as they land."""
 
+import logging
+
 from fastapi import FastAPI, Request, status
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 
+from app.errors import summarise
 from app.routers import (
     auth,
     catalog,
@@ -15,7 +18,9 @@ from app.routers import (
     recommend,
 )
 
-app = FastAPI(title="Fuelo API", version="0.1.0")
+logger = logging.getLogger("fuelo")
+
+app = FastAPI(title="Fuelo API", version="1.0.0")
 
 app.include_router(auth.router)
 app.include_router(catalog.router)
@@ -29,20 +34,30 @@ app.include_router(recommend.router)
 
 @app.exception_handler(RequestValidationError)
 def validation_error_handler(request: Request, exc: RequestValidationError) -> JSONResponse:
-    """Return 400 with the offending field named, per the contract in
-    specs/02-api.md and the acceptance criteria for FR-3.
+    """Return 400 with copy the user can act on, per specs/02-api.md and FR-3.
 
-    FastAPI's default is a 422 carrying a list of error objects, which is a
-    different status and a different body shape from the one the app expects.
+    Two things are wrong with the default. FastAPI returns 422 with a list of
+    error objects, which is neither the status nor the shape the app expects.
+    And pydantic's messages are written for developers, so they surface library
+    jargon straight into the interface. app/errors.py rewrites both.
     """
-    problems = []
-    for error in exc.errors():
-        # loc looks like ("body", "age"); drop the leading source segment.
-        field = ".".join(str(part) for part in error["loc"][1:]) or "request"
-        problems.append(f"{field}: {error['msg']}")
     return JSONResponse(
         status_code=status.HTTP_400_BAD_REQUEST,
-        content={"detail": "; ".join(problems)},
+        content={"detail": summarise(exc.errors())},
+    )
+
+
+@app.exception_handler(Exception)
+def unhandled_error_handler(request: Request, exc: Exception) -> JSONResponse:
+    """Never let a stack trace or an internal message reach the app.
+
+    The user gets one plain sentence; the detail goes to the server log where it
+    belongs.
+    """
+    logger.exception("Unhandled error on %s %s", request.method, request.url.path)
+    return JSONResponse(
+        status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+        content={"detail": "Something went wrong on the Fuelo server. Please try again."},
     )
 
 

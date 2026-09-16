@@ -45,6 +45,7 @@ class StatsScreen extends ConsumerWidget {
                 if (!data.hasAnyIntake) {
                   // Wrapped in a scrollable so pull to refresh still works here.
                   return ListView(
+                    physics: const AlwaysScrollableScrollPhysics(),
                     children: const [
                       SizedBox(height: 80),
                       EmptyView(
@@ -57,6 +58,7 @@ class StatsScreen extends ConsumerWidget {
                   );
                 }
                 return ListView(
+                  physics: const AlwaysScrollableScrollPhysics(),
                   padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
                   children: [
                     Text('Calories a day', style: Theme.of(context).textTheme.titleMedium),

@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../api/api_client.dart';
 import '../../config.dart';
 import '../../state/providers.dart';
+import '../../widgets/states.dart';
 
 /// S0. Sign up and log in share one form; a toggle switches which call is made.
 class AuthScreen extends ConsumerStatefulWidget {
@@ -111,17 +112,7 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
                   ),
                   if (_error != null) ...[
                     const SizedBox(height: 16),
-                    Container(
-                      padding: const EdgeInsets.all(12),
-                      decoration: BoxDecoration(
-                        color: theme.colorScheme.errorContainer,
-                        borderRadius: BorderRadius.circular(8),
-                      ),
-                      child: Text(
-                        _error!,
-                        style: TextStyle(color: theme.colorScheme.onErrorContainer),
-                      ),
-                    ),
+                    ErrorBanner(message: _error!),
                   ],
                   const SizedBox(height: 24),
                   FilledButton(

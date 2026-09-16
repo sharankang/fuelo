@@ -26,12 +26,12 @@ class SavedMealIn(BaseModel):
         """Each kind needs a different payload, so validate them separately."""
         if self.kind is SavedMealKind.own:
             if not (self.title or "").strip():
-                raise ValueError("an own meal needs a title")
+                raise ValueError("give your recipe a title")
             if not (self.steps or "").strip():
-                raise ValueError("an own meal needs steps")
+                raise ValueError("write the steps for your recipe")
         else:
             if self.recipe_id is None:
-                raise ValueError("a recommended meal needs a recipe_id")
+                raise ValueError("choose a dish to save")
         return self
 
 
@@ -52,7 +52,7 @@ class LogIn(BaseModel):
     @model_validator(mode="after")
     def check_one_source(self) -> "LogIn":
         if (self.recipe_id is None) == (self.saved_meal_id is None):
-            raise ValueError("provide exactly one of recipe_id or saved_meal_id")
+            raise ValueError("log either a recipe or a saved meal, not both")
         return self
 
 

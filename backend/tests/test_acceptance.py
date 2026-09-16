@@ -88,10 +88,47 @@ def test_goal_change_recomputes_targets(client, auth):
 
 
 def test_profile_validation_names_the_field(client, auth):
+    """FR-3: the error names the offending field, in copy a person can act on."""
     headers, _ = auth
     response = client.put("/me/profile", json={**PROFILE, "age": 5}, headers=headers)
     assert response.status_code == 400
-    assert "age" in response.json()["detail"]
+    detail = response.json()["detail"]
+    assert "Age" in detail
+    assert "13" in detail
+    # No library jargon should reach the user.
+    for jargon in ("Input should be", "value_error", "pydantic", "ctx"):
+        assert jargon not in detail
+
+
+def test_email_error_is_readable(client):
+    """The reserved-TLD case produced a sentence about RFC special-use names."""
+    response = client.post(
+        "/auth/signup", json={"email": "demo@fuelo.test", "password": "secret123"}
+    )
+    assert response.status_code == 400
+    detail = response.json()["detail"]
+    assert detail == "Enter a valid email address, for example you@example.com."
+
+
+def test_no_raw_pydantic_text_escapes(client, auth):
+    """Sweep the validated endpoints and assert none leak developer copy."""
+    headers, _ = auth
+    bad_requests = [
+        ("put", "/me/profile", {"json": {**PROFILE, "height_cm": 9000}}),
+        ("put", "/me/profile", {"json": {**PROFILE, "weight_kg": "heavy"}}),
+        ("put", "/me/profile", {"json": {"age": 25}}),
+        ("post", "/me/meals", {"json": {"kind": "own", "title": "x"}}),
+        ("post", "/me/logs", {"json": {}}),
+        ("post", "/nutrition/estimate", {"json": {"ingredients": [], "servings": 0}}),
+    ]
+    for method, path, kwargs in bad_requests:
+        response = getattr(client, method)(path, headers=headers, **kwargs)
+        assert response.status_code == 400, f"{path} gave {response.status_code}"
+        detail = response.json()["detail"]
+        for jargon in ("Input should be", "value_error", "Value error", "pydantic", "loc"):
+            assert jargon not in detail, f"{path} leaked: {detail}"
+        assert detail[0].isupper(), f"{path} copy does not start capitalised: {detail}"
+        assert detail.endswith("."), f"{path} copy does not end in a stop: {detail}"
 
 
 # --------------------------- auth ---------------------------

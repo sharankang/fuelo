@@ -176,3 +176,101 @@ class MacroRow extends StatelessWidget {
     );
   }
 }
+
+/// Inline error banner for form submissions, where the message belongs next to
+/// the fields rather than in a transient snack bar.
+///
+/// Auth and Profile each had their own copy of this box. One widget keeps the
+/// two in step and means error copy is styled the same wherever it appears.
+class ErrorBanner extends StatelessWidget {
+  const ErrorBanner({super.key, required this.message});
+
+  final String message;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: theme.colorScheme.errorContainer,
+        borderRadius: BorderRadius.circular(8),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(Icons.error_outline, size: 18, color: theme.colorScheme.onErrorContainer),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Text(
+              message,
+              style: theme.textTheme.bodyMedium
+                  ?.copyWith(color: theme.colorScheme.onErrorContainer),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Report a failed action the same way everywhere: a snack bar carrying the
+/// backend's sentence, which is already written for the user.
+void showErrorSnack(BuildContext context, String message) =>
+    showErrorSnackVia(ScaffoldMessenger.of(context), message);
+
+/// The counterpart for a successful action, so confirmations and failures do
+/// not drift apart in style.
+void showInfoSnack(BuildContext context, String message) =>
+    showInfoSnackVia(ScaffoldMessenger.of(context), message);
+
+/// The same two helpers, for callers that captured the messenger before an
+/// await. Holding a BuildContext across an async gap is the classic way to get
+/// a "use of context after dispose" crash, so those call sites grab the
+/// messenger first and pass it here.
+void showErrorSnackVia(ScaffoldMessengerState messenger, String message) =>
+    _show(messenger, message, const Duration(seconds: 5));
+
+void showInfoSnackVia(ScaffoldMessengerState messenger, String message) =>
+    _show(messenger, message, const Duration(seconds: 3));
+
+void _show(ScaffoldMessengerState messenger, String message, Duration duration) {
+  messenger
+    ..hideCurrentSnackBar()
+    ..showSnackBar(
+      SnackBar(
+        content: Text(message),
+        behavior: SnackBarBehavior.floating,
+        duration: duration,
+      ),
+    );
+}
+
+/// Confirm a destructive action. Deleting a recipe the user typed out by hand,
+/// or signing out, should not happen on a stray tap.
+Future<bool> confirmAction(
+  BuildContext context, {
+  required String title,
+  required String message,
+  required String confirmLabel,
+}) async {
+  final answer = await showDialog<bool>(
+    context: context,
+    builder: (dialogContext) => AlertDialog(
+      title: Text(title),
+      content: Text(message),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(dialogContext).pop(false),
+          child: const Text('Cancel'),
+        ),
+        FilledButton(
+          onPressed: () => Navigator.of(dialogContext).pop(true),
+          child: Text(confirmLabel),
+        ),
+      ],
+    ),
+  );
+  return answer ?? false;
+}
