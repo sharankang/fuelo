@@ -1,0 +1,107 @@
+name,category,usda_query,proxy_note,grams_per_piece,density_g_per_ml
+Rice (white),grain,"rice|white|long-grain|regular|raw|enriched",,,0.85
+Brown rice,grain,"rice|brown|long-grain|raw",,,0.85
+Rolled oats,grain,"cereals|oats|regular and quick|not fortified|dry",,,0.4
+Whole wheat flour,grain,"wheat flour|whole-grain|soft wheat",,,0.6
+All-purpose flour,grain,"wheat flour|white|all-purpose|enriched|bleached",,,0.55
+Semolina,grain,"semolina|enriched",,,0.6
+Flattened rice,grain,"rice|white|long-grain|regular|raw|enriched",Poha is parboiled flattened rice. USDA SR Legacy has no entry for it so plain raw white rice stands in for its composition.,,0.45
+Whole wheat bread,grain,"bread|whole-wheat|commercially prepared",,28,
+Pasta (dry),grain,"pasta|dry|enriched",,,0.45
+Quinoa,grain,"quinoa|uncooked",,,0.7
+Corn flakes,grain,"corn flakes",,,0.13
+Vermicelli,grain,"noodles|japanese|somen|dry",Indian wheat vermicelli has no USDA entry. Somen is the closest thin dried wheat noodle.,,0.4
+Red lentils,pulse,"lentils|raw",,,0.85
+Pigeon peas,pulse,"pigeon peas|red gram|mature seeds|raw",,,0.85
+Mung beans,pulse,"mung beans|mature seeds|raw",,,0.85
+Chickpeas (dried),pulse,"chickpeas|bengal gram|mature seeds|raw",,,0.85
+Kidney beans,pulse,"beans|kidney|red|mature seeds|raw",,,0.85
+Black gram,pulse,"beans|black|mature seeds|raw",,,0.85
+Green peas,vegetable,"peas|green|frozen|unprepared",,,0.7
+Peanuts,nut,"peanuts|all types|raw",,,0.6
+Onion,vegetable,"onions|raw",,110,
+Tomato,vegetable,"tomatoes|red|ripe|raw|year round average",,120,
+Potato,vegetable,"potatoes|flesh and skin|raw",,170,
+Carrot,vegetable,"carrots|raw",,60,
+Spinach,vegetable,"spinach|raw",,,
+Cauliflower,vegetable,"cauliflower|raw",,,
+Cabbage,vegetable,"cabbage|raw",,,
+Bell pepper,vegetable,"peppers|sweet|green|raw",,120,
+Green beans,vegetable,"beans|snap|green|raw",,,
+Cucumber,vegetable,"cucumber|with peel|raw",,200,
+Eggplant,vegetable,"eggplant|raw",,250,
+Okra,vegetable,"okra|raw",,,
+Pumpkin,vegetable,"pumpkin|raw",,,
+Sweet potato,vegetable,"sweet potato|raw|unprepared",,130,
+Mushroom,vegetable,"mushrooms|white|raw",,20,
+Zucchini,vegetable,"squash|summer|zucchini|includes skin|raw",,200,
+Broccoli,vegetable,"broccoli|raw",,,
+Lettuce,vegetable,"lettuce|iceberg|includes crisphead types|raw",,,
+Sweet corn,vegetable,"corn|sweet|yellow|raw",,,
+Green chilli,vegetable,"peppers|hot chili|green|raw",,5,
+Coriander leaves,herb,"coriander|cilantro|leaves|raw",,,
+Mint leaves,herb,"peppermint|fresh",,,
+Curry leaves,herb,"coriander|cilantro|leaves|raw",Curry leaf has no USDA entry. Fresh cilantro leaf stands in as a fresh-herb proxy. Used in pinches so its contribution is small.,,
+Garlic,vegetable,"garlic|raw",,3,
+Ginger,vegetable,"ginger root|raw",,,
+Spring onion,vegetable,"onions|spring or scallions|includes tops and bulb|raw",,15,
+Beetroot,vegetable,"beets|raw",,80,
+Radish,vegetable,"radishes|raw",,10,
+Bottle gourd,vegetable,"gourd|white-flowered|calabash|raw",,,
+Banana,fruit,"bananas|raw",,120,
+Apple,fruit,"apples|raw|with skin",,180,
+Lemon,fruit,"lemons|raw|without peel",,60,
+Orange,fruit,"oranges|raw|all commercial varieties",,130,
+Mango,fruit,"mangos|raw",,200,
+Strawberry,fruit,"strawberries|raw",,12,
+Dates,fruit,"dates|medjool",,24,
+Raisins,fruit,"raisins|golden|seedless",,,0.6
+Milk,dairy,"milk|whole|3.25% milkfat|without added vitamin a and vitamin d",,,1.03
+Yogurt,dairy,"yogurt|plain|whole milk",,,1.03
+Paneer,dairy,"cheese|ricotta|whole milk",Paneer has no USDA entry. Whole-milk ricotta is the closest fresh unripened whole-milk cheese.,,
+Cheddar cheese,dairy,"cheese|cheddar",,,
+Butter,dairy,"butter|without salt",,,0.91
+Ghee,dairy,"butter oil|anhydrous",,,0.9
+Cream,dairy,"cream|fluid|heavy whipping",,,1.0
+Mozzarella cheese,dairy,"cheese|mozzarella|whole milk",,,
+Egg,protein,"egg|whole|raw|fresh",,50,
+Chicken breast,protein,"chicken|broilers or fryers|breast|meat only|raw",,,
+Fish fillet,protein,"fish|tilapia|raw",,,
+Lamb,protein,"lamb|leg|shank half|separable lean only|choice|raw",,,
+Prawns,protein,"crustaceans|shrimp|raw",,,
+Tofu,protein,"tofu|raw|firm|prepared with calcium sulfate",,,
+Soya chunks,protein,"soy protein concentrate|produced by alcohol extraction",Soya chunks (textured soy protein) have no USDA entry. Soy protein concentrate is the closest defatted soy product.,,
+Almonds,nut,"nuts|almonds",,,0.6
+Cashews,nut,"nuts|cashew nuts|raw",,,0.6
+Walnuts,nut,"nuts|walnuts|english",,,0.5
+Peanut butter,nut,"peanut butter|smooth style|without salt",,,1.05
+Sesame seeds,nut,"seeds|sesame seeds|whole|dried",,,0.6
+Flax seeds,nut,"seeds|flaxseed",,,0.6
+Chia seeds,nut,"seeds|chia seeds|dried",,,0.6
+Sunflower seeds,nut,"seeds|sunflower seed kernels|dried",,,0.6
+Desiccated coconut,nut,"nuts|coconut meat|dried|desiccated|not sweetened",,,0.35
+Sunflower oil,fat,"oil|sunflower|linoleic|approx. 65%",,,0.92
+Olive oil,fat,"oil|olive|salad or cooking",,,0.92
+Coconut oil,fat,"oil|coconut",,,0.92
+Mustard oil,fat,"oil|mustard",,,0.92
+Salt,spice,"salt|table",,,1.2
+Black pepper,spice,"spices|pepper|black",,,0.45
+Turmeric,spice,"spices|turmeric|ground",,,0.55
+Cumin seeds,spice,"spices|cumin seed",,,0.45
+Coriander powder,spice,"spices|coriander seed",,,0.4
+Red chilli powder,spice,"spices|pepper|red or cayenne",,,0.45
+Garam masala,spice,"spices|curry powder",Garam masala has no USDA entry. Curry powder is the closest ground mixed-spice blend.,,0.45
+Mustard seeds,spice,"spices|mustard seed|ground",,,0.5
+Bay leaf,spice,"spices|bay leaf",,,0.1
+Cinnamon,spice,"spices|cinnamon|ground",,,0.5
+Cardamom,spice,"spices|cardamom",,,0.4
+Asafoetida,spice,"wheat flour|white|all-purpose|enriched|bleached",Compounded asafoetida sold for cooking is mostly wheat flour carrying a small share of resin, so all-purpose flour stands in. Used in pinches.,,0.5
+Fenugreek seeds,spice,"spices|fenugreek seed",,,0.5
+Sugar,condiment,"sugars|granulated",,,0.85
+Jaggery,condiment,"sugars|brown",,,0.9
+Honey,condiment,"honey",,,1.42
+Vinegar,condiment,"vinegar|distilled",,,1.0
+Soy sauce,condiment,"soy sauce made from soy and wheat|shoyu",,,1.2
+Tomato ketchup,condiment,"catsup",,,1.14
+Mayonnaise,condiment,"salad dressing|mayonnaise|regular",,,0.94
+Tamarind,condiment,"tamarinds|raw",,,

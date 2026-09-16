@@ -1,0 +1,2854 @@
+[
+  {
+    "key": "cucumber_tomato_salad",
+    "name": "Cucumber and tomato salad",
+    "dietary_category": "vegan",
+    "servings": 2,
+    "steps": "Chop the cucumber, tomato and onion. Toss with lemon juice, salt and black pepper. Assemble in a bowl and serve chilled.",
+    "ingredients": [
+      {
+        "name": "Cucumber",
+        "quantity": 200,
+        "unit": "g"
+      },
+      {
+        "name": "Tomato",
+        "quantity": 150,
+        "unit": "g"
+      },
+      {
+        "name": "Onion",
+        "quantity": 40,
+        "unit": "g"
+      },
+      {
+        "name": "Lemon",
+        "quantity": 20,
+        "unit": "g"
+      },
+      {
+        "name": "Salt",
+        "quantity": 2,
+        "unit": "g"
+      },
+      {
+        "name": "Black pepper",
+        "quantity": 1,
+        "unit": "g"
+      },
+      {
+        "name": "Olive oil",
+        "quantity": 10,
+        "unit": "ml"
+      }
+    ]
+  },
+  {
+    "key": "greek_style_yogurt_bowl",
+    "name": "Yogurt bowl with fruit and nuts",
+    "dietary_category": "veg",
+    "servings": 1,
+    "steps": "Spoon the yogurt into a bowl. Slice the banana over it. Mix in honey, then scatter almonds and chia seeds on top. No cooking needed.",
+    "ingredients": [
+      {
+        "name": "Yogurt",
+        "quantity": 200,
+        "unit": "g"
+      },
+      {
+        "name": "Banana",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "name": "Honey",
+        "quantity": 15,
+        "unit": "g"
+      },
+      {
+        "name": "Almonds",
+        "quantity": 20,
+        "unit": "g"
+      },
+      {
+        "name": "Chia seeds",
+        "quantity": 10,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "key": "sprouted_moong_salad",
+    "name": "Mung bean sprout salad",
+    "dietary_category": "vegan",
+    "servings": 2,
+    "steps": "Toss the sprouted mung beans with chopped onion, tomato, green chilli and coriander leaves. Mix in lemon juice and salt. Assemble and serve.",
+    "ingredients": [
+      {
+        "name": "Mung beans",
+        "quantity": 100,
+        "unit": "g"
+      },
+      {
+        "name": "Onion",
+        "quantity": 50,
+        "unit": "g"
+      },
+      {
+        "name": "Tomato",
+        "quantity": 80,
+        "unit": "g"
+      },
+      {
+        "name": "Green chilli",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "name": "Coriander leaves",
+        "quantity": 10,
+        "unit": "g"
+      },
+      {
+        "name": "Lemon",
+        "quantity": 20,
+        "unit": "g"
+      },
+      {
+        "name": "Salt",
+        "quantity": 3,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "key": "peanut_chaat",
+    "name": "Peanut chaat",
+    "dietary_category": "vegan",
+    "servings": 2,
+    "steps": "Toss the peanuts with chopped onion, tomato, green chilli and coriander leaves. Mix in lemon juice, salt and red chilli powder. Assemble and serve at once.",
+    "ingredients": [
+      {
+        "name": "Peanuts",
+        "quantity": 120,
+        "unit": "g"
+      },
+      {
+        "name": "Onion",
+        "quantity": 50,
+        "unit": "g"
+      },
+      {
+        "name": "Tomato",
+        "quantity": 80,
+        "unit": "g"
+      },
+      {
+        "name": "Green chilli",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "name": "Coriander leaves",
+        "quantity": 10,
+        "unit": "g"
+      },
+      {
+        "name": "Lemon",
+        "quantity": 20,
+        "unit": "g"
+      },
+      {
+        "name": "Salt",
+        "quantity": 3,
+        "unit": "g"
+      },
+      {
+        "name": "Red chilli powder",
+        "quantity": 2,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "key": "chickpea_salad_bowl",
+    "name": "Chickpea salad bowl",
+    "dietary_category": "vegan",
+    "servings": 2,
+    "steps": "Toss the cooked chickpeas with cucumber, tomato, bell pepper and spring onion. Mix in olive oil, lemon juice, salt and black pepper. Assemble in bowls.",
+    "ingredients": [
+      {
+        "name": "Chickpeas (dried)",
+        "quantity": 120,
+        "unit": "g"
+      },
+      {
+        "name": "Cucumber",
+        "quantity": 120,
+        "unit": "g"
+      },
+      {
+        "name": "Tomato",
+        "quantity": 120,
+        "unit": "g"
+      },
+      {
+        "name": "Bell pepper",
+        "quantity": 80,
+        "unit": "g"
+      },
+      {
+        "name": "Spring onion",
+        "quantity": 20,
+        "unit": "g"
+      },
+      {
+        "name": "Olive oil",
+        "quantity": 15,
+        "unit": "ml"
+      },
+      {
+        "name": "Lemon",
+        "quantity": 20,
+        "unit": "g"
+      },
+      {
+        "name": "Salt",
+        "quantity": 3,
+        "unit": "g"
+      },
+      {
+        "name": "Black pepper",
+        "quantity": 1,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "key": "fruit_salad",
+    "name": "Mixed fruit salad",
+    "dietary_category": "vegan",
+    "servings": 2,
+    "steps": "Dice the apple, banana, mango and orange. Toss together with lemon juice. Assemble in a bowl and chill before serving.",
+    "ingredients": [
+      {
+        "name": "Apple",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "name": "Banana",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "name": "Mango",
+        "quantity": 150,
+        "unit": "g"
+      },
+      {
+        "name": "Orange",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "name": "Lemon",
+        "quantity": 15,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "key": "paneer_salad",
+    "name": "Paneer and vegetable salad",
+    "dietary_category": "veg",
+    "servings": 2,
+    "steps": "Cube the paneer. Toss with lettuce, cucumber, tomato and bell pepper. Mix in olive oil, lemon juice, salt and black pepper. Assemble on plates.",
+    "ingredients": [
+      {
+        "name": "Paneer",
+        "quantity": 150,
+        "unit": "g"
+      },
+      {
+        "name": "Lettuce",
+        "quantity": 80,
+        "unit": "g"
+      },
+      {
+        "name": "Cucumber",
+        "quantity": 100,
+        "unit": "g"
+      },
+      {
+        "name": "Tomato",
+        "quantity": 100,
+        "unit": "g"
+      },
+      {
+        "name": "Bell pepper",
+        "quantity": 60,
+        "unit": "g"
+      },
+      {
+        "name": "Olive oil",
+        "quantity": 15,
+        "unit": "ml"
+      },
+      {
+        "name": "Lemon",
+        "quantity": 15,
+        "unit": "g"
+      },
+      {
+        "name": "Salt",
+        "quantity": 3,
+        "unit": "g"
+      },
+      {
+        "name": "Black pepper",
+        "quantity": 1,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "key": "peanut_butter_banana_sandwich",
+    "name": "Peanut butter and banana sandwich",
+    "dietary_category": "vegan",
+    "servings": 1,
+    "steps": "Spread peanut butter on the bread slices. Slice the banana over one slice, drizzle honey, and assemble the sandwich. No cooking needed.",
+    "ingredients": [
+      {
+        "name": "Whole wheat bread",
+        "quantity": 2,
+        "unit": "piece"
+      },
+      {
+        "name": "Peanut butter",
+        "quantity": 30,
+        "unit": "g"
+      },
+      {
+        "name": "Banana",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "name": "Honey",
+        "quantity": 10,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "key": "beetroot_carrot_slaw",
+    "name": "Beetroot and carrot slaw",
+    "dietary_category": "vegan",
+    "servings": 2,
+    "steps": "Grate the beetroot, carrot and cabbage. Toss with lemon juice, salt and sesame seeds. Assemble in a bowl.",
+    "ingredients": [
+      {
+        "name": "Beetroot",
+        "quantity": 120,
+        "unit": "g"
+      },
+      {
+        "name": "Carrot",
+        "quantity": 120,
+        "unit": "g"
+      },
+      {
+        "name": "Cabbage",
+        "quantity": 100,
+        "unit": "g"
+      },
+      {
+        "name": "Lemon",
+        "quantity": 20,
+        "unit": "g"
+      },
+      {
+        "name": "Salt",
+        "quantity": 3,
+        "unit": "g"
+      },
+      {
+        "name": "Sesame seeds",
+        "quantity": 10,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "key": "overnight_oats",
+    "name": "Overnight oats with fruit",
+    "dietary_category": "veg",
+    "servings": 1,
+    "steps": "Mix the oats with milk and yogurt in a jar. Stir in honey and chia seeds. Assemble the fruit on top and leave in the fridge overnight. No cooking needed.",
+    "ingredients": [
+      {
+        "name": "Rolled oats",
+        "quantity": 60,
+        "unit": "g"
+      },
+      {
+        "name": "Milk",
+        "quantity": 150,
+        "unit": "ml"
+      },
+      {
+        "name": "Yogurt",
+        "quantity": 60,
+        "unit": "g"
+      },
+      {
+        "name": "Honey",
+        "quantity": 15,
+        "unit": "g"
+      },
+      {
+        "name": "Chia seeds",
+        "quantity": 10,
+        "unit": "g"
+      },
+      {
+        "name": "Strawberry",
+        "quantity": 60,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "key": "raita",
+    "name": "Cucumber raita",
+    "dietary_category": "veg",
+    "servings": 2,
+    "steps": "Whisk the yogurt smooth. Mix in grated cucumber, salt, cumin seeds and coriander leaves. Assemble in a bowl and chill.",
+    "ingredients": [
+      {
+        "name": "Yogurt",
+        "quantity": 250,
+        "unit": "g"
+      },
+      {
+        "name": "Cucumber",
+        "quantity": 120,
+        "unit": "g"
+      },
+      {
+        "name": "Salt",
+        "quantity": 3,
+        "unit": "g"
+      },
+      {
+        "name": "Cumin seeds",
+        "quantity": 2,
+        "unit": "g"
+      },
+      {
+        "name": "Coriander leaves",
+        "quantity": 8,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "key": "tofu_lettuce_wrap",
+    "name": "Tofu lettuce wraps",
+    "dietary_category": "vegan",
+    "servings": 2,
+    "steps": "Crumble the tofu and toss it with soy sauce, spring onion and sesame seeds. Assemble spoonfuls into lettuce leaves and serve as wraps.",
+    "ingredients": [
+      {
+        "name": "Tofu",
+        "quantity": 200,
+        "unit": "g"
+      },
+      {
+        "name": "Lettuce",
+        "quantity": 100,
+        "unit": "g"
+      },
+      {
+        "name": "Soy sauce",
+        "quantity": 20,
+        "unit": "ml"
+      },
+      {
+        "name": "Spring onion",
+        "quantity": 25,
+        "unit": "g"
+      },
+      {
+        "name": "Sesame seeds",
+        "quantity": 8,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "key": "masala_chai",
+    "name": "Masala chai",
+    "dietary_category": "veg",
+    "servings": 2,
+    "steps": "Boil water in a kettle with cardamom and cinnamon. Steep the mixture, then add milk and sugar and steep again before straining.",
+    "ingredients": [
+      {
+        "name": "Milk",
+        "quantity": 200,
+        "unit": "ml"
+      },
+      {
+        "name": "Sugar",
+        "quantity": 15,
+        "unit": "g"
+      },
+      {
+        "name": "Cardamom",
+        "quantity": 1,
+        "unit": "g"
+      },
+      {
+        "name": "Cinnamon",
+        "quantity": 1,
+        "unit": "g"
+      },
+      {
+        "name": "Ginger",
+        "quantity": 3,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "key": "instant_oats_mug",
+    "name": "Kettle oats with raisins",
+    "dietary_category": "veg",
+    "servings": 1,
+    "steps": "Boil water in a kettle. Pour it over the oats in a mug and let them steep for three minutes. Stir in milk, honey and raisins.",
+    "ingredients": [
+      {
+        "name": "Rolled oats",
+        "quantity": 50,
+        "unit": "g"
+      },
+      {
+        "name": "Milk",
+        "quantity": 80,
+        "unit": "ml"
+      },
+      {
+        "name": "Honey",
+        "quantity": 12,
+        "unit": "g"
+      },
+      {
+        "name": "Raisins",
+        "quantity": 20,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "key": "lemon_honey_water",
+    "name": "Lemon and honey water",
+    "dietary_category": "vegan",
+    "servings": 1,
+    "steps": "Boil water in a kettle and let it cool a little. Steep the lemon slices in it, then stir in honey.",
+    "ingredients": [
+      {
+        "name": "Lemon",
+        "quantity": 30,
+        "unit": "g"
+      },
+      {
+        "name": "Honey",
+        "quantity": 15,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "key": "kettle_couscous_style_semolina",
+    "name": "Kettle semolina porridge",
+    "dietary_category": "veg",
+    "servings": 1,
+    "steps": "Boil water in a kettle. Pour it over the semolina and let it steep covered for five minutes. Stir in milk, sugar and almonds.",
+    "ingredients": [
+      {
+        "name": "Semolina",
+        "quantity": 60,
+        "unit": "g"
+      },
+      {
+        "name": "Milk",
+        "quantity": 100,
+        "unit": "ml"
+      },
+      {
+        "name": "Sugar",
+        "quantity": 12,
+        "unit": "g"
+      },
+      {
+        "name": "Almonds",
+        "quantity": 15,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "key": "green_tea_mint",
+    "name": "Mint infusion",
+    "dietary_category": "vegan",
+    "servings": 1,
+    "steps": "Boil water in a kettle. Steep the mint leaves and a slice of lemon for four minutes, then strain.",
+    "ingredients": [
+      {
+        "name": "Mint leaves",
+        "quantity": 5,
+        "unit": "g"
+      },
+      {
+        "name": "Lemon",
+        "quantity": 15,
+        "unit": "g"
+      },
+      {
+        "name": "Honey",
+        "quantity": 10,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "key": "microwave_mug_eggs",
+    "name": "Microwave mug eggs",
+    "dietary_category": "egg",
+    "servings": 1,
+    "steps": "Beat the eggs with milk, salt and black pepper in a mug. Microwave for ninety seconds, stirring once halfway. Scatter coriander leaves on top.",
+    "ingredients": [
+      {
+        "name": "Egg",
+        "quantity": 2,
+        "unit": "piece"
+      },
+      {
+        "name": "Milk",
+        "quantity": 30,
+        "unit": "ml"
+      },
+      {
+        "name": "Salt",
+        "quantity": 2,
+        "unit": "g"
+      },
+      {
+        "name": "Black pepper",
+        "quantity": 1,
+        "unit": "g"
+      },
+      {
+        "name": "Coriander leaves",
+        "quantity": 5,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "key": "microwave_steamed_broccoli",
+    "name": "Microwave steamed broccoli",
+    "dietary_category": "vegan",
+    "servings": 2,
+    "steps": "Put the broccoli in a covered dish with a splash of water. Microwave for four minutes. Toss with olive oil, salt, garlic and lemon juice.",
+    "ingredients": [
+      {
+        "name": "Broccoli",
+        "quantity": 250,
+        "unit": "g"
+      },
+      {
+        "name": "Olive oil",
+        "quantity": 10,
+        "unit": "ml"
+      },
+      {
+        "name": "Salt",
+        "quantity": 3,
+        "unit": "g"
+      },
+      {
+        "name": "Garlic",
+        "quantity": 2,
+        "unit": "piece"
+      },
+      {
+        "name": "Lemon",
+        "quantity": 15,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "key": "microwave_potato",
+    "name": "Microwave jacket potato",
+    "dietary_category": "veg",
+    "servings": 1,
+    "steps": "Prick the potato all over. Microwave it for seven minutes until soft. Split it open and mix in butter, salt and black pepper.",
+    "ingredients": [
+      {
+        "name": "Potato",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "name": "Butter",
+        "quantity": 15,
+        "unit": "g"
+      },
+      {
+        "name": "Salt",
+        "quantity": 2,
+        "unit": "g"
+      },
+      {
+        "name": "Black pepper",
+        "quantity": 1,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "key": "microwave_mug_cake",
+    "name": "Microwave mug cake",
+    "dietary_category": "veg",
+    "servings": 1,
+    "steps": "Mix the flour, sugar, milk and butter in a mug. Microwave for ninety seconds until risen and set.",
+    "ingredients": [
+      {
+        "name": "All-purpose flour",
+        "quantity": 40,
+        "unit": "g"
+      },
+      {
+        "name": "Sugar",
+        "quantity": 25,
+        "unit": "g"
+      },
+      {
+        "name": "Milk",
+        "quantity": 50,
+        "unit": "ml"
+      },
+      {
+        "name": "Butter",
+        "quantity": 15,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "key": "microwave_paneer_bhurji",
+    "name": "Microwave paneer bhurji",
+    "dietary_category": "veg",
+    "servings": 2,
+    "steps": "Crumble the paneer into a dish with chopped onion, tomato, turmeric, red chilli powder and salt. Microwave for five minutes, stirring once. Mix in coriander leaves.",
+    "ingredients": [
+      {
+        "name": "Paneer",
+        "quantity": 200,
+        "unit": "g"
+      },
+      {
+        "name": "Onion",
+        "quantity": 60,
+        "unit": "g"
+      },
+      {
+        "name": "Tomato",
+        "quantity": 80,
+        "unit": "g"
+      },
+      {
+        "name": "Turmeric",
+        "quantity": 1,
+        "unit": "g"
+      },
+      {
+        "name": "Red chilli powder",
+        "quantity": 2,
+        "unit": "g"
+      },
+      {
+        "name": "Salt",
+        "quantity": 3,
+        "unit": "g"
+      },
+      {
+        "name": "Coriander leaves",
+        "quantity": 8,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "key": "masoor_dal",
+    "name": "Red lentil dal",
+    "dietary_category": "vegan",
+    "servings": 4,
+    "steps": "Simmer the lentils with turmeric and salt until soft. In a separate pan saute cumin seeds, garlic, onion and green chilli in oil, then stir the tempering through the dal. Finish with coriander leaves.",
+    "ingredients": [
+      {
+        "name": "Red lentils",
+        "quantity": 200,
+        "unit": "g"
+      },
+      {
+        "name": "Onion",
+        "quantity": 80,
+        "unit": "g"
+      },
+      {
+        "name": "Tomato",
+        "quantity": 100,
+        "unit": "g"
+      },
+      {
+        "name": "Garlic",
+        "quantity": 3,
+        "unit": "piece"
+      },
+      {
+        "name": "Green chilli",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "name": "Turmeric",
+        "quantity": 2,
+        "unit": "g"
+      },
+      {
+        "name": "Cumin seeds",
+        "quantity": 3,
+        "unit": "g"
+      },
+      {
+        "name": "Sunflower oil",
+        "quantity": 20,
+        "unit": "ml"
+      },
+      {
+        "name": "Salt",
+        "quantity": 5,
+        "unit": "g"
+      },
+      {
+        "name": "Coriander leaves",
+        "quantity": 10,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "key": "toor_dal_tadka",
+    "name": "Pigeon pea dal tadka",
+    "dietary_category": "vegan",
+    "servings": 4,
+    "steps": "Simmer the pigeon peas with turmeric and salt until they break down. Saute mustard seeds, cumin seeds, garlic and asafoetida in ghee in a small pan and stir the tempering into the dal.",
+    "ingredients": [
+      {
+        "name": "Pigeon peas",
+        "quantity": 200,
+        "unit": "g"
+      },
+      {
+        "name": "Tomato",
+        "quantity": 100,
+        "unit": "g"
+      },
+      {
+        "name": "Garlic",
+        "quantity": 3,
+        "unit": "piece"
+      },
+      {
+        "name": "Turmeric",
+        "quantity": 2,
+        "unit": "g"
+      },
+      {
+        "name": "Mustard seeds",
+        "quantity": 2,
+        "unit": "g"
+      },
+      {
+        "name": "Cumin seeds",
+        "quantity": 3,
+        "unit": "g"
+      },
+      {
+        "name": "Asafoetida",
+        "quantity": 1,
+        "unit": "g"
+      },
+      {
+        "name": "Sunflower oil",
+        "quantity": 20,
+        "unit": "ml"
+      },
+      {
+        "name": "Salt",
+        "quantity": 5,
+        "unit": "g"
+      },
+      {
+        "name": "Coriander leaves",
+        "quantity": 10,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "key": "rajma_masala",
+    "name": "Kidney bean curry",
+    "dietary_category": "vegan",
+    "servings": 4,
+    "steps": "Saute onion, garlic and ginger in oil until golden. Add tomato, turmeric, coriander powder, red chilli powder and garam masala and cook down. Add the kidney beans and simmer until thick.",
+    "ingredients": [
+      {
+        "name": "Kidney beans",
+        "quantity": 200,
+        "unit": "g"
+      },
+      {
+        "name": "Onion",
+        "quantity": 120,
+        "unit": "g"
+      },
+      {
+        "name": "Tomato",
+        "quantity": 150,
+        "unit": "g"
+      },
+      {
+        "name": "Garlic",
+        "quantity": 4,
+        "unit": "piece"
+      },
+      {
+        "name": "Ginger",
+        "quantity": 10,
+        "unit": "g"
+      },
+      {
+        "name": "Turmeric",
+        "quantity": 2,
+        "unit": "g"
+      },
+      {
+        "name": "Coriander powder",
+        "quantity": 4,
+        "unit": "g"
+      },
+      {
+        "name": "Red chilli powder",
+        "quantity": 3,
+        "unit": "g"
+      },
+      {
+        "name": "Garam masala",
+        "quantity": 3,
+        "unit": "g"
+      },
+      {
+        "name": "Sunflower oil",
+        "quantity": 25,
+        "unit": "ml"
+      },
+      {
+        "name": "Salt",
+        "quantity": 5,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "key": "chana_masala",
+    "name": "Chickpea curry",
+    "dietary_category": "vegan",
+    "servings": 4,
+    "steps": "Saute onion, garlic and ginger in oil. Stir in tomato and the ground spices and cook until the oil separates. Add the chickpeas and simmer until the sauce thickens.",
+    "ingredients": [
+      {
+        "name": "Chickpeas (dried)",
+        "quantity": 200,
+        "unit": "g"
+      },
+      {
+        "name": "Onion",
+        "quantity": 120,
+        "unit": "g"
+      },
+      {
+        "name": "Tomato",
+        "quantity": 150,
+        "unit": "g"
+      },
+      {
+        "name": "Garlic",
+        "quantity": 4,
+        "unit": "piece"
+      },
+      {
+        "name": "Ginger",
+        "quantity": 10,
+        "unit": "g"
+      },
+      {
+        "name": "Turmeric",
+        "quantity": 2,
+        "unit": "g"
+      },
+      {
+        "name": "Coriander powder",
+        "quantity": 4,
+        "unit": "g"
+      },
+      {
+        "name": "Red chilli powder",
+        "quantity": 3,
+        "unit": "g"
+      },
+      {
+        "name": "Garam masala",
+        "quantity": 3,
+        "unit": "g"
+      },
+      {
+        "name": "Sunflower oil",
+        "quantity": 25,
+        "unit": "ml"
+      },
+      {
+        "name": "Salt",
+        "quantity": 5,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "key": "poha",
+    "name": "Flattened rice poha",
+    "dietary_category": "vegan",
+    "servings": 2,
+    "steps": "Rinse the flattened rice and drain. Saute mustard seeds, curry leaves, onion, green chilli and turmeric in oil in a pan. Fold in the flattened rice and cook on a low flame for four minutes. Finish with lemon juice, peanuts and coriander leaves.",
+    "ingredients": [
+      {
+        "name": "Flattened rice",
+        "quantity": 150,
+        "unit": "g"
+      },
+      {
+        "name": "Onion",
+        "quantity": 80,
+        "unit": "g"
+      },
+      {
+        "name": "Potato",
+        "quantity": 100,
+        "unit": "g"
+      },
+      {
+        "name": "Green chilli",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "name": "Curry leaves",
+        "quantity": 3,
+        "unit": "g"
+      },
+      {
+        "name": "Mustard seeds",
+        "quantity": 2,
+        "unit": "g"
+      },
+      {
+        "name": "Turmeric",
+        "quantity": 1,
+        "unit": "g"
+      },
+      {
+        "name": "Peanuts",
+        "quantity": 30,
+        "unit": "g"
+      },
+      {
+        "name": "Sunflower oil",
+        "quantity": 15,
+        "unit": "ml"
+      },
+      {
+        "name": "Salt",
+        "quantity": 3,
+        "unit": "g"
+      },
+      {
+        "name": "Lemon",
+        "quantity": 15,
+        "unit": "g"
+      },
+      {
+        "name": "Coriander leaves",
+        "quantity": 8,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "key": "upma",
+    "name": "Semolina upma",
+    "dietary_category": "vegan",
+    "servings": 2,
+    "steps": "Dry roast the semolina in a pan and set it aside. Saute mustard seeds, curry leaves, onion, green chilli and ginger in oil. Add hot water and simmer, then stir in the semolina until it thickens.",
+    "ingredients": [
+      {
+        "name": "Semolina",
+        "quantity": 150,
+        "unit": "g"
+      },
+      {
+        "name": "Onion",
+        "quantity": 80,
+        "unit": "g"
+      },
+      {
+        "name": "Carrot",
+        "quantity": 60,
+        "unit": "g"
+      },
+      {
+        "name": "Green peas",
+        "quantity": 50,
+        "unit": "g"
+      },
+      {
+        "name": "Green chilli",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "name": "Curry leaves",
+        "quantity": 3,
+        "unit": "g"
+      },
+      {
+        "name": "Mustard seeds",
+        "quantity": 2,
+        "unit": "g"
+      },
+      {
+        "name": "Ginger",
+        "quantity": 8,
+        "unit": "g"
+      },
+      {
+        "name": "Sunflower oil",
+        "quantity": 20,
+        "unit": "ml"
+      },
+      {
+        "name": "Salt",
+        "quantity": 4,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "key": "veg_pulao",
+    "name": "Vegetable pulao",
+    "dietary_category": "vegan",
+    "servings": 3,
+    "steps": "Saute bay leaf, cinnamon, cardamom and onion in oil in a deep pan. Add the vegetables and rice, pour in water, and simmer covered until the rice is tender.",
+    "ingredients": [
+      {
+        "name": "Rice (white)",
+        "quantity": 200,
+        "unit": "g"
+      },
+      {
+        "name": "Onion",
+        "quantity": 80,
+        "unit": "g"
+      },
+      {
+        "name": "Carrot",
+        "quantity": 80,
+        "unit": "g"
+      },
+      {
+        "name": "Green peas",
+        "quantity": 80,
+        "unit": "g"
+      },
+      {
+        "name": "Green beans",
+        "quantity": 60,
+        "unit": "g"
+      },
+      {
+        "name": "Bay leaf",
+        "quantity": 1,
+        "unit": "g"
+      },
+      {
+        "name": "Cinnamon",
+        "quantity": 1,
+        "unit": "g"
+      },
+      {
+        "name": "Cardamom",
+        "quantity": 1,
+        "unit": "g"
+      },
+      {
+        "name": "Sunflower oil",
+        "quantity": 20,
+        "unit": "ml"
+      },
+      {
+        "name": "Salt",
+        "quantity": 4,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "key": "khichdi",
+    "name": "Rice and mung bean khichdi",
+    "dietary_category": "vegan",
+    "servings": 3,
+    "steps": "Saute cumin seeds, turmeric and ginger in ghee in a deep pan. Add the rice and mung beans with water and simmer until soft and porridge-like.",
+    "ingredients": [
+      {
+        "name": "Rice (white)",
+        "quantity": 150,
+        "unit": "g"
+      },
+      {
+        "name": "Mung beans",
+        "quantity": 100,
+        "unit": "g"
+      },
+      {
+        "name": "Carrot",
+        "quantity": 60,
+        "unit": "g"
+      },
+      {
+        "name": "Turmeric",
+        "quantity": 2,
+        "unit": "g"
+      },
+      {
+        "name": "Cumin seeds",
+        "quantity": 3,
+        "unit": "g"
+      },
+      {
+        "name": "Ginger",
+        "quantity": 8,
+        "unit": "g"
+      },
+      {
+        "name": "Ghee",
+        "quantity": 15,
+        "unit": "g"
+      },
+      {
+        "name": "Salt",
+        "quantity": 4,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "key": "palak_paneer",
+    "name": "Spinach and paneer curry",
+    "dietary_category": "veg",
+    "servings": 3,
+    "steps": "Blanch and puree the spinach. Saute onion, garlic and ginger in a pan, add the puree and spices, then simmer. Fold in the cubed paneer and cream.",
+    "ingredients": [
+      {
+        "name": "Spinach",
+        "quantity": 300,
+        "unit": "g"
+      },
+      {
+        "name": "Paneer",
+        "quantity": 200,
+        "unit": "g"
+      },
+      {
+        "name": "Onion",
+        "quantity": 80,
+        "unit": "g"
+      },
+      {
+        "name": "Garlic",
+        "quantity": 3,
+        "unit": "piece"
+      },
+      {
+        "name": "Ginger",
+        "quantity": 10,
+        "unit": "g"
+      },
+      {
+        "name": "Cream",
+        "quantity": 40,
+        "unit": "ml"
+      },
+      {
+        "name": "Garam masala",
+        "quantity": 3,
+        "unit": "g"
+      },
+      {
+        "name": "Sunflower oil",
+        "quantity": 20,
+        "unit": "ml"
+      },
+      {
+        "name": "Salt",
+        "quantity": 4,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "key": "aloo_gobi",
+    "name": "Potato and cauliflower stir fry",
+    "dietary_category": "vegan",
+    "servings": 3,
+    "steps": "Saute cumin seeds and onion in oil. Add the potato and cauliflower with turmeric, coriander powder and salt. Cook on a low flame covered until tender, stirring now and then.",
+    "ingredients": [
+      {
+        "name": "Potato",
+        "quantity": 250,
+        "unit": "g"
+      },
+      {
+        "name": "Cauliflower",
+        "quantity": 300,
+        "unit": "g"
+      },
+      {
+        "name": "Onion",
+        "quantity": 80,
+        "unit": "g"
+      },
+      {
+        "name": "Turmeric",
+        "quantity": 2,
+        "unit": "g"
+      },
+      {
+        "name": "Coriander powder",
+        "quantity": 4,
+        "unit": "g"
+      },
+      {
+        "name": "Cumin seeds",
+        "quantity": 3,
+        "unit": "g"
+      },
+      {
+        "name": "Sunflower oil",
+        "quantity": 25,
+        "unit": "ml"
+      },
+      {
+        "name": "Salt",
+        "quantity": 4,
+        "unit": "g"
+      },
+      {
+        "name": "Coriander leaves",
+        "quantity": 8,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "key": "bhindi_masala",
+    "name": "Okra stir fry",
+    "dietary_category": "vegan",
+    "servings": 3,
+    "steps": "Slice the okra. Saute onion in oil in a wide pan, add the okra with turmeric, coriander powder and red chilli powder, and fry uncovered until it is no longer sticky.",
+    "ingredients": [
+      {
+        "name": "Okra",
+        "quantity": 350,
+        "unit": "g"
+      },
+      {
+        "name": "Onion",
+        "quantity": 100,
+        "unit": "g"
+      },
+      {
+        "name": "Turmeric",
+        "quantity": 2,
+        "unit": "g"
+      },
+      {
+        "name": "Coriander powder",
+        "quantity": 4,
+        "unit": "g"
+      },
+      {
+        "name": "Red chilli powder",
+        "quantity": 2,
+        "unit": "g"
+      },
+      {
+        "name": "Sunflower oil",
+        "quantity": 25,
+        "unit": "ml"
+      },
+      {
+        "name": "Salt",
+        "quantity": 4,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "key": "baingan_bharta",
+    "name": "Eggplant mash",
+    "dietary_category": "vegan",
+    "servings": 3,
+    "steps": "Char the eggplant in a pan until the skin blisters, then peel and mash it. Saute onion, garlic and tomato in oil, stir the mashed eggplant through, and simmer with the spices.",
+    "ingredients": [
+      {
+        "name": "Eggplant",
+        "quantity": 400,
+        "unit": "g"
+      },
+      {
+        "name": "Onion",
+        "quantity": 100,
+        "unit": "g"
+      },
+      {
+        "name": "Tomato",
+        "quantity": 120,
+        "unit": "g"
+      },
+      {
+        "name": "Garlic",
+        "quantity": 3,
+        "unit": "piece"
+      },
+      {
+        "name": "Green chilli",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "name": "Turmeric",
+        "quantity": 2,
+        "unit": "g"
+      },
+      {
+        "name": "Sunflower oil",
+        "quantity": 25,
+        "unit": "ml"
+      },
+      {
+        "name": "Salt",
+        "quantity": 4,
+        "unit": "g"
+      },
+      {
+        "name": "Coriander leaves",
+        "quantity": 8,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "key": "lauki_sabzi",
+    "name": "Bottle gourd curry",
+    "dietary_category": "vegan",
+    "servings": 3,
+    "steps": "Saute cumin seeds and asafoetida in oil. Add the diced bottle gourd and tomato with turmeric and salt, then simmer covered until soft.",
+    "ingredients": [
+      {
+        "name": "Bottle gourd",
+        "quantity": 400,
+        "unit": "g"
+      },
+      {
+        "name": "Tomato",
+        "quantity": 100,
+        "unit": "g"
+      },
+      {
+        "name": "Cumin seeds",
+        "quantity": 3,
+        "unit": "g"
+      },
+      {
+        "name": "Asafoetida",
+        "quantity": 1,
+        "unit": "g"
+      },
+      {
+        "name": "Turmeric",
+        "quantity": 2,
+        "unit": "g"
+      },
+      {
+        "name": "Sunflower oil",
+        "quantity": 15,
+        "unit": "ml"
+      },
+      {
+        "name": "Salt",
+        "quantity": 4,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "key": "pumpkin_sabzi",
+    "name": "Sweet and sour pumpkin",
+    "dietary_category": "vegan",
+    "servings": 3,
+    "steps": "Saute fenugreek seeds and mustard seeds in oil. Add the pumpkin with turmeric, salt and jaggery, then simmer covered until it collapses. Finish with tamarind.",
+    "ingredients": [
+      {
+        "name": "Pumpkin",
+        "quantity": 400,
+        "unit": "g"
+      },
+      {
+        "name": "Fenugreek seeds",
+        "quantity": 2,
+        "unit": "g"
+      },
+      {
+        "name": "Mustard seeds",
+        "quantity": 2,
+        "unit": "g"
+      },
+      {
+        "name": "Turmeric",
+        "quantity": 2,
+        "unit": "g"
+      },
+      {
+        "name": "Jaggery",
+        "quantity": 20,
+        "unit": "g"
+      },
+      {
+        "name": "Tamarind",
+        "quantity": 10,
+        "unit": "g"
+      },
+      {
+        "name": "Mustard oil",
+        "quantity": 15,
+        "unit": "ml"
+      },
+      {
+        "name": "Salt",
+        "quantity": 4,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "key": "soya_chunk_curry",
+    "name": "Soya chunk curry",
+    "dietary_category": "vegan",
+    "servings": 3,
+    "steps": "Soak the soya chunks in hot water and squeeze them dry. Saute onion, garlic and ginger in oil, add tomato and spices, then simmer the chunks in the sauce until they soak it up.",
+    "ingredients": [
+      {
+        "name": "Soya chunks",
+        "quantity": 100,
+        "unit": "g"
+      },
+      {
+        "name": "Onion",
+        "quantity": 100,
+        "unit": "g"
+      },
+      {
+        "name": "Tomato",
+        "quantity": 150,
+        "unit": "g"
+      },
+      {
+        "name": "Garlic",
+        "quantity": 3,
+        "unit": "piece"
+      },
+      {
+        "name": "Ginger",
+        "quantity": 10,
+        "unit": "g"
+      },
+      {
+        "name": "Turmeric",
+        "quantity": 2,
+        "unit": "g"
+      },
+      {
+        "name": "Garam masala",
+        "quantity": 3,
+        "unit": "g"
+      },
+      {
+        "name": "Red chilli powder",
+        "quantity": 2,
+        "unit": "g"
+      },
+      {
+        "name": "Sunflower oil",
+        "quantity": 20,
+        "unit": "ml"
+      },
+      {
+        "name": "Salt",
+        "quantity": 4,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "key": "tofu_stir_fry",
+    "name": "Tofu and vegetable stir fry",
+    "dietary_category": "vegan",
+    "servings": 2,
+    "steps": "Fry the cubed tofu in a hot pan until golden and set it aside. Saute garlic, bell pepper, carrot and cabbage on a high flame, then return the tofu with soy sauce and sesame seeds.",
+    "ingredients": [
+      {
+        "name": "Tofu",
+        "quantity": 250,
+        "unit": "g"
+      },
+      {
+        "name": "Bell pepper",
+        "quantity": 100,
+        "unit": "g"
+      },
+      {
+        "name": "Carrot",
+        "quantity": 80,
+        "unit": "g"
+      },
+      {
+        "name": "Cabbage",
+        "quantity": 100,
+        "unit": "g"
+      },
+      {
+        "name": "Garlic",
+        "quantity": 3,
+        "unit": "piece"
+      },
+      {
+        "name": "Soy sauce",
+        "quantity": 25,
+        "unit": "ml"
+      },
+      {
+        "name": "Sesame seeds",
+        "quantity": 8,
+        "unit": "g"
+      },
+      {
+        "name": "Sunflower oil",
+        "quantity": 20,
+        "unit": "ml"
+      }
+    ]
+  },
+  {
+    "key": "veg_fried_rice",
+    "name": "Vegetable fried rice",
+    "dietary_category": "vegan",
+    "servings": 3,
+    "steps": "Saute garlic, spring onion, carrot, bell pepper and green peas in a hot pan. Add the cooked rice and soy sauce and stir fry on a high flame until heated through.",
+    "ingredients": [
+      {
+        "name": "Rice (white)",
+        "quantity": 200,
+        "unit": "g"
+      },
+      {
+        "name": "Carrot",
+        "quantity": 80,
+        "unit": "g"
+      },
+      {
+        "name": "Bell pepper",
+        "quantity": 80,
+        "unit": "g"
+      },
+      {
+        "name": "Green peas",
+        "quantity": 60,
+        "unit": "g"
+      },
+      {
+        "name": "Spring onion",
+        "quantity": 30,
+        "unit": "g"
+      },
+      {
+        "name": "Garlic",
+        "quantity": 3,
+        "unit": "piece"
+      },
+      {
+        "name": "Soy sauce",
+        "quantity": 25,
+        "unit": "ml"
+      },
+      {
+        "name": "Sunflower oil",
+        "quantity": 20,
+        "unit": "ml"
+      },
+      {
+        "name": "Salt",
+        "quantity": 3,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "key": "tomato_pasta",
+    "name": "Tomato pasta",
+    "dietary_category": "vegan",
+    "servings": 2,
+    "steps": "Bring a pan of salted water to the boil and cook the pasta until tender. Meanwhile saute garlic and onion in olive oil, add the tomato and simmer into a sauce. Toss the drained pasta through it.",
+    "ingredients": [
+      {
+        "name": "Pasta (dry)",
+        "quantity": 180,
+        "unit": "g"
+      },
+      {
+        "name": "Tomato",
+        "quantity": 250,
+        "unit": "g"
+      },
+      {
+        "name": "Onion",
+        "quantity": 60,
+        "unit": "g"
+      },
+      {
+        "name": "Garlic",
+        "quantity": 3,
+        "unit": "piece"
+      },
+      {
+        "name": "Olive oil",
+        "quantity": 20,
+        "unit": "ml"
+      },
+      {
+        "name": "Salt",
+        "quantity": 4,
+        "unit": "g"
+      },
+      {
+        "name": "Black pepper",
+        "quantity": 1,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "key": "mushroom_pasta",
+    "name": "Creamy mushroom pasta",
+    "dietary_category": "veg",
+    "servings": 2,
+    "steps": "Cook the pasta in a pan of salted water. Saute the sliced mushrooms and garlic in butter until browned, pour in the cream and simmer. Toss the drained pasta through the sauce.",
+    "ingredients": [
+      {
+        "name": "Pasta (dry)",
+        "quantity": 180,
+        "unit": "g"
+      },
+      {
+        "name": "Mushroom",
+        "quantity": 200,
+        "unit": "g"
+      },
+      {
+        "name": "Garlic",
+        "quantity": 3,
+        "unit": "piece"
+      },
+      {
+        "name": "Butter",
+        "quantity": 20,
+        "unit": "g"
+      },
+      {
+        "name": "Cream",
+        "quantity": 80,
+        "unit": "ml"
+      },
+      {
+        "name": "Salt",
+        "quantity": 3,
+        "unit": "g"
+      },
+      {
+        "name": "Black pepper",
+        "quantity": 1,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "key": "masala_omelette",
+    "name": "Masala omelette",
+    "dietary_category": "egg",
+    "servings": 1,
+    "steps": "Beat the eggs with onion, tomato, green chilli, coriander leaves and salt. Pour into an oiled pan and fry on a low flame until set, then fold it over.",
+    "ingredients": [
+      {
+        "name": "Egg",
+        "quantity": 3,
+        "unit": "piece"
+      },
+      {
+        "name": "Onion",
+        "quantity": 40,
+        "unit": "g"
+      },
+      {
+        "name": "Tomato",
+        "quantity": 40,
+        "unit": "g"
+      },
+      {
+        "name": "Green chilli",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "name": "Coriander leaves",
+        "quantity": 6,
+        "unit": "g"
+      },
+      {
+        "name": "Sunflower oil",
+        "quantity": 10,
+        "unit": "ml"
+      },
+      {
+        "name": "Salt",
+        "quantity": 2,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "key": "egg_bhurji",
+    "name": "Egg bhurji",
+    "dietary_category": "egg",
+    "servings": 2,
+    "steps": "Saute onion, tomato, green chilli and turmeric in oil. Pour in the beaten eggs and scramble them on a low flame until just set. Finish with coriander leaves.",
+    "ingredients": [
+      {
+        "name": "Egg",
+        "quantity": 4,
+        "unit": "piece"
+      },
+      {
+        "name": "Onion",
+        "quantity": 80,
+        "unit": "g"
+      },
+      {
+        "name": "Tomato",
+        "quantity": 80,
+        "unit": "g"
+      },
+      {
+        "name": "Green chilli",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "name": "Turmeric",
+        "quantity": 1,
+        "unit": "g"
+      },
+      {
+        "name": "Sunflower oil",
+        "quantity": 15,
+        "unit": "ml"
+      },
+      {
+        "name": "Salt",
+        "quantity": 3,
+        "unit": "g"
+      },
+      {
+        "name": "Coriander leaves",
+        "quantity": 8,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "key": "egg_curry",
+    "name": "Egg curry",
+    "dietary_category": "egg",
+    "servings": 3,
+    "steps": "Hard boil the eggs in a pan of water and peel them. Saute onion, garlic and ginger in oil, add tomato and the spices, then simmer into a sauce and slip the eggs in.",
+    "ingredients": [
+      {
+        "name": "Egg",
+        "quantity": 6,
+        "unit": "piece"
+      },
+      {
+        "name": "Onion",
+        "quantity": 120,
+        "unit": "g"
+      },
+      {
+        "name": "Tomato",
+        "quantity": 150,
+        "unit": "g"
+      },
+      {
+        "name": "Garlic",
+        "quantity": 3,
+        "unit": "piece"
+      },
+      {
+        "name": "Ginger",
+        "quantity": 10,
+        "unit": "g"
+      },
+      {
+        "name": "Turmeric",
+        "quantity": 2,
+        "unit": "g"
+      },
+      {
+        "name": "Garam masala",
+        "quantity": 3,
+        "unit": "g"
+      },
+      {
+        "name": "Red chilli powder",
+        "quantity": 2,
+        "unit": "g"
+      },
+      {
+        "name": "Sunflower oil",
+        "quantity": 25,
+        "unit": "ml"
+      },
+      {
+        "name": "Salt",
+        "quantity": 4,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "key": "chicken_curry",
+    "name": "Chicken curry",
+    "dietary_category": "non_veg",
+    "servings": 4,
+    "steps": "Saute onion, garlic and ginger in oil until golden. Add tomato with turmeric, coriander powder, red chilli powder and garam masala. Add the chicken and simmer covered until cooked through.",
+    "ingredients": [
+      {
+        "name": "Chicken breast",
+        "quantity": 500,
+        "unit": "g"
+      },
+      {
+        "name": "Onion",
+        "quantity": 150,
+        "unit": "g"
+      },
+      {
+        "name": "Tomato",
+        "quantity": 200,
+        "unit": "g"
+      },
+      {
+        "name": "Garlic",
+        "quantity": 5,
+        "unit": "piece"
+      },
+      {
+        "name": "Ginger",
+        "quantity": 15,
+        "unit": "g"
+      },
+      {
+        "name": "Turmeric",
+        "quantity": 2,
+        "unit": "g"
+      },
+      {
+        "name": "Coriander powder",
+        "quantity": 5,
+        "unit": "g"
+      },
+      {
+        "name": "Red chilli powder",
+        "quantity": 3,
+        "unit": "g"
+      },
+      {
+        "name": "Garam masala",
+        "quantity": 4,
+        "unit": "g"
+      },
+      {
+        "name": "Sunflower oil",
+        "quantity": 30,
+        "unit": "ml"
+      },
+      {
+        "name": "Salt",
+        "quantity": 5,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "key": "chicken_stir_fry",
+    "name": "Chicken and pepper stir fry",
+    "dietary_category": "non_veg",
+    "servings": 2,
+    "steps": "Slice the chicken thin. Fry it in a hot pan until browned, then add bell pepper, spring onion and garlic. Stir in soy sauce and black pepper and cook on a high flame for two more minutes.",
+    "ingredients": [
+      {
+        "name": "Chicken breast",
+        "quantity": 300,
+        "unit": "g"
+      },
+      {
+        "name": "Bell pepper",
+        "quantity": 120,
+        "unit": "g"
+      },
+      {
+        "name": "Spring onion",
+        "quantity": 40,
+        "unit": "g"
+      },
+      {
+        "name": "Garlic",
+        "quantity": 3,
+        "unit": "piece"
+      },
+      {
+        "name": "Soy sauce",
+        "quantity": 25,
+        "unit": "ml"
+      },
+      {
+        "name": "Black pepper",
+        "quantity": 2,
+        "unit": "g"
+      },
+      {
+        "name": "Sunflower oil",
+        "quantity": 15,
+        "unit": "ml"
+      }
+    ]
+  },
+  {
+    "key": "fish_curry",
+    "name": "Fish curry",
+    "dietary_category": "non_veg",
+    "servings": 3,
+    "steps": "Saute mustard seeds, curry leaves, onion and garlic in mustard oil. Add tomato, turmeric and red chilli powder and simmer. Slip the fish in and cook gently until it flakes.",
+    "ingredients": [
+      {
+        "name": "Fish fillet",
+        "quantity": 400,
+        "unit": "g"
+      },
+      {
+        "name": "Onion",
+        "quantity": 100,
+        "unit": "g"
+      },
+      {
+        "name": "Tomato",
+        "quantity": 150,
+        "unit": "g"
+      },
+      {
+        "name": "Garlic",
+        "quantity": 4,
+        "unit": "piece"
+      },
+      {
+        "name": "Curry leaves",
+        "quantity": 3,
+        "unit": "g"
+      },
+      {
+        "name": "Mustard seeds",
+        "quantity": 2,
+        "unit": "g"
+      },
+      {
+        "name": "Turmeric",
+        "quantity": 2,
+        "unit": "g"
+      },
+      {
+        "name": "Red chilli powder",
+        "quantity": 3,
+        "unit": "g"
+      },
+      {
+        "name": "Tamarind",
+        "quantity": 15,
+        "unit": "g"
+      },
+      {
+        "name": "Mustard oil",
+        "quantity": 25,
+        "unit": "ml"
+      },
+      {
+        "name": "Salt",
+        "quantity": 4,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "key": "prawn_masala",
+    "name": "Prawn masala",
+    "dietary_category": "non_veg",
+    "servings": 3,
+    "steps": "Saute onion, garlic and ginger in oil. Add tomato and the spices and cook down. Add the prawns and fry on a high flame for four minutes until they turn opaque.",
+    "ingredients": [
+      {
+        "name": "Prawns",
+        "quantity": 350,
+        "unit": "g"
+      },
+      {
+        "name": "Onion",
+        "quantity": 100,
+        "unit": "g"
+      },
+      {
+        "name": "Tomato",
+        "quantity": 120,
+        "unit": "g"
+      },
+      {
+        "name": "Garlic",
+        "quantity": 4,
+        "unit": "piece"
+      },
+      {
+        "name": "Ginger",
+        "quantity": 10,
+        "unit": "g"
+      },
+      {
+        "name": "Turmeric",
+        "quantity": 2,
+        "unit": "g"
+      },
+      {
+        "name": "Garam masala",
+        "quantity": 3,
+        "unit": "g"
+      },
+      {
+        "name": "Red chilli powder",
+        "quantity": 2,
+        "unit": "g"
+      },
+      {
+        "name": "Sunflower oil",
+        "quantity": 20,
+        "unit": "ml"
+      },
+      {
+        "name": "Salt",
+        "quantity": 4,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "key": "lamb_keema",
+    "name": "Lamb keema",
+    "dietary_category": "non_veg",
+    "servings": 4,
+    "steps": "Saute onion, garlic and ginger in oil. Add the minced lamb and fry until browned. Stir in tomato, green peas and the spices, then simmer until the liquid cooks off.",
+    "ingredients": [
+      {
+        "name": "Lamb",
+        "quantity": 500,
+        "unit": "g"
+      },
+      {
+        "name": "Onion",
+        "quantity": 150,
+        "unit": "g"
+      },
+      {
+        "name": "Tomato",
+        "quantity": 150,
+        "unit": "g"
+      },
+      {
+        "name": "Green peas",
+        "quantity": 100,
+        "unit": "g"
+      },
+      {
+        "name": "Garlic",
+        "quantity": 5,
+        "unit": "piece"
+      },
+      {
+        "name": "Ginger",
+        "quantity": 15,
+        "unit": "g"
+      },
+      {
+        "name": "Turmeric",
+        "quantity": 2,
+        "unit": "g"
+      },
+      {
+        "name": "Garam masala",
+        "quantity": 4,
+        "unit": "g"
+      },
+      {
+        "name": "Red chilli powder",
+        "quantity": 3,
+        "unit": "g"
+      },
+      {
+        "name": "Sunflower oil",
+        "quantity": 25,
+        "unit": "ml"
+      },
+      {
+        "name": "Salt",
+        "quantity": 5,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "key": "vermicelli_upma",
+    "name": "Vermicelli upma",
+    "dietary_category": "vegan",
+    "servings": 2,
+    "steps": "Dry roast the vermicelli in a pan until golden. Saute mustard seeds, curry leaves, onion and carrot in oil, add water and simmer, then stir in the vermicelli until it absorbs the liquid.",
+    "ingredients": [
+      {
+        "name": "Vermicelli",
+        "quantity": 150,
+        "unit": "g"
+      },
+      {
+        "name": "Onion",
+        "quantity": 80,
+        "unit": "g"
+      },
+      {
+        "name": "Carrot",
+        "quantity": 60,
+        "unit": "g"
+      },
+      {
+        "name": "Green peas",
+        "quantity": 50,
+        "unit": "g"
+      },
+      {
+        "name": "Curry leaves",
+        "quantity": 3,
+        "unit": "g"
+      },
+      {
+        "name": "Mustard seeds",
+        "quantity": 2,
+        "unit": "g"
+      },
+      {
+        "name": "Sunflower oil",
+        "quantity": 20,
+        "unit": "ml"
+      },
+      {
+        "name": "Salt",
+        "quantity": 4,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "key": "besan_free_veg_soup",
+    "name": "Mixed vegetable soup",
+    "dietary_category": "vegan",
+    "servings": 3,
+    "steps": "Saute onion, garlic and carrot in olive oil in a deep pan. Add cabbage, tomato and water, then simmer for twenty minutes. Season with salt and black pepper.",
+    "ingredients": [
+      {
+        "name": "Carrot",
+        "quantity": 120,
+        "unit": "g"
+      },
+      {
+        "name": "Cabbage",
+        "quantity": 150,
+        "unit": "g"
+      },
+      {
+        "name": "Tomato",
+        "quantity": 150,
+        "unit": "g"
+      },
+      {
+        "name": "Onion",
+        "quantity": 80,
+        "unit": "g"
+      },
+      {
+        "name": "Garlic",
+        "quantity": 3,
+        "unit": "piece"
+      },
+      {
+        "name": "Olive oil",
+        "quantity": 15,
+        "unit": "ml"
+      },
+      {
+        "name": "Salt",
+        "quantity": 4,
+        "unit": "g"
+      },
+      {
+        "name": "Black pepper",
+        "quantity": 2,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "key": "quinoa_pilaf",
+    "name": "Quinoa pilaf",
+    "dietary_category": "vegan",
+    "servings": 2,
+    "steps": "Saute onion, garlic and bell pepper in olive oil. Add the rinsed quinoa with water and simmer covered until the grains open. Fork through sweet corn and coriander leaves.",
+    "ingredients": [
+      {
+        "name": "Quinoa",
+        "quantity": 150,
+        "unit": "g"
+      },
+      {
+        "name": "Onion",
+        "quantity": 70,
+        "unit": "g"
+      },
+      {
+        "name": "Bell pepper",
+        "quantity": 80,
+        "unit": "g"
+      },
+      {
+        "name": "Sweet corn",
+        "quantity": 80,
+        "unit": "g"
+      },
+      {
+        "name": "Garlic",
+        "quantity": 3,
+        "unit": "piece"
+      },
+      {
+        "name": "Olive oil",
+        "quantity": 15,
+        "unit": "ml"
+      },
+      {
+        "name": "Salt",
+        "quantity": 4,
+        "unit": "g"
+      },
+      {
+        "name": "Coriander leaves",
+        "quantity": 8,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "key": "sweet_potato_mash",
+    "name": "Sweet potato mash",
+    "dietary_category": "veg",
+    "servings": 3,
+    "steps": "Simmer the diced sweet potato in a pan of water until soft, then drain. Mash with butter, milk, salt and black pepper.",
+    "ingredients": [
+      {
+        "name": "Sweet potato",
+        "quantity": 500,
+        "unit": "g"
+      },
+      {
+        "name": "Butter",
+        "quantity": 25,
+        "unit": "g"
+      },
+      {
+        "name": "Milk",
+        "quantity": 60,
+        "unit": "ml"
+      },
+      {
+        "name": "Salt",
+        "quantity": 4,
+        "unit": "g"
+      },
+      {
+        "name": "Black pepper",
+        "quantity": 1,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "key": "baked_vegetables",
+    "name": "Oven roasted vegetables",
+    "dietary_category": "vegan",
+    "servings": 3,
+    "steps": "Preheat the oven to 200C. Toss the potato, carrot, zucchini and bell pepper with olive oil, salt and black pepper. Roast for thirty five minutes, turning once.",
+    "ingredients": [
+      {
+        "name": "Potato",
+        "quantity": 300,
+        "unit": "g"
+      },
+      {
+        "name": "Carrot",
+        "quantity": 150,
+        "unit": "g"
+      },
+      {
+        "name": "Zucchini",
+        "quantity": 150,
+        "unit": "g"
+      },
+      {
+        "name": "Bell pepper",
+        "quantity": 120,
+        "unit": "g"
+      },
+      {
+        "name": "Olive oil",
+        "quantity": 25,
+        "unit": "ml"
+      },
+      {
+        "name": "Salt",
+        "quantity": 5,
+        "unit": "g"
+      },
+      {
+        "name": "Black pepper",
+        "quantity": 2,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "key": "baked_chicken",
+    "name": "Oven baked chicken breast",
+    "dietary_category": "non_veg",
+    "servings": 3,
+    "steps": "Preheat the oven to 190C. Rub the chicken with olive oil, garlic, salt, black pepper and red chilli powder. Bake for twenty five minutes until cooked through.",
+    "ingredients": [
+      {
+        "name": "Chicken breast",
+        "quantity": 500,
+        "unit": "g"
+      },
+      {
+        "name": "Olive oil",
+        "quantity": 20,
+        "unit": "ml"
+      },
+      {
+        "name": "Garlic",
+        "quantity": 4,
+        "unit": "piece"
+      },
+      {
+        "name": "Salt",
+        "quantity": 4,
+        "unit": "g"
+      },
+      {
+        "name": "Black pepper",
+        "quantity": 2,
+        "unit": "g"
+      },
+      {
+        "name": "Red chilli powder",
+        "quantity": 2,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "key": "baked_paneer_tikka",
+    "name": "Oven baked paneer tikka",
+    "dietary_category": "veg",
+    "servings": 3,
+    "steps": "Marinate the paneer and bell pepper in yogurt with garam masala, turmeric, red chilli powder, ginger and salt. Preheat the oven to 210C and bake on a tray for eighteen minutes.",
+    "ingredients": [
+      {
+        "name": "Paneer",
+        "quantity": 300,
+        "unit": "g"
+      },
+      {
+        "name": "Bell pepper",
+        "quantity": 120,
+        "unit": "g"
+      },
+      {
+        "name": "Onion",
+        "quantity": 80,
+        "unit": "g"
+      },
+      {
+        "name": "Yogurt",
+        "quantity": 120,
+        "unit": "g"
+      },
+      {
+        "name": "Garam masala",
+        "quantity": 4,
+        "unit": "g"
+      },
+      {
+        "name": "Turmeric",
+        "quantity": 2,
+        "unit": "g"
+      },
+      {
+        "name": "Red chilli powder",
+        "quantity": 3,
+        "unit": "g"
+      },
+      {
+        "name": "Ginger",
+        "quantity": 10,
+        "unit": "g"
+      },
+      {
+        "name": "Salt",
+        "quantity": 4,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "key": "baked_fish",
+    "name": "Oven baked fish with lemon",
+    "dietary_category": "non_veg",
+    "servings": 2,
+    "steps": "Preheat the oven to 200C. Lay the fish on a tray, drizzle with olive oil and lemon juice, and season with garlic, salt and black pepper. Bake for sixteen minutes.",
+    "ingredients": [
+      {
+        "name": "Fish fillet",
+        "quantity": 350,
+        "unit": "g"
+      },
+      {
+        "name": "Olive oil",
+        "quantity": 15,
+        "unit": "ml"
+      },
+      {
+        "name": "Lemon",
+        "quantity": 30,
+        "unit": "g"
+      },
+      {
+        "name": "Garlic",
+        "quantity": 3,
+        "unit": "piece"
+      },
+      {
+        "name": "Salt",
+        "quantity": 3,
+        "unit": "g"
+      },
+      {
+        "name": "Black pepper",
+        "quantity": 2,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "key": "baked_stuffed_potato",
+    "name": "Oven baked stuffed potatoes",
+    "dietary_category": "veg",
+    "servings": 2,
+    "steps": "Preheat the oven to 200C and bake the potatoes for fifty minutes. Split them, mix the flesh with cheddar cheese, butter and spring onion, refill the skins and bake for ten minutes more.",
+    "ingredients": [
+      {
+        "name": "Potato",
+        "quantity": 500,
+        "unit": "g"
+      },
+      {
+        "name": "Cheddar cheese",
+        "quantity": 80,
+        "unit": "g"
+      },
+      {
+        "name": "Butter",
+        "quantity": 20,
+        "unit": "g"
+      },
+      {
+        "name": "Spring onion",
+        "quantity": 30,
+        "unit": "g"
+      },
+      {
+        "name": "Salt",
+        "quantity": 3,
+        "unit": "g"
+      },
+      {
+        "name": "Black pepper",
+        "quantity": 1,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "key": "granola_bake",
+    "name": "Oven baked oat granola",
+    "dietary_category": "veg",
+    "servings": 4,
+    "steps": "Preheat the oven to 160C. Mix the oats, almonds, sunflower seeds and desiccated coconut with honey and coconut oil. Bake on a tray for twenty minutes, stirring once, then mix in raisins.",
+    "ingredients": [
+      {
+        "name": "Rolled oats",
+        "quantity": 250,
+        "unit": "g"
+      },
+      {
+        "name": "Almonds",
+        "quantity": 60,
+        "unit": "g"
+      },
+      {
+        "name": "Sunflower seeds",
+        "quantity": 40,
+        "unit": "g"
+      },
+      {
+        "name": "Desiccated coconut",
+        "quantity": 40,
+        "unit": "g"
+      },
+      {
+        "name": "Honey",
+        "quantity": 80,
+        "unit": "g"
+      },
+      {
+        "name": "Coconut oil",
+        "quantity": 40,
+        "unit": "ml"
+      },
+      {
+        "name": "Raisins",
+        "quantity": 50,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "key": "air_fryer_potato_wedges",
+    "name": "Air fryer potato wedges",
+    "dietary_category": "vegan",
+    "servings": 2,
+    "steps": "Cut the potato into wedges and toss with olive oil, salt, black pepper and red chilli powder. Air fry at 200C for eighteen minutes, shaking the basket halfway.",
+    "ingredients": [
+      {
+        "name": "Potato",
+        "quantity": 400,
+        "unit": "g"
+      },
+      {
+        "name": "Olive oil",
+        "quantity": 15,
+        "unit": "ml"
+      },
+      {
+        "name": "Salt",
+        "quantity": 4,
+        "unit": "g"
+      },
+      {
+        "name": "Black pepper",
+        "quantity": 2,
+        "unit": "g"
+      },
+      {
+        "name": "Red chilli powder",
+        "quantity": 2,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "key": "air_fryer_paneer_cubes",
+    "name": "Air fryer paneer cubes",
+    "dietary_category": "veg",
+    "servings": 2,
+    "steps": "Toss the paneer cubes with yogurt, garam masala, turmeric and salt. Air fry at 190C for twelve minutes until the edges colour.",
+    "ingredients": [
+      {
+        "name": "Paneer",
+        "quantity": 250,
+        "unit": "g"
+      },
+      {
+        "name": "Yogurt",
+        "quantity": 60,
+        "unit": "g"
+      },
+      {
+        "name": "Garam masala",
+        "quantity": 3,
+        "unit": "g"
+      },
+      {
+        "name": "Turmeric",
+        "quantity": 1,
+        "unit": "g"
+      },
+      {
+        "name": "Salt",
+        "quantity": 3,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "key": "air_fryer_chicken_bites",
+    "name": "Air fryer chicken bites",
+    "dietary_category": "non_veg",
+    "servings": 2,
+    "steps": "Cube the chicken and coat it with olive oil, garlic, black pepper, red chilli powder and salt. Air fry at 200C for fourteen minutes, shaking once.",
+    "ingredients": [
+      {
+        "name": "Chicken breast",
+        "quantity": 350,
+        "unit": "g"
+      },
+      {
+        "name": "Olive oil",
+        "quantity": 15,
+        "unit": "ml"
+      },
+      {
+        "name": "Garlic",
+        "quantity": 3,
+        "unit": "piece"
+      },
+      {
+        "name": "Black pepper",
+        "quantity": 2,
+        "unit": "g"
+      },
+      {
+        "name": "Red chilli powder",
+        "quantity": 2,
+        "unit": "g"
+      },
+      {
+        "name": "Salt",
+        "quantity": 3,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "key": "air_fryer_chickpea_snack",
+    "name": "Air fryer crisp chickpeas",
+    "dietary_category": "vegan",
+    "servings": 2,
+    "steps": "Pat the cooked chickpeas dry and toss with olive oil, salt, turmeric and red chilli powder. Air fry at 190C for sixteen minutes until crisp.",
+    "ingredients": [
+      {
+        "name": "Chickpeas (dried)",
+        "quantity": 200,
+        "unit": "g"
+      },
+      {
+        "name": "Olive oil",
+        "quantity": 15,
+        "unit": "ml"
+      },
+      {
+        "name": "Salt",
+        "quantity": 3,
+        "unit": "g"
+      },
+      {
+        "name": "Turmeric",
+        "quantity": 1,
+        "unit": "g"
+      },
+      {
+        "name": "Red chilli powder",
+        "quantity": 2,
+        "unit": "g"
+      }
+    ]
+  }
+]
