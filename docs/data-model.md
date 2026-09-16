@@ -32,3 +32,31 @@ Relational (PostgreSQL). SQLAlchemy models + Alembic migrations. Names are indic
 
 ## Stats
 Aggregate `meal_logs` vs the profile's targets over weekly / monthly / custom windows for the progress charts.
+
+## Session boundary: the chosen trigger (decided in M2)
+
+`specs/02-api.md` allows either an inferred session boundary or an explicit
+endpoint, and requires the choice to be documented. Fuelo uses the **explicit
+`POST /me/session/start`**, which the app calls once on launch.
+
+Why explicit rather than inferred:
+- A server cannot reliably observe an app relaunch. The token outlives the
+  process, so "first authenticated request after a gap" would need an arbitrary
+  idle threshold, and that threshold would be invisible to the user.
+- An explicit call is directly testable. A3 and A4 assert against one endpoint
+  instead of against a timing rule.
+- It keeps the clearing rule in one place rather than spread across every
+  authenticated route.
+
+Behaviour: delete this user's `user_pantry` and `user_equipment` rows whose state
+is `tick`; leave every `cross` row untouched. The response reports how many rows
+of each kind were cleared, which is what makes the effect assertable in a test.
+
+The app must call it on launch and not on resume, since a backgrounded app coming
+back to the foreground is the same session and should keep its ticks.
+
+### Why "unset" is not a stored state
+The wire vocabulary has three values (`tick`, `cross`, `unset`) but the database
+enum has two. `unset` means no row exists, so setting an item to `unset` deletes
+its row. This keeps "has the user expressed an opinion about this item" a single
+question about row existence rather than a value check.
