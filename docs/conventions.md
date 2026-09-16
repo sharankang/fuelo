@@ -26,3 +26,35 @@ links: [architecture.md]
 ## Testing
 - Test on a physical Android phone throughout (hot reload). Defer iOS to the end.
 - Add a backend health route (`GET /`) and hit it from the phone before wiring real screens.
+
+## Local ports and the firewall (found during M2)
+
+Fuelo runs on **port 8010**, not 8000. Port 8000 on this Mac is held by an
+unrelated SSH tunnel, so the backend moved off it. The port appears in exactly
+two places: `app/lib/config.dart` and the uvicorn command.
+
+```bash
+# backend
+backend/.venv/bin/uvicorn app.main:app --host 0.0.0.0 --port 8010   # from backend/
+# classifier
+ml/.venv/bin/uvicorn service:app --host 0.0.0.0 --port 8001         # from ml/
+```
+
+### The phone also needs a firewall exception
+Binding to `0.0.0.0` is necessary but not sufficient. The macOS application
+firewall blocks inbound connections to the Python binary, so loopback answers
+while the LAN IP times out, and a phone sees the same timeout. Granting the
+exception needs sudo:
+
+```bash
+FW=/usr/libexec/ApplicationFirewall/socketfilterfw
+sudo "$FW" --add    "$(cd backend && .venv/bin/python -c 'import sys; print(sys.executable)')"
+sudo "$FW" --unblock "$(cd backend && .venv/bin/python -c 'import sys; print(sys.executable)')"
+```
+
+Verify from the Mac before reaching for the phone, since this fails the same way
+for both:
+
+```bash
+curl -s "http://$(ipconfig getifaddr en0):8010/"   # expect {"status":"ok"}
+```
