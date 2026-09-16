@@ -36,3 +36,6 @@ ml/*.pt
 # Test artifacts
 backend/.pytest_cache/
 app/.flutter-plugins-dependencies
+ml/dataset_raw/
+ml/dataset/
+ml/model/

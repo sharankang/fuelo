@@ -1,17 +1,30 @@
 {
-  "_comment": "Classifier label to recipe key. The real MobileNet model will be trained to emit exactly these label indices, so this file is the contract between ml/ and the recipe table. Every recipe_key must exist in data/recipes.json.",
+  "_comment": "Class to recipe contract. dataset_class is the folder/class name in the training set and is what the model actually predicts; the index order here IS the model's output order, so this file must not be reordered once a model is trained. recipe_key must exist in data/recipes.json, which the check in train.py enforces.",
+  "dataset": "rajistics/indian_food_images",
   "labels": [
-    {"label": "Red lentil dal", "recipe_key": "masoor_dal"},
-    {"label": "Chickpea curry", "recipe_key": "chana_masala"},
-    {"label": "Kidney bean curry", "recipe_key": "rajma_masala"},
-    {"label": "Spinach and paneer curry", "recipe_key": "palak_paneer"},
-    {"label": "Flattened rice poha", "recipe_key": "poha"},
-    {"label": "Semolina upma", "recipe_key": "upma"},
-    {"label": "Vegetable pulao", "recipe_key": "veg_pulao"},
-    {"label": "Masala omelette", "recipe_key": "masala_omelette"},
-    {"label": "Chicken curry", "recipe_key": "chicken_curry"},
-    {"label": "Tomato pasta", "recipe_key": "tomato_pasta"},
-    {"label": "Mixed fruit salad", "recipe_key": "fruit_salad"},
-    {"label": "Vegetable fried rice", "recipe_key": "veg_fried_rice"}
-  ]
+    {"dataset_class": "burger",        "label": "Vegetable burger",        "recipe_key": "veg_burger"},
+    {"dataset_class": "butter_naan",   "label": "Butter naan",             "recipe_key": "butter_naan"},
+    {"dataset_class": "chai",          "label": "Masala chai",             "recipe_key": "masala_chai"},
+    {"dataset_class": "chapati",       "label": "Chapati",                 "recipe_key": "chapati"},
+    {"dataset_class": "chole_bhature", "label": "Chickpea curry",          "recipe_key": "chana_masala"},
+    {"dataset_class": "dal_makhani",   "label": "Dal makhani",             "recipe_key": "dal_makhani"},
+    {"dataset_class": "dhokla",        "label": "Dhokla",                  "recipe_key": "dhokla"},
+    {"dataset_class": "fried_rice",    "label": "Vegetable fried rice",    "recipe_key": "veg_fried_rice"},
+    {"dataset_class": "idli",          "label": "Idli",                    "recipe_key": "idli"},
+    {"dataset_class": "jalebi",        "label": "Jalebi",                  "recipe_key": "jalebi"},
+    {"dataset_class": "kaathi_rolls",  "label": "Chicken kaathi roll",     "recipe_key": "kaathi_roll"},
+    {"dataset_class": "kadai_paneer",  "label": "Kadai paneer",            "recipe_key": "kadai_paneer"},
+    {"dataset_class": "kulfi",         "label": "Kulfi",                   "recipe_key": "kulfi"},
+    {"dataset_class": "masala_dosa",   "label": "Masala dosa",             "recipe_key": "masala_dosa"},
+    {"dataset_class": "momos",         "label": "Vegetable momos",         "recipe_key": "momos"},
+    {"dataset_class": "paani_puri",    "label": "Paani puri",              "recipe_key": "paani_puri"},
+    {"dataset_class": "pakode",        "label": "Onion pakode",            "recipe_key": "pakode"},
+    {"dataset_class": "pav_bhaji",     "label": "Pav bhaji",               "recipe_key": "pav_bhaji"},
+    {"dataset_class": "pizza",         "label": "Margherita pizza",        "recipe_key": "pizza"},
+    {"dataset_class": "samosa",        "label": "Samosa",                  "recipe_key": "samosa"}
+  ],
+  "_notes": {
+    "chole_bhature": "Chole is the chickpea curry; bhature is the bread served with it. Mapped to chana_masala, the curry Fuelo can cost out.",
+    "ordering": "Alphabetical by dataset_class, which matches torchvision ImageFolder's sorted class order. Keeping these in step is what lets a predicted index map straight to a recipe."
+  }
 }
