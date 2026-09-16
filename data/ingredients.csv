@@ -4,6 +4,7 @@ Brown rice,grain,"rice|brown|long-grain|raw",,,0.85
 Rolled oats,grain,"cereals|oats|regular and quick|not fortified|dry",,,0.4
 Whole wheat flour,grain,"wheat flour|whole-grain|soft wheat",,,0.6
 All-purpose flour,grain,"wheat flour|white|all-purpose|enriched|bleached",,,0.55
+Gram flour,grain,"chickpea flour|besan",,,0.55
 Semolina,grain,"semolina|enriched",,,0.6
 Flattened rice,grain,"rice|white|long-grain|regular|raw|enriched",Poha is parboiled flattened rice. USDA SR Legacy has no entry for it so plain raw white rice stands in for its composition.,,0.45
 Whole wheat bread,grain,"bread|whole-wheat|commercially prepared",,28,

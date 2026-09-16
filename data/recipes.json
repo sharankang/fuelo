@@ -2850,5 +2850,898 @@
         "unit": "g"
       }
     ]
+  },
+  {
+    "key": "samosa",
+    "name": "Samosa",
+    "dietary_category": "vegan",
+    "servings": 4,
+    "steps": "Simmer the potato in a pan of water until soft, then mash it with green peas, cumin seeds, coriander powder, turmeric and salt. Knead the flour with oil and water into a stiff dough, roll it, fill it and seal into cones. Deep fry in hot oil on a medium flame until golden.",
+    "ingredients": [
+      {
+        "name": "All-purpose flour",
+        "quantity": 250,
+        "unit": "g"
+      },
+      {
+        "name": "Potato",
+        "quantity": 300,
+        "unit": "g"
+      },
+      {
+        "name": "Green peas",
+        "quantity": 80,
+        "unit": "g"
+      },
+      {
+        "name": "Cumin seeds",
+        "quantity": 3,
+        "unit": "g"
+      },
+      {
+        "name": "Coriander powder",
+        "quantity": 4,
+        "unit": "g"
+      },
+      {
+        "name": "Turmeric",
+        "quantity": 1,
+        "unit": "g"
+      },
+      {
+        "name": "Green chilli",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "name": "Salt",
+        "quantity": 5,
+        "unit": "g"
+      },
+      {
+        "name": "Sunflower oil",
+        "quantity": 60,
+        "unit": "ml"
+      },
+      {
+        "name": "Coriander leaves",
+        "quantity": 8,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "key": "idli",
+    "name": "Idli",
+    "dietary_category": "vegan",
+    "servings": 4,
+    "steps": "Soak the rice and black gram separately, grind them to a batter and leave it to ferment overnight. Pour into greased moulds and steam in a covered pan over a low flame for twelve minutes until set.",
+    "ingredients": [
+      {
+        "name": "Rice (white)",
+        "quantity": 200,
+        "unit": "g"
+      },
+      {
+        "name": "Black gram",
+        "quantity": 100,
+        "unit": "g"
+      },
+      {
+        "name": "Salt",
+        "quantity": 5,
+        "unit": "g"
+      },
+      {
+        "name": "Sunflower oil",
+        "quantity": 10,
+        "unit": "ml"
+      }
+    ]
+  },
+  {
+    "key": "masala_dosa",
+    "name": "Masala dosa",
+    "dietary_category": "vegan",
+    "servings": 3,
+    "steps": "Ferment a batter of ground rice and black gram overnight. Saute mustard seeds, curry leaves, onion and turmeric in oil, then fold in the boiled potato to make the filling. Spread the batter thin and cook on a hot pan until crisp, then fill and fold.",
+    "ingredients": [
+      {
+        "name": "Rice (white)",
+        "quantity": 200,
+        "unit": "g"
+      },
+      {
+        "name": "Black gram",
+        "quantity": 80,
+        "unit": "g"
+      },
+      {
+        "name": "Potato",
+        "quantity": 300,
+        "unit": "g"
+      },
+      {
+        "name": "Onion",
+        "quantity": 80,
+        "unit": "g"
+      },
+      {
+        "name": "Mustard seeds",
+        "quantity": 2,
+        "unit": "g"
+      },
+      {
+        "name": "Curry leaves",
+        "quantity": 3,
+        "unit": "g"
+      },
+      {
+        "name": "Turmeric",
+        "quantity": 2,
+        "unit": "g"
+      },
+      {
+        "name": "Green chilli",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "name": "Sunflower oil",
+        "quantity": 30,
+        "unit": "ml"
+      },
+      {
+        "name": "Salt",
+        "quantity": 5,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "key": "chapati",
+    "name": "Chapati",
+    "dietary_category": "vegan",
+    "servings": 4,
+    "steps": "Knead the flour with salt, oil and water into a soft dough and rest it. Divide, roll each ball thin, and cook on a hot dry pan on a medium flame, turning until brown spots appear and it puffs.",
+    "ingredients": [
+      {
+        "name": "Whole wheat flour",
+        "quantity": 240,
+        "unit": "g"
+      },
+      {
+        "name": "Salt",
+        "quantity": 3,
+        "unit": "g"
+      },
+      {
+        "name": "Sunflower oil",
+        "quantity": 10,
+        "unit": "ml"
+      }
+    ]
+  },
+  {
+    "key": "butter_naan",
+    "name": "Butter naan",
+    "dietary_category": "veg",
+    "servings": 4,
+    "steps": "Knead the flour with yogurt, milk, sugar and salt into a soft dough and leave it to rise. Preheat the oven to its highest setting. Roll each piece into a teardrop, bake on a hot tray for six minutes, then brush with butter.",
+    "ingredients": [
+      {
+        "name": "All-purpose flour",
+        "quantity": 300,
+        "unit": "g"
+      },
+      {
+        "name": "Yogurt",
+        "quantity": 80,
+        "unit": "g"
+      },
+      {
+        "name": "Milk",
+        "quantity": 100,
+        "unit": "ml"
+      },
+      {
+        "name": "Sugar",
+        "quantity": 8,
+        "unit": "g"
+      },
+      {
+        "name": "Salt",
+        "quantity": 4,
+        "unit": "g"
+      },
+      {
+        "name": "Butter",
+        "quantity": 30,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "key": "dal_makhani",
+    "name": "Dal makhani",
+    "dietary_category": "veg",
+    "servings": 4,
+    "steps": "Soak the black gram and kidney beans overnight, then simmer them until completely soft. Saute ginger, garlic and tomato in butter with garam masala and red chilli powder, stir into the dal, and simmer on a low flame for an hour. Finish with cream.",
+    "ingredients": [
+      {
+        "name": "Black gram",
+        "quantity": 150,
+        "unit": "g"
+      },
+      {
+        "name": "Kidney beans",
+        "quantity": 50,
+        "unit": "g"
+      },
+      {
+        "name": "Tomato",
+        "quantity": 150,
+        "unit": "g"
+      },
+      {
+        "name": "Butter",
+        "quantity": 40,
+        "unit": "g"
+      },
+      {
+        "name": "Cream",
+        "quantity": 60,
+        "unit": "ml"
+      },
+      {
+        "name": "Ginger",
+        "quantity": 12,
+        "unit": "g"
+      },
+      {
+        "name": "Garlic",
+        "quantity": 4,
+        "unit": "piece"
+      },
+      {
+        "name": "Garam masala",
+        "quantity": 3,
+        "unit": "g"
+      },
+      {
+        "name": "Red chilli powder",
+        "quantity": 3,
+        "unit": "g"
+      },
+      {
+        "name": "Salt",
+        "quantity": 5,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "key": "dhokla",
+    "name": "Dhokla",
+    "dietary_category": "veg",
+    "servings": 4,
+    "steps": "Whisk the gram flour with yogurt, water, turmeric and salt into a smooth batter and rest it. Pour into a greased tin and steam in a covered pan over a low flame for eighteen minutes. Saute mustard seeds, curry leaves and green chilli in oil and pour the tempering over the top.",
+    "ingredients": [
+      {
+        "name": "Gram flour",
+        "quantity": 200,
+        "unit": "g"
+      },
+      {
+        "name": "Yogurt",
+        "quantity": 120,
+        "unit": "g"
+      },
+      {
+        "name": "Turmeric",
+        "quantity": 2,
+        "unit": "g"
+      },
+      {
+        "name": "Green chilli",
+        "quantity": 2,
+        "unit": "piece"
+      },
+      {
+        "name": "Mustard seeds",
+        "quantity": 3,
+        "unit": "g"
+      },
+      {
+        "name": "Curry leaves",
+        "quantity": 4,
+        "unit": "g"
+      },
+      {
+        "name": "Sugar",
+        "quantity": 10,
+        "unit": "g"
+      },
+      {
+        "name": "Sunflower oil",
+        "quantity": 20,
+        "unit": "ml"
+      },
+      {
+        "name": "Salt",
+        "quantity": 5,
+        "unit": "g"
+      },
+      {
+        "name": "Coriander leaves",
+        "quantity": 8,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "key": "jalebi",
+    "name": "Jalebi",
+    "dietary_category": "veg",
+    "servings": 4,
+    "steps": "Whisk the flour with yogurt and water into a batter and leave it to ferment. Simmer sugar and water into a syrup with cardamom. Pipe spirals of batter into hot ghee and fry on a medium flame until crisp, then soak them in the warm syrup.",
+    "ingredients": [
+      {
+        "name": "All-purpose flour",
+        "quantity": 150,
+        "unit": "g"
+      },
+      {
+        "name": "Yogurt",
+        "quantity": 60,
+        "unit": "g"
+      },
+      {
+        "name": "Sugar",
+        "quantity": 300,
+        "unit": "g"
+      },
+      {
+        "name": "Ghee",
+        "quantity": 80,
+        "unit": "g"
+      },
+      {
+        "name": "Cardamom",
+        "quantity": 2,
+        "unit": "g"
+      },
+      {
+        "name": "Lemon",
+        "quantity": 10,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "key": "kaathi_roll",
+    "name": "Chicken kaathi roll",
+    "dietary_category": "non_veg",
+    "servings": 3,
+    "steps": "Knead the flour into a dough and cook the rolls on a hot pan. Fry the chicken with ginger, garlic, turmeric, red chilli powder and garam masala until browned. Saute onion and bell pepper on a high flame, pile everything onto a roll with lemon juice and wrap.",
+    "ingredients": [
+      {
+        "name": "Whole wheat flour",
+        "quantity": 200,
+        "unit": "g"
+      },
+      {
+        "name": "Chicken breast",
+        "quantity": 300,
+        "unit": "g"
+      },
+      {
+        "name": "Onion",
+        "quantity": 100,
+        "unit": "g"
+      },
+      {
+        "name": "Bell pepper",
+        "quantity": 80,
+        "unit": "g"
+      },
+      {
+        "name": "Ginger",
+        "quantity": 10,
+        "unit": "g"
+      },
+      {
+        "name": "Garlic",
+        "quantity": 3,
+        "unit": "piece"
+      },
+      {
+        "name": "Turmeric",
+        "quantity": 2,
+        "unit": "g"
+      },
+      {
+        "name": "Red chilli powder",
+        "quantity": 3,
+        "unit": "g"
+      },
+      {
+        "name": "Garam masala",
+        "quantity": 3,
+        "unit": "g"
+      },
+      {
+        "name": "Sunflower oil",
+        "quantity": 25,
+        "unit": "ml"
+      },
+      {
+        "name": "Salt",
+        "quantity": 4,
+        "unit": "g"
+      },
+      {
+        "name": "Lemon",
+        "quantity": 15,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "key": "kadai_paneer",
+    "name": "Kadai paneer",
+    "dietary_category": "veg",
+    "servings": 3,
+    "steps": "Dry toast the coriander powder and red chilli powder in a pan and set aside. Saute onion, garlic and ginger in oil, add tomato and simmer into a thick sauce. Add bell pepper and the cubed paneer, stir in the toasted spices and cook on a high flame for four minutes.",
+    "ingredients": [
+      {
+        "name": "Paneer",
+        "quantity": 250,
+        "unit": "g"
+      },
+      {
+        "name": "Bell pepper",
+        "quantity": 120,
+        "unit": "g"
+      },
+      {
+        "name": "Onion",
+        "quantity": 100,
+        "unit": "g"
+      },
+      {
+        "name": "Tomato",
+        "quantity": 180,
+        "unit": "g"
+      },
+      {
+        "name": "Garlic",
+        "quantity": 3,
+        "unit": "piece"
+      },
+      {
+        "name": "Ginger",
+        "quantity": 10,
+        "unit": "g"
+      },
+      {
+        "name": "Coriander powder",
+        "quantity": 5,
+        "unit": "g"
+      },
+      {
+        "name": "Red chilli powder",
+        "quantity": 3,
+        "unit": "g"
+      },
+      {
+        "name": "Garam masala",
+        "quantity": 2,
+        "unit": "g"
+      },
+      {
+        "name": "Sunflower oil",
+        "quantity": 25,
+        "unit": "ml"
+      },
+      {
+        "name": "Salt",
+        "quantity": 4,
+        "unit": "g"
+      },
+      {
+        "name": "Coriander leaves",
+        "quantity": 8,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "key": "kulfi",
+    "name": "Kulfi",
+    "dietary_category": "veg",
+    "servings": 4,
+    "steps": "Simmer the milk in a wide pan on a low flame until it reduces by half, stirring so it does not catch. Stir in sugar, cardamom and chopped cashews, cool the mixture, then pour into moulds and freeze until solid.",
+    "ingredients": [
+      {
+        "name": "Milk",
+        "quantity": 800,
+        "unit": "ml"
+      },
+      {
+        "name": "Sugar",
+        "quantity": 80,
+        "unit": "g"
+      },
+      {
+        "name": "Cashews",
+        "quantity": 40,
+        "unit": "g"
+      },
+      {
+        "name": "Cardamom",
+        "quantity": 2,
+        "unit": "g"
+      },
+      {
+        "name": "Almonds",
+        "quantity": 30,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "key": "momos",
+    "name": "Vegetable momos",
+    "dietary_category": "vegan",
+    "servings": 3,
+    "steps": "Knead the flour and water into a dough and rest it. Saute cabbage, carrot, onion and garlic on a high flame with soy sauce and black pepper. Roll thin wrappers, fill and pleat them, then steam in a covered pan over a low flame for ten minutes.",
+    "ingredients": [
+      {
+        "name": "All-purpose flour",
+        "quantity": 250,
+        "unit": "g"
+      },
+      {
+        "name": "Cabbage",
+        "quantity": 200,
+        "unit": "g"
+      },
+      {
+        "name": "Carrot",
+        "quantity": 100,
+        "unit": "g"
+      },
+      {
+        "name": "Onion",
+        "quantity": 80,
+        "unit": "g"
+      },
+      {
+        "name": "Garlic",
+        "quantity": 4,
+        "unit": "piece"
+      },
+      {
+        "name": "Soy sauce",
+        "quantity": 20,
+        "unit": "ml"
+      },
+      {
+        "name": "Black pepper",
+        "quantity": 2,
+        "unit": "g"
+      },
+      {
+        "name": "Sunflower oil",
+        "quantity": 20,
+        "unit": "ml"
+      },
+      {
+        "name": "Salt",
+        "quantity": 4,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "key": "paani_puri",
+    "name": "Paani puri",
+    "dietary_category": "vegan",
+    "servings": 4,
+    "steps": "Simmer the potato and chickpeas in a pan until soft, then mash them with cumin seeds, red chilli powder and salt. Blend mint leaves, coriander leaves, green chilli and tamarind with cold water to make the spiced water. Fill the crisp semolina puris with the potato mixture and dip them in the water just before eating.",
+    "ingredients": [
+      {
+        "name": "Semolina",
+        "quantity": 150,
+        "unit": "g"
+      },
+      {
+        "name": "Potato",
+        "quantity": 250,
+        "unit": "g"
+      },
+      {
+        "name": "Chickpeas (dried)",
+        "quantity": 100,
+        "unit": "g"
+      },
+      {
+        "name": "Mint leaves",
+        "quantity": 20,
+        "unit": "g"
+      },
+      {
+        "name": "Coriander leaves",
+        "quantity": 20,
+        "unit": "g"
+      },
+      {
+        "name": "Green chilli",
+        "quantity": 2,
+        "unit": "piece"
+      },
+      {
+        "name": "Tamarind",
+        "quantity": 30,
+        "unit": "g"
+      },
+      {
+        "name": "Cumin seeds",
+        "quantity": 4,
+        "unit": "g"
+      },
+      {
+        "name": "Red chilli powder",
+        "quantity": 2,
+        "unit": "g"
+      },
+      {
+        "name": "Salt",
+        "quantity": 6,
+        "unit": "g"
+      },
+      {
+        "name": "Sunflower oil",
+        "quantity": 40,
+        "unit": "ml"
+      }
+    ]
+  },
+  {
+    "key": "pakode",
+    "name": "Onion pakode",
+    "dietary_category": "vegan",
+    "servings": 3,
+    "steps": "Mix the gram flour with sliced onion, green chilli, turmeric, red chilli powder, cumin seeds and salt, adding only enough water to bind. Drop spoonfuls into hot oil and fry on a medium flame until deep golden and crisp.",
+    "ingredients": [
+      {
+        "name": "Gram flour",
+        "quantity": 200,
+        "unit": "g"
+      },
+      {
+        "name": "Onion",
+        "quantity": 250,
+        "unit": "g"
+      },
+      {
+        "name": "Green chilli",
+        "quantity": 2,
+        "unit": "piece"
+      },
+      {
+        "name": "Turmeric",
+        "quantity": 2,
+        "unit": "g"
+      },
+      {
+        "name": "Red chilli powder",
+        "quantity": 3,
+        "unit": "g"
+      },
+      {
+        "name": "Cumin seeds",
+        "quantity": 3,
+        "unit": "g"
+      },
+      {
+        "name": "Coriander leaves",
+        "quantity": 10,
+        "unit": "g"
+      },
+      {
+        "name": "Sunflower oil",
+        "quantity": 80,
+        "unit": "ml"
+      },
+      {
+        "name": "Salt",
+        "quantity": 5,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "key": "pav_bhaji",
+    "name": "Pav bhaji",
+    "dietary_category": "veg",
+    "servings": 4,
+    "steps": "Simmer the potato, green peas and cauliflower in a pan until soft and mash them. Saute onion, bell pepper and tomato in butter, add garam masala and red chilli powder, then stir the mashed vegetables through and simmer until thick. Toast the bread in butter on the pan and serve alongside.",
+    "ingredients": [
+      {
+        "name": "Potato",
+        "quantity": 300,
+        "unit": "g"
+      },
+      {
+        "name": "Green peas",
+        "quantity": 100,
+        "unit": "g"
+      },
+      {
+        "name": "Cauliflower",
+        "quantity": 150,
+        "unit": "g"
+      },
+      {
+        "name": "Tomato",
+        "quantity": 200,
+        "unit": "g"
+      },
+      {
+        "name": "Onion",
+        "quantity": 120,
+        "unit": "g"
+      },
+      {
+        "name": "Bell pepper",
+        "quantity": 100,
+        "unit": "g"
+      },
+      {
+        "name": "Butter",
+        "quantity": 60,
+        "unit": "g"
+      },
+      {
+        "name": "Garam masala",
+        "quantity": 5,
+        "unit": "g"
+      },
+      {
+        "name": "Red chilli powder",
+        "quantity": 4,
+        "unit": "g"
+      },
+      {
+        "name": "Whole wheat bread",
+        "quantity": 4,
+        "unit": "piece"
+      },
+      {
+        "name": "Salt",
+        "quantity": 5,
+        "unit": "g"
+      },
+      {
+        "name": "Lemon",
+        "quantity": 20,
+        "unit": "g"
+      },
+      {
+        "name": "Coriander leaves",
+        "quantity": 10,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "key": "pizza",
+    "name": "Margherita pizza",
+    "dietary_category": "veg",
+    "servings": 3,
+    "steps": "Knead the flour with olive oil, sugar and salt into a dough and leave it to rise. Preheat the oven to its highest setting. Spread a thick tomato sauce over the rolled base, cover with mozzarella, and bake on a hot tray for ten minutes until the crust blisters.",
+    "ingredients": [
+      {
+        "name": "All-purpose flour",
+        "quantity": 300,
+        "unit": "g"
+      },
+      {
+        "name": "Tomato",
+        "quantity": 250,
+        "unit": "g"
+      },
+      {
+        "name": "Mozzarella cheese",
+        "quantity": 200,
+        "unit": "g"
+      },
+      {
+        "name": "Olive oil",
+        "quantity": 30,
+        "unit": "ml"
+      },
+      {
+        "name": "Garlic",
+        "quantity": 2,
+        "unit": "piece"
+      },
+      {
+        "name": "Sugar",
+        "quantity": 5,
+        "unit": "g"
+      },
+      {
+        "name": "Salt",
+        "quantity": 5,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "key": "veg_burger",
+    "name": "Vegetable burger",
+    "dietary_category": "veg",
+    "servings": 2,
+    "steps": "Simmer the potato in a pan until soft, mash it with sweet corn, black pepper and salt, and shape into patties. Fry the patties in oil on a medium flame until crisp on both sides. Build the burger with lettuce, tomato, onion, cheddar cheese and mayonnaise.",
+    "ingredients": [
+      {
+        "name": "Potato",
+        "quantity": 250,
+        "unit": "g"
+      },
+      {
+        "name": "Sweet corn",
+        "quantity": 60,
+        "unit": "g"
+      },
+      {
+        "name": "Whole wheat bread",
+        "quantity": 4,
+        "unit": "piece"
+      },
+      {
+        "name": "Lettuce",
+        "quantity": 40,
+        "unit": "g"
+      },
+      {
+        "name": "Tomato",
+        "quantity": 80,
+        "unit": "g"
+      },
+      {
+        "name": "Onion",
+        "quantity": 40,
+        "unit": "g"
+      },
+      {
+        "name": "Cheddar cheese",
+        "quantity": 40,
+        "unit": "g"
+      },
+      {
+        "name": "Mayonnaise",
+        "quantity": 20,
+        "unit": "g"
+      },
+      {
+        "name": "Black pepper",
+        "quantity": 2,
+        "unit": "g"
+      },
+      {
+        "name": "Salt",
+        "quantity": 4,
+        "unit": "g"
+      },
+      {
+        "name": "Sunflower oil",
+        "quantity": 20,
+        "unit": "ml"
+      }
+    ]
   }
 ]
