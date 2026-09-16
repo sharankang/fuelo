@@ -38,4 +38,5 @@ backend/.pytest_cache/
 app/.flutter-plugins-dependencies
 ml/dataset_raw/
 ml/dataset/
-ml/model/
+ml/model/*
+!ml/model/.gitkeep

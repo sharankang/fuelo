@@ -10,10 +10,10 @@ links: [data-model.md, recommender-logic.md, nutrition-rules.md, conventions.md]
 # Architecture
 
 ## Components
-- **Flutter app** (`app/`) — the only client. Talks to the backend over REST/JSON. State via Riverpod; charts via fl_chart; images via image_picker.
-- **FastAPI backend** (`backend/`) — all business logic: auth, profile+targets, ingredient/equipment catalogs, the recommender, nutrition-from-ingredients, saved meals, logs, stats. Talks to Postgres via SQLAlchemy.
-- **ML service** (`ml/`) — a separate Python service exposing `POST /classify` (image -> dish label + confidence). Start as a STUB; swap in the real MobileNet model later. The backend calls it; the app never calls it directly.
-- **PostgreSQL** — single source of truth for all runtime data (see [data-model.md](data-model.md)).
+- **Flutter app** (`app/`) - the only client. Talks to the backend over REST/JSON. State via Riverpod; charts via fl_chart; images via image_picker.
+- **FastAPI backend** (`backend/`) - all business logic: auth, profile+targets, ingredient/equipment catalogs, the recommender, nutrition-from-ingredients, saved meals, logs, stats. Talks to Postgres via SQLAlchemy.
+- **ML service** (`ml/`) - a separate Python service exposing `POST /classify` (image -> dish label + confidence). Start as a STUB; swap in the real MobileNet model later. The backend calls it; the app never calls it directly.
+- **PostgreSQL** - single source of truth for all runtime data (see [data-model.md](data-model.md)).
 
 ## Request flows (examples)
 - **Recommendations:** app sends the user's ticked/crossed ingredients + equipment + goal budget -> backend runs the deterministic filter+rank ([recommender-logic.md](recommender-logic.md)) against Postgres -> returns ranked dishes with per-serving nutrition.

@@ -44,6 +44,10 @@ Build in this order. Each task lists the specs it satisfies and its definition o
 - T4.7 Stats with charts. DoD: S7; A11.
 - T4.8 Settings (edit profile, manage crosses, sign out). DoD: S8.
 
+## M6 - Polish and local deployment
+- M6.1 Polish. DONE. Friendly user-facing copy replaces raw pydantic and validation text across the stack, including the reserved-TLD email case, behind one error-display pattern in the app (ErrorBanner plus shared snack helpers). Empty, loading and error states swept on all eight screens, see the commit for the list of defects fixed.
+- M6.2 Local Docker. DONE. `docker compose up --build` starts Postgres, migrates, seeds idempotently, and serves the backend on host port 8010 and the classifier on 8001. The trained model is bind-mounted and falls back to the stub when absent. See docs/deployment.md.
+
 ## M5 - Integrate and verify
 - T5.1 Run every scenario in 04-acceptance.md on the phone. DoD: all pass or gaps are logged as issues.
 - T5.2 Handle camera/gallery permissions and error states. DoD: A8 permission paths work.

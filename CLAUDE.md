@@ -1,4 +1,4 @@
-# CLAUDE.md — Fuelo
+# CLAUDE.md - Fuelo
 
 > Primary memory file for Claude Code. Read this first, then `docs/index.md` (the OKF knowledge bundle) and `SETUP.md`. Full feature spec is in `spec.md`.
 
@@ -6,14 +6,14 @@
 A goal-aware, constraint-aware meal recommendation and nutrition-estimation app: it computes the user's daily calorie/macro targets, recommends dishes they can actually cook from the ingredients and appliances they currently have (respecting allergies and diet), estimates nutrition (from ingredients or a food photo), lets them save meals, and charts their nutrition progress over time.
 
 ## Owner / context
-Sharanpreet Kaur (Roll 2310993929). This is a Co-Op Module-1 course project (course 22AI026), also meant as transferable learning for work at GeekyAnts. It does NOT need to be production-scale — it needs to be correct, demoable, and defensible in a viva.
+Sharanpreet Kaur (Roll 2310993929). This is a Co-Op Module-1 course project (course 22AI026), also meant as transferable learning for work at GeekyAnts. It does NOT need to be production-scale - it needs to be correct, demoable, and defensible in a viva.
 
 ## Golden rules for building this
-1. **Android-first.** Build and test entirely on Android (physical phone via USB, hot reload) throughout. Do NOT set up iOS/Xcode until the app is essentially done — it only adds friction now.
-2. **Only ONE machine-learning component exists: the food-photo classifier.** Everything else (targets, recommender, nutrition-from-ingredients) is deterministic — plain arithmetic and SQL queries. Do not introduce ML, RAG, LLMs, or vector search into those paths. See `docs/recommender-logic.md`.
+1. **Android-first.** Build and test entirely on Android (physical phone via USB, hot reload) throughout. Do NOT set up iOS/Xcode until the app is essentially done - it only adds friction now.
+2. **Only ONE machine-learning component exists: the food-photo classifier.** Everything else (targets, recommender, nutrition-from-ingredients) is deterministic - plain arithmetic and SQL queries. Do not introduce ML, RAG, LLMs, or vector search into those paths. See `docs/recommender-logic.md`.
 3. **No RAG / OKF inside the shipped app.** The app's data is structured (a Postgres database). OKF is used only as *this* dev-time knowledge bundle (`docs/`).
 4. **Nutrition numbers must be grounded**, never guessed by an LLM. They come from a food-composition database (USDA FoodData Central + IFCT). See `docs/nutrition-rules.md`.
-5. **Controlled vocabulary for input.** Users tick/cross ingredients and equipment from fixed lists — no free-text ingredient typing. So no fuzzy/semantic matching is needed on the user input path.
+5. **Controlled vocabulary for input.** Users tick/cross ingredients and equipment from fixed lists - no free-text ingredient typing. So no fuzzy/semantic matching is needed on the user input path.
 6. Keep changes small and runnable. After each milestone, the app should still launch on the Android phone.
 
 ## Finalised tech stack (do not swap without asking the owner)
@@ -37,7 +37,7 @@ fuelo/
   CLAUDE.md  SETUP.md  spec.md  .gitignore
 ```
 
-## Build order (milestones) — do these roughly in sequence
+## Build order (milestones) - do these roughly in sequence
 - **M0** Toolchain + scaffold. Follow `SETUP.md`. End state: empty Flutter app runs on the Android phone; FastAPI "hello" responds.
 - **M1** Data + schema. Load nutrition data; clean + tag a recipe subset; define Postgres schema + migrations; seed. See `docs/data-model.md`.
 - **M2** Backend API. Endpoints: auth, profile+targets, ingredient/equipment catalogs, recommend, nutrition-from-ingredients, saved meals, logs, stats, classify (calls ML). See `docs/architecture.md`.

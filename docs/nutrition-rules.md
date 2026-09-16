@@ -9,8 +9,8 @@ links: [data-model.md, recommender-logic.md]
 
 # Nutrition rules
 
-## Daily target computation (deterministic — plain arithmetic)
-1. **BMR — Mifflin-St Jeor:**
+## Daily target computation (deterministic - plain arithmetic)
+1. **BMR - Mifflin-St Jeor:**
    - Male:  BMR = 10*weight_kg + 6.25*height_cm - 5*age + 5
    - Female: BMR = 10*weight_kg + 6.25*height_cm - 5*age - 161
 2. **TDEE = BMR * activity_factor** (sedentary 1.2, light 1.375, moderate 1.55, active 1.725, very active 1.9).
@@ -22,7 +22,7 @@ links: [data-model.md, recommender-logic.md]
 
 Show targets as calories + grams of protein/carbs/fat.
 
-## Nutrition values (grounding — NEVER LLM-generated)
+## Nutrition values (grounding - NEVER LLM-generated)
 - Primary source: **USDA FoodData Central** (free). Secondary for Indian foods: **IFCT** (Indian Food Composition Tables, 2017).
 - Store per-ingredient composition (per 100 g). A recipe's nutrition = sum over its ingredients (quantity-scaled), divided by servings for per-serving values.
 - Photo path: classify dish -> look up that recipe's per-standard-serving nutrition -> present as an ESTIMATE. Do not claim exact grams from an image.

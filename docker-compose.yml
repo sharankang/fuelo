@@ -1,0 +1,75 @@
+# Fuelo, entirely local. One command brings up Postgres, the backend (migrated
+# and seeded), and the classifier service:
+#
+#   docker compose up --build
+#
+# Nothing here reaches a cloud or a paid service.
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: fuelo
+      POSTGRES_PASSWORD: fuelo
+      POSTGRES_DB: fuelo
+    volumes:
+      - fuelo_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      # The backend also waits on its own, but gating here means compose reports
+      # the real startup order rather than a burst of connection errors.
+      test: ["CMD-SHELL", "pg_isready -U fuelo -d fuelo"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  ml:
+    build:
+      context: .
+      dockerfile: ml/Dockerfile
+    ports:
+      # Exposed so the model can be probed directly while debugging. The app
+      # never talks to it; it always goes through the backend.
+      - "8001:8001"
+    volumes:
+      # Read-only bind of the weights. If ml/model/ is absent or empty the
+      # service serves the stub, which is exactly the documented fallback, so a
+      # fresh clone still comes up working.
+      - ./ml/model:/srv/ml/model:ro
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:8001/ || exit 1"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 20s
+    restart: unless-stopped
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    environment:
+      DATABASE_URL: postgresql+psycopg2://fuelo:fuelo@db:5432/fuelo
+      ML_SERVICE_URL: http://ml:8001
+      # Dev-only secret. Override it for anything that is not this laptop.
+      JWT_SECRET: ${FUELO_JWT_SECRET:-dev-only-change-me}
+    ports:
+      # 8010 on the host to match docs/conventions.md, because port 8000 is
+      # taken by an unrelated tunnel on this Mac. The container still listens
+      # on 8000 internally.
+      - "8010:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+      ml:
+        condition: service_started
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:8000/ || exit 1"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 40s
+    restart: unless-stopped
+
+volumes:
+  fuelo_pgdata:

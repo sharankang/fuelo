@@ -1,0 +1,13 @@
+# Keep build context small and secrets out of images.
+app/
+ml/dataset/
+ml/dataset_raw/
+ml/model/
+data/raw/
+**/.venv/
+**/__pycache__/
+**/.pytest_cache/
+.git/
+.env
+**/.env
+*.md

@@ -22,7 +22,7 @@ Scan each recipe's instruction text and map cooking verbs/nouns to the controlle
 A recipe can require more than one appliance. Default to the most specific match; when uncertain, tag conservatively (include the heat source it clearly needs).
 
 ## Optional
-An LLM MAY be used at BUILD time to bulk-tag a large recipe set faster — this is offline data prep, never a runtime dependency, and results should be spot-checked. For a curated few-hundred-recipe seed, the keyword rules are enough.
+An LLM MAY be used at BUILD time to bulk-tag a large recipe set faster - this is offline data prep, never a runtime dependency, and results should be spot-checked. For a curated few-hundred-recipe seed, the keyword rules are enough.
 
 ## Output
 Populates `recipe_equipment` so the recommender's subset check ([recommender-logic.md](recommender-logic.md)) works.
