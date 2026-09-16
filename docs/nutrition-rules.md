@@ -29,3 +29,48 @@ Show targets as calories + grams of protein/carbs/fat.
 
 ## Rationale
 Grounding on a real composition database is what makes the numbers defensible in a viva and safe for a health context. This is also why an LLM is never the nutrition source.
+
+## Composition sourcing as built (M1)
+
+The catalog's 106 ingredients are pinned to USDA **SR Legacy (2018-04)** rows. The
+pipeline is three committed scripts under `data/scripts/`:
+
+1. `build_usda_index.py` reduces the USDA bulk JSON to a per-100g index. The bulk
+   file lives in the git-ignored `data/raw/`, so it is a regenerable input, not a
+   committed artifact.
+2. `resolve_usda.py` matches each catalog row's search query against that index
+   and writes `data/nutrition_composition.csv`, which IS committed. Seeding
+   therefore needs no network, which is what makes NFR-2 hold.
+3. `tag_equipment.py` derives `recipe_equipment` from the recipe steps using the
+   keyword rules in [equipment-tagging.md](equipment-tagging.md).
+
+Matching rule: every pipe-separated term of the query must appear in the USDA
+description, and the shortest matching description wins. SR Legacy descriptions
+grow as they get more specific, so the shortest full match is the plainest form
+of the food.
+
+### Documented proxies (the IFCT gap)
+
+IFCT 2017 is named as the secondary source for Indian foods, but ifct2017.com was
+unreachable at build time and IFCT publishes no free bulk download. Rather than
+recite figures from memory, which is exactly what NFR-1 forbids, eight Indian
+items use a real USDA food as a **documented proxy**. The substitution is recorded
+per row in the `proxy_note` column of `data/ingredients.csv` and
+`data/nutrition_composition.csv`, so it stays visible instead of silent:
+
+| Ingredient | USDA proxy | Why |
+| --- | --- | --- |
+| Paneer | Cheese, ricotta, whole milk | Closest fresh unripened whole-milk cheese |
+| Flattened rice (poha) | Rice, white, long-grain, raw | Poha is parboiled flattened rice |
+| Jaggery | Sugars, brown | Both are unrefined cane sugar |
+| Soya chunks | Soy protein concentrate | Closest defatted soy product |
+| Vermicelli | Noodles, japanese, somen, dry | Closest thin dried wheat noodle |
+| Curry leaves | Coriander (cilantro) leaves, raw | Fresh-herb proxy, used in pinches |
+| Garam masala | Spices, curry powder | Closest ground mixed-spice blend |
+| Asafoetida | Wheat flour, white, all-purpose | Compounded hing is mostly wheat flour, used in pinches |
+
+Bottle gourd needed no proxy: USDA carries it as "Gourd, white-flowered (calabash)".
+
+Every number in the database therefore traces to a real USDA row. If verified IFCT
+values are supplied later, replace the affected rows and set `source` to `IFCT2017`.
+No other change is needed.
