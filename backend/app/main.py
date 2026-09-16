@@ -4,7 +4,7 @@ from fastapi import FastAPI, Request, status
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 
-from app.routers import auth, catalog, nutrition, pantry, profile
+from app.routers import auth, catalog, nutrition, pantry, profile, recommend
 
 app = FastAPI(title="Fuelo API", version="0.1.0")
 
@@ -13,6 +13,7 @@ app.include_router(catalog.router)
 app.include_router(nutrition.router)
 app.include_router(pantry.router)
 app.include_router(profile.router)
+app.include_router(recommend.router)
 
 
 @app.exception_handler(RequestValidationError)

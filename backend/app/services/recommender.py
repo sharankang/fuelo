@@ -1,0 +1,225 @@
+"""Deterministic dish recommendation: filter, rank, gap-fill.
+
+No model, no embedding, no similarity search. This is constraint filtering plus
+arithmetic scoring over Postgres, exactly as docs/recommender-logic.md specifies.
+Input is controlled-vocabulary ingredient and equipment ids, so nothing here
+needs fuzzy matching.
+
+Every weight and threshold sits in the TUNING block so the ranking can be
+adjusted in one place, which is what the doc asks for.
+"""
+
+from dataclasses import dataclass
+from datetime import datetime, timedelta, timezone
+
+from sqlalchemy import select
+from sqlalchemy.orm import Session, selectinload
+
+from app.models import (
+    Equipment,
+    MealLog,
+    Profile,
+    Recipe,
+    UserEquipment,
+    UserPantry,
+)
+from app.models.enums import DietaryCategory, PantryState
+from app.services.nutrition import recipe_totals
+from app.services.targets import compute_targets
+
+# ----------------------------- TUNING -----------------------------
+# Relative weight of the two ranking signals. They sum to 1.
+WEIGHT_INGREDIENT_MATCH = 0.7
+WEIGHT_GOAL_FIT = 0.3
+
+# The share of the remaining daily calorie budget a single meal should ideally
+# take. A recipe at exactly this share scores 1 for goal fit.
+MEAL_SHARE_OF_REMAINING = 0.35
+
+# Multiplier applied when a serving alone exceeds the whole remaining budget.
+OVERSHOOT_PENALTY = 0.25
+
+# How many missing ingredients still counts as a near miss worth surfacing.
+GAP_MAX_MISSING = 2
+
+DEFAULT_LIMIT = 20
+# ------------------------------------------------------------------
+
+# A preference admits its own category and every stricter one.
+DIET_ALLOWS: dict[DietaryCategory, set[DietaryCategory]] = {
+    DietaryCategory.vegan: {DietaryCategory.vegan},
+    DietaryCategory.veg: {DietaryCategory.vegan, DietaryCategory.veg},
+    DietaryCategory.egg: {DietaryCategory.vegan, DietaryCategory.veg, DietaryCategory.egg},
+    DietaryCategory.non_veg: set(DietaryCategory),
+}
+
+
+@dataclass(frozen=True)
+class ScoredRecipe:
+    recipe: Recipe
+    match_ratio: float
+    score: float
+
+
+@dataclass(frozen=True)
+class GapFiller:
+    ingredient_id: int
+    ingredient_name: str
+    unlocks: int
+
+
+@dataclass(frozen=True)
+class Recommendation:
+    dishes: list[ScoredRecipe]
+    gap_filler: GapFiller | None
+
+
+def _pantry_sets(db: Session, user_id: int) -> tuple[set[int], set[int]]:
+    """Return (ticked ingredient ids, crossed ingredient ids)."""
+    rows = db.scalars(select(UserPantry).where(UserPantry.user_id == user_id)).all()
+    ticked = {r.ingredient_id for r in rows if r.state is PantryState.tick}
+    crossed = {r.ingredient_id for r in rows if r.state is PantryState.cross}
+    return ticked, crossed
+
+
+def _available_equipment(db: Session, user_id: int) -> set[int]:
+    """Equipment the user has, which per docs/recommender-logic.md means ticked.
+
+    Crossed equipment is excluded by construction, since a crossed row is not a
+    ticked row. Equipment the user has never touched is also not "has", so it is
+    treated as unavailable.
+    """
+    rows = db.scalars(select(UserEquipment).where(UserEquipment.user_id == user_id)).all()
+    return {r.equipment_id for r in rows if r.state is PantryState.tick}
+
+
+def _remaining_calories(db: Session, user_id: int, profile: Profile | None) -> float | None:
+    """Target calories minus what is already logged today. None when no profile,
+    in which case goal fit cannot be scored and ranking falls back to match ratio."""
+    if profile is None:
+        return None
+    targets = compute_targets(
+        sex=profile.sex,
+        age=profile.age,
+        height_cm=profile.height_cm,
+        weight_kg=profile.weight_kg,
+        activity_level=profile.activity_level,
+        goal=profile.goal,
+    )
+    start_of_day = datetime.now(timezone.utc).replace(hour=0, minute=0, second=0, microsecond=0)
+    logged = db.scalars(
+        select(MealLog).where(
+            MealLog.user_id == user_id,
+            MealLog.logged_at >= start_of_day,
+            MealLog.logged_at < start_of_day + timedelta(days=1),
+        )
+    ).all()
+    return targets.calories - sum(entry.calories for entry in logged)
+
+
+def _goal_fit(per_serving_calories: float, remaining: float | None) -> float:
+    """Score how well one serving fits the remaining budget, in [0, 1].
+
+    Best when the serving is about MEAL_SHARE_OF_REMAINING of what is left.
+    Falls off linearly either side, and is penalised hard when a single serving
+    would blow the whole remaining budget.
+    """
+    if remaining is None or remaining <= 0:
+        return 0.0
+    share = per_serving_calories / remaining
+    fit = 1.0 - abs(share - MEAL_SHARE_OF_REMAINING) / MEAL_SHARE_OF_REMAINING
+    fit = max(0.0, min(1.0, fit))
+    if per_serving_calories > remaining:
+        fit *= OVERSHOOT_PENALTY
+    return fit
+
+
+def recommend(db: Session, user_id: int, limit: int = DEFAULT_LIMIT) -> Recommendation:
+    ticked, crossed = _pantry_sets(db, user_id)
+    available_equipment = _available_equipment(db, user_id)
+    profile = db.get(Profile, user_id)
+    preference = (
+        DietaryCategory(profile.dietary_preference)
+        if profile is not None and profile.dietary_preference
+        else None
+    )
+    allowed = DIET_ALLOWS[preference] if preference is not None else set(DietaryCategory)
+    remaining = _remaining_calories(db, user_id, profile)
+
+    recipes = db.scalars(
+        select(Recipe).options(
+            selectinload(Recipe.ingredients),
+            selectinload(Recipe.equipment),
+        )
+    ).all()
+
+    scored: list[ScoredRecipe] = []
+    near_misses: list[tuple[Recipe, set[int]]] = []
+
+    for recipe in recipes:
+        recipe_ingredients = {link.ingredient_id for link in recipe.ingredients}
+
+        # Step 1, the feasibility filter. All three must hold.
+        if recipe_ingredients & crossed:
+            continue
+        if not {link.equipment_id for link in recipe.equipment} <= available_equipment:
+            continue
+        if recipe.dietary_category not in allowed:
+            continue
+
+        missing = recipe_ingredients - ticked
+        match_ratio = (
+            (len(recipe_ingredients) - len(missing)) / len(recipe_ingredients)
+            if recipe_ingredients
+            else 0.0
+        )
+
+        # Step 2, ranking.
+        _, per_serving = recipe_totals(recipe)
+        score = (
+            WEIGHT_INGREDIENT_MATCH * match_ratio
+            + WEIGHT_GOAL_FIT * _goal_fit(per_serving.calories, remaining)
+        )
+        scored.append(ScoredRecipe(recipe=recipe, match_ratio=match_ratio, score=score))
+
+        if 1 <= len(missing) <= GAP_MAX_MISSING:
+            near_misses.append((recipe, missing))
+
+    # Sort by score, then by key so equal scores keep a stable, reproducible order.
+    scored.sort(key=lambda s: (-s.score, s.recipe.key))
+
+    return Recommendation(dishes=scored[:limit], gap_filler=_gap_filler(db, near_misses))
+
+
+def _gap_filler(
+    db: Session, near_misses: list[tuple[Recipe, set[int]]]
+) -> GapFiller | None:
+    """Step 3. Find the single ingredient that unlocks the most dishes.
+
+    Candidates are drawn from recipes short by up to GAP_MAX_MISSING ingredients,
+    but the unlock count only counts recipes short by exactly that one ingredient,
+    since buying one item cannot complete a recipe that is short by two. That
+    keeps the number the banner shows literally true.
+    """
+    unlock_counts: dict[int, int] = {}
+    for _, missing in near_misses:
+        if len(missing) == 1:
+            only = next(iter(missing))
+            unlock_counts[only] = unlock_counts.get(only, 0) + 1
+
+    if not unlock_counts:
+        return None
+
+    # Highest count wins; ties break on the lowest id so the result is deterministic.
+    best_id = min(unlock_counts, key=lambda i: (-unlock_counts[i], i))
+    from app.models import Ingredient  # local import keeps the module's imports flat
+
+    ingredient = db.get(Ingredient, best_id)
+    return GapFiller(
+        ingredient_id=best_id,
+        ingredient_name=ingredient.name if ingredient else str(best_id),
+        unlocks=unlock_counts[best_id],
+    )
+
+
+__all__ = ["Equipment", "GapFiller", "Recommendation", "ScoredRecipe", "recommend"]
