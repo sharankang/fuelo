@@ -2,10 +2,11 @@
 
 from fastapi import FastAPI
 
-from app.routers import catalog
+from app.routers import auth, catalog
 
 app = FastAPI(title="Fuelo API", version="0.1.0")
 
+app.include_router(auth.router)
 app.include_router(catalog.router)
 
 
