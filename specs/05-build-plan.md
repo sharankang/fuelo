@@ -31,8 +31,8 @@ Build in this order. Each task lists the specs it satisfies and its definition o
 - T2.7 Classify stub endpoint with the final response shape. DoD: FR-12 pass (A8) with a stubbed label.
 
 ## M3 - ML stub and scaffold
-- T3.1 Implement the classify stub in `ml/` (or inside backend) returning a plausible label, confidence, and per-serving nutrition via recipe_key. DoD: `POST /classify` returns a well-formed response.
-- T3.2 Leave a training scaffold and a TODO for the real MobileNet transfer-learning model (labels map to recipe keys). DoD: documented, not trained.
+- T3.1 Implement the classify stub in `ml/` (or inside backend) returning a plausible label, confidence, and per-serving nutrition via recipe_key. DoD: `POST /classify` returns a well-formed response. DONE.
+- T3.2 Leave a training scaffold and a TODO for the real MobileNet transfer-learning model (labels map to recipe keys). DoD: documented, not trained. DONE, and superseded: the real model is trained. MobileNetV2 transfer learning on rajistics/indian_food_images, 20 classes, 84.91% top-1 and 93.62% top-3 on the held-out split. The stub remains as the automatic fallback when no weights are present. See docs/ml-model.md.
 
 ## M4 - Flutter app
 - T4.1 App shell, navigation, API client with the base-URL config, auth flow. DoD: S0 works; token stored.
@@ -49,4 +49,5 @@ Build in this order. Each task lists the specs it satisfies and its definition o
 - T5.2 Handle camera/gallery permissions and error states. DoD: A8 permission paths work.
 
 ## Deferred (post-MVP, do not start without owner say-so)
-- Train the real classifier. iOS/Xcode build. Docker/AWS deploy. Conversational assistant.
+- iOS/Xcode build. Docker/AWS deploy. Conversational assistant.
+- (Training the real classifier was moved out of Deferred and completed, see T3.2.)

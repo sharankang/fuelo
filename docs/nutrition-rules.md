@@ -74,3 +74,14 @@ Bottle gourd needed no proxy: USDA carries it as "Gourd, white-flowered (calabas
 Every number in the database therefore traces to a real USDA row. If verified IFCT
 values are supplied later, replace the affected rows and set `source` to `IFCT2017`.
 No other change is needed.
+
+### Added for the classifier recipes (M6)
+
+`Gram flour` was added to the catalog to support the pakode and dhokla recipes
+written for the image classes. It resolves to USDA 174288 "Chickpea flour
+(besan)", a direct match rather than a proxy, so the catalog is now 107
+ingredients with the same 8 documented proxies as before.
+
+The 17 recipes authored for the classifier classes use only catalog ingredients
+and follow the same rules as the rest: composition from USDA, equipment derived
+from the steps. See [ml-model.md](ml-model.md) for the class-to-recipe mapping.

@@ -15,6 +15,7 @@ This `docs/` folder is Fuelo's **development-time** knowledge base, authored in 
 - [Data model](data-model.md) — Postgres schema, entities, the tick/cross state rules.
 - [Nutrition rules](nutrition-rules.md) — target computation (Mifflin-St Jeor) and data sources.
 - [Recommender logic](recommender-logic.md) — the deterministic filter + ranking + gap-filler.
+- [ML model](ml-model.md) - the trained dish classifier, its accuracy, and the class-to-recipe mapping.
 - [Equipment tagging](equipment-tagging.md) — deriving equipment requirements from recipe steps.
 - [Conventions](conventions.md) — coding conventions, config, API base-URL handling.
 - [Glossary](glossary.md) — shared terms.
