@@ -1,5 +1,14 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.CAMERA"/>
+    <!-- Android 13 and newer gate gallery reads behind READ_MEDIA_IMAGES. The
+         older READ_EXTERNAL_STORAGE is kept for phones on Android 12 and below. -->
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES"/>
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"
+        android:maxSdkVersion="32"/>
+    <!-- The camera is optional: a phone without one can still upload from the
+         gallery, so this must not keep the app off such devices. -->
+    <uses-feature android:name="android.hardware.camera" android:required="false"/>
     <application
         android:usesCleartextTraffic="true"
         android:label="fuelo"

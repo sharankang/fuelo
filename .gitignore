@@ -35,3 +35,4 @@ ml/*.pt
 
 # Test artifacts
 backend/.pytest_cache/
+app/.flutter-plugins-dependencies
