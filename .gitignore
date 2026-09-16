@@ -32,3 +32,6 @@ ml/*.pt
 .DS_Store
 .idea/
 .vscode/
+
+# Test artifacts
+backend/.pytest_cache/

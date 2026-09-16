@@ -1,0 +1,110 @@
+"""Photo nutrition path (FR-12, A8).
+
+Flow, per docs/architecture.md: the app uploads an image, the backend forwards it
+to the ML service, maps the returned recipe_key onto a recipe, and looks up that
+recipe's per-serving nutrition from the composition tables.
+
+The nutrition never comes from the classifier. The classifier only names the
+dish; the numbers come from the same grounded aggregation every other path uses
+(NFR-1). That is also why the response is flagged estimate=true: the dish label
+is a guess and the serving is a standard one, so the figures describe a standard
+serving of the predicted dish, not the food in the photo.
+
+If the ML service is unreachable the request still succeeds, using the same
+deterministic fallback the service itself implements. The photo path is meant to
+degrade gracefully rather than fail the whole screen.
+"""
+
+import hashlib
+import json
+import pathlib
+
+import httpx
+from fastapi import APIRouter, Depends, File, HTTPException, UploadFile, status
+from pydantic import BaseModel
+from sqlalchemy import select
+from sqlalchemy.orm import Session
+
+from app.config import settings
+from app.db import get_db
+from app.deps import get_current_user
+from app.models import Recipe, User
+from app.routers.nutrition import to_out
+from app.schemas.nutrition import NutritionValueOut
+from app.services.nutrition import recipe_totals
+
+router = APIRouter(tags=["classify"])
+
+_LABELS_PATH = pathlib.Path(__file__).resolve().parents[3] / "ml" / "labels.json"
+_LABELS = json.loads(_LABELS_PATH.read_text())["labels"]
+
+CLASSIFY_TIMEOUT_SECONDS = 8.0
+MAX_IMAGE_BYTES = 10 * 1024 * 1024
+
+
+class ClassifyOut(BaseModel):
+    label: str
+    recipe_key: str | None
+    confidence: float
+    per_serving: NutritionValueOut
+    estimate: bool = True
+
+
+def _local_fallback(payload: bytes) -> tuple[str, str, float]:
+    """Mirror of the stub in ml/service.py, used when that service is unreachable."""
+    index = int(hashlib.sha256(payload).hexdigest(), 16) % len(_LABELS)
+    chosen = _LABELS[index]
+    return chosen["label"], chosen["recipe_key"], 0.35
+
+
+async def _predict(payload: bytes, filename: str, content_type: str) -> tuple[str, str, float]:
+    url = f"{settings.ml_service_url.rstrip('/')}/classify"
+    try:
+        async with httpx.AsyncClient(timeout=CLASSIFY_TIMEOUT_SECONDS) as client:
+            response = await client.post(
+                url, files={"image": (filename, payload, content_type)}
+            )
+            response.raise_for_status()
+            body = response.json()
+            return body["label"], body["recipe_key"], float(body["confidence"])
+    except (httpx.HTTPError, KeyError, ValueError):
+        return _local_fallback(payload)
+
+
+@router.post("/classify", response_model=ClassifyOut)
+async def classify(
+    image: UploadFile = File(...),
+    user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+) -> ClassifyOut:
+    payload = await image.read()
+    if not payload:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST, detail="The image file is empty"
+        )
+    if len(payload) > MAX_IMAGE_BYTES:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST, detail="The image is too large"
+        )
+
+    label, recipe_key, confidence = await _predict(
+        payload, image.filename or "upload.jpg", image.content_type or "image/jpeg"
+    )
+
+    recipe = db.scalar(select(Recipe).where(Recipe.key == recipe_key))
+    if recipe is None:
+        # The label set and the recipe table have drifted apart. Say so rather
+        # than inventing numbers for a dish that is not in the database.
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=f"No recipe matches the predicted dish '{label}'",
+        )
+
+    _, per_serving = recipe_totals(recipe)
+    return ClassifyOut(
+        label=label,
+        recipe_key=recipe.key,
+        confidence=confidence,
+        per_serving=to_out(per_serving),
+        estimate=True,
+    )

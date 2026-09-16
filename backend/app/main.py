@@ -4,12 +4,22 @@ from fastapi import FastAPI, Request, status
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 
-from app.routers import auth, catalog, meals, nutrition, pantry, profile, recommend
+from app.routers import (
+    auth,
+    catalog,
+    classify,
+    meals,
+    nutrition,
+    pantry,
+    profile,
+    recommend,
+)
 
 app = FastAPI(title="Fuelo API", version="0.1.0")
 
 app.include_router(auth.router)
 app.include_router(catalog.router)
+app.include_router(classify.router)
 app.include_router(meals.router)
 app.include_router(nutrition.router)
 app.include_router(pantry.router)

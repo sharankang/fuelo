@@ -1,0 +1,368 @@
+"""Backend coverage of the acceptance scenarios in specs/04-acceptance.md.
+
+These prove the API-level behaviour. The scenarios also have to pass on a
+physical Android phone (T5.1), which these tests do not replace; they make the
+phone run a confirmation rather than a hunt.
+"""
+
+import io
+
+import pytest
+
+JPEG = bytes.fromhex("ffd8ffe000104a46494600010100000100010000") + b"\x00" * 1024
+
+PROFILE = {
+    "age": 25,
+    "sex": "female",
+    "height_cm": 165,
+    "weight_kg": 60,
+    "activity_level": "moderate",
+    "goal": "lose",
+}
+
+ALL_EQUIPMENT = ["no_cook", "kettle", "microwave", "induction", "oven", "air_fryer"]
+BASIC_PANTRY = [
+    "Onion", "Tomato", "Potato", "Garlic", "Salt", "Sunflower oil", "Turmeric",
+    "Rice (white)", "Red lentils", "Cumin seeds", "Coriander leaves", "Green chilli",
+    "Peanuts", "Lemon", "Cucumber", "Black pepper", "Olive oil",
+]
+
+
+def set_ingredient(client, headers, catalog, name, state):
+    ingredients, _ = catalog
+    return client.put(
+        f"/me/pantry/ingredient/{ingredients[name]}", json={"state": state}, headers=headers
+    )
+
+
+def set_equipment(client, headers, catalog, name, state):
+    _, equipment = catalog
+    return client.put(
+        f"/me/pantry/equipment/{equipment[name]}", json={"state": state}, headers=headers
+    )
+
+
+def recommend(client, headers, limit=100):
+    response = client.post("/recommendations", json={"limit": limit}, headers=headers)
+    assert response.status_code == 200
+    return response.json()
+
+
+@pytest.fixture()
+def ready(client, auth, catalog):
+    """A user with a profile, every appliance ticked, and a stocked pantry."""
+    headers, _ = auth
+    client.put("/me/profile", json={**PROFILE, "dietary_preference": "non_veg"}, headers=headers)
+    for name in ALL_EQUIPMENT:
+        set_equipment(client, headers, catalog, name, "tick")
+    for name in BASIC_PANTRY:
+        set_ingredient(client, headers, catalog, name, "tick")
+    return headers
+
+
+# --------------------------- A1, targets ---------------------------
+
+def test_a1_signup_to_targets(client, auth):
+    """A1: a new user completes a profile and sees targets matching the formula."""
+    headers, _ = auth
+    assert client.get("/me/profile", headers=headers).json()["targets"] is None
+
+    response = client.put("/me/profile", json=PROFILE, headers=headers)
+    assert response.status_code == 200
+    targets = response.json()["targets"]
+
+    # Mifflin-St Jeor by hand for this profile, per docs/nutrition-rules.md.
+    bmr = 10 * 60 + 6.25 * 165 - 5 * 25 - 161
+    expected_calories = round(bmr * 1.55 * 0.825)
+    assert targets["calories"] == expected_calories
+    assert targets["protein_g"] == round(2.0 * 60)
+    assert client.get("/me/profile", headers=headers).json()["targets"] == targets
+
+
+def test_goal_change_recomputes_targets(client, auth):
+    """FR-4: a deficit goal must come out below a surplus goal."""
+    headers, _ = auth
+    lose = client.put("/me/profile", json={**PROFILE, "goal": "lose"}, headers=headers)
+    gain = client.put("/me/profile", json={**PROFILE, "goal": "gain"}, headers=headers)
+    assert lose.json()["targets"]["calories"] < gain.json()["targets"]["calories"]
+
+
+def test_profile_validation_names_the_field(client, auth):
+    headers, _ = auth
+    response = client.put("/me/profile", json={**PROFILE, "age": 5}, headers=headers)
+    assert response.status_code == 400
+    assert "age" in response.json()["detail"]
+
+
+# --------------------------- auth ---------------------------
+
+def test_duplicate_email_rejected(client, auth):
+    _, email = auth
+    response = client.post("/auth/signup", json={"email": email, "password": "secret123"})
+    assert response.status_code == 409
+
+
+def test_wrong_credentials_rejected(client, auth):
+    _, email = auth
+    assert client.post(
+        "/auth/login", json={"email": email, "password": "wrongpassword"}
+    ).status_code == 401
+
+
+def test_protected_route_needs_a_token(client):
+    assert client.get("/me/profile").status_code == 401
+
+
+# --------------------------- A2, A5, A6 recommender ---------------------------
+
+def test_a2_only_feasible_dishes_ranked(client, ready):
+    """A2: feasible dishes only, ranked, each carrying a match ratio and calories."""
+    dishes = recommend(client, ready)["dishes"]
+    assert dishes
+    for dish in dishes:
+        assert 0.0 <= dish["match_ratio"] <= 1.0
+        assert dish["per_serving"]["calories"] > 0
+    # The list must be ordered. Score is not returned, but match ratio is the
+    # dominant term, so a strictly increasing ratio down the list would be wrong.
+    assert dishes[0]["match_ratio"] >= dishes[-1]["match_ratio"]
+
+
+def test_no_equipment_means_no_dishes(client, auth, catalog):
+    """The empty state S4 describes: nothing is feasible before anything is ticked."""
+    headers, _ = auth
+    assert recommend(client, headers)["dishes"] == []
+
+
+def test_a3_crossed_ingredient_excludes_every_dish_using_it(client, ready, catalog, ):
+    """A3: no dish containing the crossed ingredient survives, checked by
+    ingredient membership rather than by dish name."""
+    ingredients, _ = catalog
+    peanut_id = ingredients["Peanuts"]
+    before = {d["id"] for d in recommend(client, ready)["dishes"]}
+
+    set_ingredient(client, ready, catalog, "Peanuts", "cross")
+    after = recommend(client, ready)["dishes"]
+
+    assert len(after) < len(before)
+    for dish in after:
+        detail = client.get(f"/recipes/{dish['id']}").json()
+        assert peanut_id not in {i["id"] for i in detail["ingredients"]}
+
+
+def test_a3_cross_persists_across_a_new_session(client, ready, catalog):
+    """A3 second half: a cross survives a session boundary."""
+    ingredients, _ = catalog
+    set_ingredient(client, ready, catalog, "Peanuts", "cross")
+    client.post("/me/session/start", headers=ready)
+
+    states = {
+        row["ingredient_id"]: row["state"]
+        for row in client.get("/me/pantry", headers=ready).json()["ingredients"]
+    }
+    assert states.get(ingredients["Peanuts"]) == "cross"
+
+
+def test_a4_ticks_clear_at_session_start(client, ready, catalog):
+    """A4: ticks are gone after a session starts while crosses remain."""
+    ingredients, _ = catalog
+    set_ingredient(client, ready, catalog, "Peanuts", "cross")
+
+    before = client.get("/me/pantry", headers=ready).json()["ingredients"]
+    assert any(row["state"] == "tick" for row in before)
+
+    client.post("/me/session/start", headers=ready)
+    after = client.get("/me/pantry", headers=ready).json()["ingredients"]
+
+    assert all(row["state"] == "cross" for row in after)
+    assert any(row["ingredient_id"] == ingredients["Peanuts"] for row in after)
+
+
+def test_cross_can_be_removed_by_the_user(client, ready, catalog):
+    """FR-7: the user clears a cross manually."""
+    ingredients, _ = catalog
+    set_ingredient(client, ready, catalog, "Peanuts", "cross")
+    set_ingredient(client, ready, catalog, "Peanuts", "unset")
+    states = {
+        row["ingredient_id"] for row in client.get("/me/pantry", headers=ready).json()["ingredients"]
+    }
+    assert ingredients["Peanuts"] not in states
+
+
+def test_a6_crossing_oven_excludes_oven_dishes(client, ready, catalog):
+    """A6: checked by required-equipment membership, not by dish name."""
+    before = recommend(client, ready)["dishes"]
+    assert any(
+        any(e["name"] == "oven" for e in client.get(f"/recipes/{d['id']}").json()["equipment"])
+        for d in before
+    ), "the fixture should start with oven dishes available"
+
+    set_equipment(client, ready, catalog, "oven", "cross")
+    after = recommend(client, ready)["dishes"]
+
+    for dish in after:
+        detail = client.get(f"/recipes/{dish['id']}").json()
+        assert "oven" not in {e["name"] for e in detail["equipment"]}
+
+
+def test_dietary_preference_filters_categories(client, ready):
+    """FR-8: a vegan preference admits only vegan dishes."""
+    client.put("/me/profile", json={**PROFILE, "dietary_preference": "vegan"}, headers=ready)
+    categories = {d["dietary_category"] for d in recommend(client, ready)["dishes"]}
+    assert categories <= {"vegan"}
+
+
+def test_a5_gap_filler_claim_is_literally_true(client, ready, catalog):
+    """A5: buying the suggested ingredient must unlock exactly the promised count."""
+    result = recommend(client, ready)
+    gap = result["gap_filler"]
+    assert gap is not None
+    assert gap["unlocks"] >= 1
+
+    complete_before = sum(1 for d in result["dishes"] if d["match_ratio"] == 1.0)
+    client.put(
+        f"/me/pantry/ingredient/{gap['ingredient_id']}", json={"state": "tick"}, headers=ready
+    )
+    complete_after = sum(
+        1 for d in recommend(client, ready)["dishes"] if d["match_ratio"] == 1.0
+    )
+    assert complete_after - complete_before == gap["unlocks"]
+
+
+# --------------------------- A7, nutrition ---------------------------
+
+def test_a7_recipe_nutrition_equals_the_aggregated_sum(client):
+    """A7: per-serving figures equal the aggregated, serving-scaled ingredient sum.
+
+    Checked for every seeded recipe, since this identity is the whole grounding
+    claim and a single example would not prove it.
+    """
+    checked = 0
+    for recipe_id in range(1, 200):
+        detail = client.get(f"/recipes/{recipe_id}")
+        if detail.status_code == 404:
+            continue
+        detail = detail.json()
+        estimate = client.post(
+            "/nutrition/estimate",
+            json={
+                "ingredients": [
+                    {"ingredient_id": i["id"], "quantity": i["quantity"], "unit": i["unit"]}
+                    for i in detail["ingredients"]
+                ],
+                "servings": detail["servings"],
+            },
+        ).json()
+        assert estimate["per_serving"] == detail["per_serving"], detail["key"]
+        checked += 1
+    assert checked >= 40, f"expected the seeded recipe set, only saw {checked}"
+
+
+def test_unknown_recipe_is_404(client):
+    assert client.get("/recipes/999999").status_code == 404
+
+
+# --------------------------- A8, photo ---------------------------
+
+def test_a8_classify_returns_the_final_shape(client, auth):
+    """A8: a label, a confidence, and a per-serving estimate, flagged as an estimate."""
+    headers, _ = auth
+    response = client.post(
+        "/classify", files={"image": ("meal.jpg", io.BytesIO(JPEG), "image/jpeg")}, headers=headers
+    )
+    assert response.status_code == 200
+    body = response.json()
+    assert set(body) == {"label", "recipe_key", "confidence", "per_serving", "estimate"}
+    assert body["estimate"] is True
+    assert body["label"]
+    assert 0.0 <= body["confidence"] <= 1.0
+    assert body["per_serving"]["calories"] > 0
+
+
+def test_a8_classified_nutrition_is_grounded_in_the_recipe(client, auth):
+    """NFR-1: the numbers come from the composition tables, not from the classifier."""
+    headers, _ = auth
+    body = client.post(
+        "/classify", files={"image": ("meal.jpg", io.BytesIO(JPEG), "image/jpeg")}, headers=headers
+    ).json()
+    recommended = client.post("/recommendations", json={"limit": 100}, headers=headers)
+    # Find the recipe by key through the detail endpoint.
+    for recipe_id in range(1, 200):
+        detail = client.get(f"/recipes/{recipe_id}")
+        if detail.status_code == 200 and detail.json()["key"] == body["recipe_key"]:
+            assert detail.json()["per_serving"] == body["per_serving"]
+            return
+    pytest.fail(f"classified recipe_key {body['recipe_key']} is not in the recipe table")
+
+
+def test_classify_rejects_an_empty_file(client, auth):
+    headers, _ = auth
+    response = client.post(
+        "/classify", files={"image": ("x.jpg", io.BytesIO(b""), "image/jpeg")}, headers=headers
+    )
+    assert response.status_code == 400
+
+
+# --------------------------- A9, A10, A11 ---------------------------
+
+def test_a9_and_a10_collections_stay_separate(client, auth):
+    """A9 and A10: an own recipe keeps its steps and does not leak into the other list."""
+    headers, _ = auth
+    own = client.post(
+        "/me/meals",
+        json={"kind": "own", "title": "Nani's khichdi", "steps": "Rinse, cook, temper."},
+        headers=headers,
+    )
+    assert own.status_code == 201
+    assert own.json()["steps"] == "Rinse, cook, temper."
+
+    saved = client.post("/me/meals", json={"kind": "recommended", "recipe_id": 1}, headers=headers)
+    assert saved.status_code == 201
+
+    own_list = client.get("/me/meals", params={"kind": "own"}, headers=headers).json()
+    rec_list = client.get("/me/meals", params={"kind": "recommended"}, headers=headers).json()
+
+    assert own.json()["id"] in {m["id"] for m in own_list}
+    assert own.json()["id"] not in {m["id"] for m in rec_list}
+    assert saved.json()["id"] in {m["id"] for m in rec_list}
+    assert saved.json()["id"] not in {m["id"] for m in own_list}
+
+
+def test_own_meal_requires_title_and_steps(client, auth):
+    headers, _ = auth
+    assert client.post("/me/meals", json={"kind": "own", "title": "x"}, headers=headers).status_code == 400
+    assert client.post("/me/meals", json={"kind": "recommended"}, headers=headers).status_code == 400
+
+
+def test_a11_logs_feed_stats(client, auth):
+    """A11: logged meals show up in the period, and adherence reflects them."""
+    headers, _ = auth
+    client.put("/me/profile", json=PROFILE, headers=headers)
+
+    empty = client.get("/me/stats", params={"period": "week"}, headers=headers)
+    assert empty.status_code == 200
+    assert len(empty.json()["days"]) == 7
+    assert all(d["intake"]["calories"] == 0 for d in empty.json()["days"])
+
+    for recipe_id in (1, 2, 3):
+        assert client.post("/me/logs", json={"recipe_id": recipe_id}, headers=headers).status_code == 201
+
+    stats = client.get("/me/stats", params={"period": "week"}, headers=headers).json()
+    assert sum(d["intake"]["calories"] for d in stats["days"]) > 0
+    assert stats["targets"]["calories"] > 0
+    assert stats["adherence"]["calories_pct"] > 0
+
+
+def test_a11_empty_period_is_not_an_error(client, auth):
+    """A11 second half: a period with no logs gives an empty state, not a failure."""
+    headers, _ = auth
+    response = client.get(
+        "/me/stats", params={"period": "custom", "from": "2020-01-01", "to": "2020-01-07"},
+        headers=headers,
+    )
+    assert response.status_code == 200
+    assert len(response.json()["days"]) == 7
+    assert all(d["intake"]["calories"] == 0 for d in response.json()["days"])
+
+
+def test_health_route(client):
+    assert client.get("/").json() == {"status": "ok"}

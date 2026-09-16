@@ -1,0 +1,17 @@
+{
+  "_comment": "Classifier label to recipe key. The real MobileNet model will be trained to emit exactly these label indices, so this file is the contract between ml/ and the recipe table. Every recipe_key must exist in data/recipes.json.",
+  "labels": [
+    {"label": "Red lentil dal", "recipe_key": "masoor_dal"},
+    {"label": "Chickpea curry", "recipe_key": "chana_masala"},
+    {"label": "Kidney bean curry", "recipe_key": "rajma_masala"},
+    {"label": "Spinach and paneer curry", "recipe_key": "palak_paneer"},
+    {"label": "Flattened rice poha", "recipe_key": "poha"},
+    {"label": "Semolina upma", "recipe_key": "upma"},
+    {"label": "Vegetable pulao", "recipe_key": "veg_pulao"},
+    {"label": "Masala omelette", "recipe_key": "masala_omelette"},
+    {"label": "Chicken curry", "recipe_key": "chicken_curry"},
+    {"label": "Tomato pasta", "recipe_key": "tomato_pasta"},
+    {"label": "Mixed fruit salad", "recipe_key": "fruit_salad"},
+    {"label": "Vegetable fried rice", "recipe_key": "veg_fried_rice"}
+  ]
+}
