@@ -1,0 +1,52 @@
+---
+type: spec
+title: Build Plan
+description: Ordered, spec-referenced implementation tasks with definitions of done.
+tags: [spec, build, tasks, milestones]
+updated: 2026-09-16
+links: [00-overview.md, 01-requirements.md, 02-api.md, 03-screens.md, 04-acceptance.md, ../SETUP.md]
+---
+
+# 05 - Build Plan
+
+Build in this order. Each task lists the specs it satisfies and its definition of done (DoD). Commit locally after each task. Keep the app runnable on the phone after each milestone. Do not use em dashes.
+
+## M0 - Toolchain and scaffold
+- T0.1 Install Android-only toolchain and scaffold repo per SETUP.md. DoD: `flutter doctor` green for Android and Flutter; empty app runs on the phone.
+- T0.2 Backend skeleton with `GET /` health route; app hits it over the LAN. DoD: A phone shows "ok" from the backend. Satisfies API health, NFR-3.
+
+## M1 - Data and schema
+- T1.1 Define SQLAlchemy models and Alembic migrations for all entities in docs/data-model.md. DoD: migrations apply to a fresh `fuelo` db.
+- T1.2 Load nutrition composition (USDA/IFCT) into the ingredients/nutrition tables. DoD: composition lookups return values. Satisfies NFR-1.
+- T1.3 Seed 40-60 recipes tagged with ingredients, dietary category, and equipment (equipment tags derived per docs/equipment-tagging.md). DoD: recipes queryable with their tags. Satisfies FR-5, FR-8.
+- T1.4 Catalog endpoints. DoD: `GET /catalog/ingredients` and `/catalog/equipment` return the lists. Satisfies FR-5.
+
+## M2 - Core backend
+- T2.1 Auth (signup/login, JWT). DoD: FR-1, FR-2 acceptance pass.
+- T2.2 Profile + target computation. DoD: FR-3, FR-4 pass; targets match docs/nutrition-rules.md.
+- T2.3 Pantry endpoints with tick/cross and the session-reset rule. DoD: FR-6, FR-7 pass (A3, A4).
+- T2.4 Nutrition-from-ingredients. DoD: FR-11 pass (A7).
+- T2.5 Recommender (filter, rank, gap-filler). DoD: FR-8, FR-9, FR-10 pass (A2, A5, A6).
+- T2.6 Saved meals, logs, stats endpoints. DoD: FR-13..FR-16 pass (A9, A10, A11).
+- T2.7 Classify stub endpoint with the final response shape. DoD: FR-12 pass (A8) with a stubbed label.
+
+## M3 - ML stub and scaffold
+- T3.1 Implement the classify stub in `ml/` (or inside backend) returning a plausible label, confidence, and per-serving nutrition via recipe_key. DoD: `POST /classify` returns a well-formed response.
+- T3.2 Leave a training scaffold and a TODO for the real MobileNet transfer-learning model (labels map to recipe keys). DoD: documented, not trained.
+
+## M4 - Flutter app
+- T4.1 App shell, navigation, API client with the base-URL config, auth flow. DoD: S0 works; token stored.
+- T4.2 Onboarding/Profile and Home. DoD: S1, S2; A1.
+- T4.3 Pantry screen with tick/cross and persistence UI. DoD: S3; A3, A4.
+- T4.4 Recommendations list and detail, save-recommendation. DoD: S4; A2, A5, A6, A7, A10.
+- T4.5 Scan screen (capture and upload) with estimate labelling and log. DoD: S5; A8.
+- T4.6 Meals (My Meals with steps + Saved Recommendations). DoD: S6; A9, A10.
+- T4.7 Stats with charts. DoD: S7; A11.
+- T4.8 Settings (edit profile, manage crosses, sign out). DoD: S8.
+
+## M5 - Integrate and verify
+- T5.1 Run every scenario in 04-acceptance.md on the phone. DoD: all pass or gaps are logged as issues.
+- T5.2 Handle camera/gallery permissions and error states. DoD: A8 permission paths work.
+
+## Deferred (post-MVP, do not start without owner say-so)
+- Train the real classifier. iOS/Xcode build. Docker/AWS deploy. Conversational assistant.

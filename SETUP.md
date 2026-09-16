@@ -1,0 +1,78 @@
+# SETUP.md — Fuelo build runbook (Android-first)
+
+This is the step-by-step an agent (or a human) follows to go from an empty folder to a running app on a physical Android phone. macOS assumed. iOS/Xcode is intentionally deferred to the very end (see M6 in CLAUDE.md).
+
+## Interactive touchpoints (a human must do these)
+- `sudo` commands will prompt for the Mac password.
+- Xcode (only needed much later for iOS) installs from the App Store, or via `xcodes` with an Apple ID login.
+- Plugging in the Android phone + tapping "Allow USB debugging" on the phone.
+Everything else can be scripted.
+
+## M0.1 — Toolchain (Android-only for now)
+```bash
+# Homebrew (if missing)
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+
+# Core tools
+brew install git python postgresql@16
+brew install --cask flutter
+brew install --cask android-studio     # provides the Android SDK + emulator
+brew services start postgresql@16
+```
+Open Android Studio once to run its SDK setup wizard (installs the Android SDK + platform tools). Then:
+```bash
+flutter doctor                 # work down the list until Android + Flutter are green
+flutter doctor --android-licenses   # accept all (pipe `yes` if scripting)
+```
+Do NOT install Xcode yet. `flutter doctor` will show iOS/Xcode as unavailable — that is fine for Android-first development.
+
+## M0.2 — Verify
+```bash
+flutter --version
+python3 --version   # 3.11+
+psql --version
+git --version
+```
+
+## M0.3 — Scaffold the repo
+From the project root (`fuelo/`):
+```bash
+# Flutter app
+flutter create --org com.fuelo --platforms=android,ios app
+
+# Backend
+python3 -m venv backend/.venv
+source backend/.venv/bin/activate
+pip install fastapi "uvicorn[standard]" sqlalchemy alembic psycopg2-binary pydantic-settings python-dotenv
+# create backend/app/main.py with a GET / -> {"status":"ok"} route (see docs/architecture.md)
+
+# ML (stub first)
+python3 -m venv ml/.venv
+
+# git (local only; no remote yet)
+git init && git add -A && git commit -m "chore: scaffold Fuelo (Flutter app + FastAPI backend)"
+```
+
+## M0.4 — Database
+```bash
+createdb fuelo            # local Postgres db
+# configure backend/.env with: DATABASE_URL=postgresql+psycopg2://<mac-user>@localhost:5432/fuelo
+```
+Schema + migrations come in M1 (see docs/data-model.md).
+
+## M0.5 — Run "hello world" on the Android phone
+1. On the phone: Settings -> About -> tap "Build number" 7x to unlock Developer Options; enable **USB debugging**.
+2. Plug the phone into the Mac; approve the "Allow USB debugging" prompt on the phone.
+3. Confirm it's seen: `flutter devices` (the phone should be listed).
+4. Backend (bind to all interfaces so the phone can reach it):
+   ```bash
+   source backend/.venv/bin/activate
+   uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
+   ```
+5. Find the Mac's LAN IP: `ipconfig getifaddr en0` (Wi-Fi). Put `http://<that-ip>:8000` in the app's API base-URL config (see docs/conventions.md). Phone + Mac must be on the same Wi-Fi.
+6. App: `cd app && flutter run`. It builds and installs onto the phone with hot reload.
+
+End state of M0: the Flutter starter app runs on the phone and can hit the FastAPI `/` endpoint over the LAN.
+
+## After M0
+Proceed through M1..M6 in CLAUDE.md. Keep the app runnable on the phone after each milestone. Commit locally after each working step.

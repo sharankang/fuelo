@@ -1,0 +1,62 @@
+---
+type: spec
+title: API Contract
+description: REST endpoints, request/response shapes, and error behavior.
+tags: [spec, api, rest, fastapi]
+updated: 2026-09-16
+links: [01-requirements.md, ../docs/architecture.md]
+---
+
+# 02 - API Contract
+
+Base URL: `http://<host>:8000`. JSON everywhere except image upload (multipart). Auth via `Authorization: Bearer <token>` (JWT). All timestamps ISO-8601 UTC. Errors use `{ "detail": "message" }` with appropriate HTTP status (400 validation, 401 auth, 404 not found, 409 conflict).
+
+## Shared schemas
+```
+Target        { calories:int, protein_g:int, carbs_g:int, fat_g:int }
+NutritionValue{ calories:int, protein_g:number, carbs_g:number, fat_g:number }
+RecipeSummary { id:int, key:string, name:string, dietary_category:string,
+                match_ratio:number, per_serving:NutritionValue }
+RecipeDetail  { ...RecipeSummary, servings:int, steps:string,
+                ingredients:[{id,name,quantity,unit}], equipment:[{id,name}] }
+Recommendation{ dishes:[RecipeSummary], gap_filler:{ingredient_id:int, ingredient_name:string, unlocks:int}|null }
+```
+
+## Auth
+- `POST /auth/signup` body `{email, password}` -> 201 `{token, user:{id,email}}`; 409 if email exists. [FR-1]
+- `POST /auth/login` body `{email, password}` -> 200 `{token, user}`; 401 on bad creds. [FR-2]
+
+## Profile and targets
+- `GET /me/profile` -> 200 `{profile:{...}|null, targets:Target|null}`. [FR-3, FR-4]
+- `PUT /me/profile` body `{age,sex,height_cm,weight_kg,activity_level,goal}` -> 200 `{profile, targets:Target}`; 400 on validation. Targets are recomputed and returned. [FR-3, FR-4]
+
+## Catalogs
+- `GET /catalog/ingredients` -> 200 `[{id,name,category}]`. [FR-5]
+- `GET /catalog/equipment` -> 200 `[{id,name}]`. [FR-5]
+
+## Pantry
+- `GET /me/pantry` -> 200 `{ingredients:[{ingredient_id,state}], equipment:[{equipment_id,state}]}`. Reflects persistence rules (ticks already cleared if a new session started). [FR-7]
+- `PUT /me/pantry/ingredient/{id}` body `{state:"tick"|"cross"|"unset"}` -> 200 updated entry. [FR-6, FR-7]
+- `PUT /me/pantry/equipment/{id}` body `{state:"tick"|"cross"|"unset"}` -> 200 updated entry. [FR-6, FR-7]
+- Session-start behavior: on first authenticated request of a new session (or an explicit `POST /me/session/start`), delete pantry rows with state="tick"; keep "cross". Document which trigger is used. [FR-7]
+
+## Recommendations
+- `POST /recommendations` body optional `{limit?:int}` (uses the caller's stored profile and pantry) -> 200 `Recommendation`. Deterministic per docs/recommender-logic.md. [FR-8, FR-9, FR-10]
+- `GET /recipes/{id}` -> 200 `RecipeDetail` including per-serving nutrition; 404 if unknown. [FR-11]
+
+## Nutrition
+- `POST /nutrition/estimate` body `{ingredients:[{ingredient_id,quantity,unit}], servings:int}` -> 200 `{per_serving:NutritionValue, total:NutritionValue}`. Aggregated from composition data. [FR-11]
+- `POST /classify` multipart `image` (file) -> 200 `{label:string, recipe_key:string|null, confidence:number, per_serving:NutritionValue, estimate:true}`. Stub for the MVP but response shape is final. [FR-12]
+
+## Saved meals
+- `GET /me/meals?kind=own|recommended` -> 200 `[{id,kind,title,recipe_id?,steps?,created_at}]`. [FR-13, FR-14]
+- `POST /me/meals` body `{kind:"own", title, steps}` OR `{kind:"recommended", recipe_id}` -> 201 saved meal. The two kinds are stored and listed separately. [FR-13, FR-14]
+- `DELETE /me/meals/{id}` -> 204.
+
+## Logs and stats
+- `POST /me/logs` body `{recipe_id?:int, saved_meal_id?:int, logged_at?:datetime}` -> 201 `{id, snapshot:NutritionValue, logged_at}`. Snapshot is computed at log time. [FR-15]
+- `GET /me/logs?from&to` -> 200 `[{id, snapshot, logged_at}]`. [FR-15]
+- `GET /me/stats?period=week|month|custom&from&to` -> 200 `{period, days:[{date, intake:NutritionValue}], targets:Target, adherence:{calories_pct,protein_pct,...}}`. Empty period returns empty `days`, not an error. [FR-16]
+
+## Health
+- `GET /` -> 200 `{status:"ok"}` (used to verify the phone reaches the backend).

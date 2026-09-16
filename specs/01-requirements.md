@@ -1,0 +1,76 @@
+---
+type: spec
+title: Functional Requirements
+description: Numbered, testable requirements with acceptance criteria.
+tags: [spec, requirements, acceptance]
+updated: 2026-09-16
+links: [../docs/data-model.md, ../docs/recommender-logic.md, ../docs/nutrition-rules.md]
+---
+
+# 01 - Functional Requirements
+
+Each requirement has an ID and acceptance criteria (AC) in Given/When/Then form. "The system" means backend plus app unless stated.
+
+## Auth
+- **FR-1 Sign up.** A new user registers with email and password.
+  - AC: Given a valid unused email and a password, when the user submits sign up, then an account is created and the user is authenticated.
+  - AC: Given an email already registered, when the user submits sign up, then the system returns a clear "email already in use" error and no account is created.
+- **FR-2 Log in.** A registered user logs in and receives an auth token used for subsequent requests.
+  - AC: Given correct credentials, when the user logs in, then a token is returned and protected endpoints accept it.
+  - AC: Given wrong credentials, when the user logs in, then a 401 is returned.
+
+## Profile and targets
+- **FR-3 Capture profile.** The user provides age, sex, height, weight, activity level, and goal.
+  - AC: Given all fields valid, when saved, then the profile persists and is retrievable.
+  - AC: Given a missing or out-of-range field, when saved, then a validation error names the field and nothing persists.
+- **FR-4 Compute targets.** The system computes daily calorie and macro targets from the profile using Mifflin-St Jeor (docs/nutrition-rules.md).
+  - AC: Given a saved profile, when targets are requested, then calories, protein_g, carbs_g, fat_g are returned and match the documented formula for that input.
+  - AC: Given the goal changes, when the profile is re-saved, then targets recompute accordingly (deficit for lose, surplus for gain).
+
+## Pantry and constraints
+- **FR-5 Catalogs.** The app shows fixed lists of ingredients and equipment; the user does not type ingredient names.
+  - AC: Given the pantry screen, when opened, then ingredient and equipment lists load from the catalog endpoints.
+- **FR-6 Tick/cross.** The user ticks (have) or crosses (exclude) ingredients and equipment.
+  - AC: Given an item, when ticked, then its state is stored as "tick".
+  - AC: Given an item, when crossed, then its state is stored as "cross".
+- **FR-7 Persistence rules (per docs/data-model.md).** Crosses persist across sessions; ticks clear at the start of a new session; the user removes a cross manually.
+  - AC: Given an item crossed in one session, when a new session starts, then it is still crossed.
+  - AC: Given an item ticked in one session, when a new session starts, then it is no longer ticked.
+  - AC: Given a crossed item, when the user removes the cross, then it becomes unset.
+
+## Recommender
+- **FR-8 Feasibility filter (per docs/recommender-logic.md).** Only feasible dishes are recommended.
+  - AC: Given a dish that needs a crossed or allergen ingredient, when recommendations are generated, then that dish is excluded.
+  - AC: Given a dish that needs an appliance the user does not have, when recommendations are generated, then that dish is excluded.
+  - AC: Given a dish incompatible with the user's dietary preference, when recommendations are generated, then it is excluded.
+- **FR-9 Ranking.** Feasible dishes are ranked by ingredient-match ratio and goal fit.
+  - AC: Given two feasible dishes, when ranked, then the one with a higher weighted score appears first, per the documented scoring.
+- **FR-10 Gap-filler.** The system surfaces a single ingredient that, if bought, unlocks the most additional feasible dishes.
+  - AC: Given near-miss dishes short by one or two ingredients, when recommendations are generated, then the top gap-filler suggestion names an ingredient and the count of dishes it unlocks.
+
+## Nutrition estimation
+- **FR-11 From ingredients.** The system estimates a dish's nutrition by aggregating its ingredients' composition (grounded in USDA/IFCT).
+  - AC: Given a recipe with known ingredients and quantities, when its nutrition is requested, then per-serving calories and macros are returned and equal the aggregated, serving-scaled sum.
+- **FR-12 From a photo (stub).** The user captures or uploads an image and receives a dish label and a per-serving nutrition estimate, clearly labelled an estimate.
+  - AC: Given an image, when submitted to classify, then a dish label, a confidence, and a per-serving nutrition estimate are returned.
+  - AC: Given the result is shown, when displayed, then it is labelled as an estimate (not an exact measurement).
+  - AC: Given the classifier is a stub, when called, then it still returns a well-formed response so the app integrates end to end.
+
+## Save and track
+- **FR-13 My Meals.** The user saves their own recipe with steps.
+  - AC: Given a title and steps, when saved as an own meal, then it persists in the "My Meals" collection with its steps.
+- **FR-14 Saved Recommendations.** The user saves a recommended dish.
+  - AC: Given a recommended dish, when saved, then it persists in the "Saved Recommendations" collection, which is separate from "My Meals".
+- **FR-15 Meal logging.** The user logs a meal they ate.
+  - AC: Given a dish or saved meal, when logged, then a log entry with a nutrition snapshot and timestamp is stored.
+
+## Statistics
+- **FR-16 Progress stats.** The system shows nutrition fulfilment over weekly and monthly windows.
+  - AC: Given logged meals over a period, when stats are requested for that period, then aggregated intake versus targets is returned and charted.
+  - AC: Given no logs in a period, when stats are requested, then an empty state is shown, not an error.
+
+## Non-functional
+- **NFR-1 Grounded nutrition.** All nutrition values derive from USDA/IFCT data, never generated by an LLM.
+- **NFR-2 Offline-capable demo.** The recommender and nutrition-from-ingredients work with the local seeded database and no external network.
+- **NFR-3 Android physical-device support.** The app runs on a physical Android phone reaching the backend over the LAN (docs/conventions.md).
+- **NFR-4 No em dashes** in any UI copy, code comment, commit, or doc.

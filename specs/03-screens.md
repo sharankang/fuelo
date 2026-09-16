@@ -1,0 +1,67 @@
+---
+type: spec
+title: Screen Specifications
+description: Screen-by-screen UI spec for the Flutter app.
+tags: [spec, ui, flutter, screens]
+updated: 2026-09-16
+links: [02-api.md, 01-requirements.md]
+---
+
+# 03 - Screen Specifications
+
+Flutter, Riverpod state, fl_chart for charts, image_picker for images. Every screen defines empty, loading, and error states. No em dashes in copy.
+
+## Navigation
+Bottom navigation with five tabs: Home, Pantry, Recommend, Meals, Stats. Scan is reachable from Home and Recommend via a camera action. Profile/Settings from a top-right icon on Home. Auth screens precede the tab shell.
+
+## S0 - Auth (Sign up / Log in)
+- Fields: email, password; toggle between sign up and log in.
+- Calls: `POST /auth/signup`, `POST /auth/login`. Stores token securely.
+- States: inline validation errors; loading on submit; "email already in use" and "wrong credentials" messages.
+- On success: go to onboarding if no profile, else Home. [FR-1, FR-2]
+
+## S1 - Onboarding / Profile
+- Fields: age, sex, height, weight, activity level (picker), goal (lose/maintain/gain/build muscle).
+- Calls: `PUT /me/profile` then shows computed `Target`.
+- States: field-level validation; shows the resulting daily targets on save.
+- Reusable as the editable Profile screen later. [FR-3, FR-4]
+
+## S2 - Home / Dashboard
+- Shows today's targets versus logged intake (rings or bars for calories and macros), a "Recommend a meal" button, and a camera action for Scan.
+- Calls: `GET /me/profile` (targets), `GET /me/stats?period=custom&from=today&to=today` or `GET /me/logs` for today.
+- States: empty (no logs yet) shows targets with zero intake. [FR-4, FR-16]
+
+## S3 - Pantry
+- Two sub-tabs: Ingredients and Equipment. Each item is a chip/row with tick and cross controls (three visual states: unset, tick, cross).
+- Crossed items visibly distinct and persistent; ticked items reset next session.
+- Calls: `GET /catalog/ingredients`, `GET /catalog/equipment`, `GET /me/pantry`, `PUT /me/pantry/ingredient/{id}`, `PUT /me/pantry/equipment/{id}`.
+- Copy: explain that a cross means "exclude (allergy or not available)" and persists; a tick means "have it now". [FR-5, FR-6, FR-7]
+
+## S4 - Recommendations
+- List of ranked dishes (name, dietary tag, match ratio, per-serving calories). A gap-filler banner at top when present ("Buy X to unlock N more dishes").
+- Tapping a dish opens Recipe Detail: ingredients, steps, required equipment, per-serving nutrition, and a "Save to Saved Recommendations" action.
+- Calls: `POST /recommendations`, `GET /recipes/{id}`, `POST /me/meals {kind:recommended}`.
+- States: empty ("nothing feasible yet, tick some ingredients"); loading; error. [FR-8, FR-9, FR-10, FR-11, FR-14]
+
+## S5 - Scan (photo nutrition)
+- Two entry actions: Take photo (camera) and Choose from gallery (upload). Requests camera/photo permissions as needed.
+- Shows the returned dish label, confidence, and per-serving nutrition, clearly marked "estimate". Option to log it.
+- Calls: `POST /classify` (multipart), optionally `POST /me/logs`.
+- States: permission-denied guidance; loading during classify; low-confidence note. [FR-12, FR-15]
+
+## S6 - Meals
+- Two sections/tabs: My Meals (own recipes with steps; an "Add recipe" form with title and steps) and Saved Recommendations (read from saved list). Kept separate.
+- Calls: `GET /me/meals?kind=own`, `GET /me/meals?kind=recommended`, `POST /me/meals {kind:own}`, `DELETE /me/meals/{id}`.
+- States: empty states per section. [FR-13, FR-14]
+
+## S7 - Stats
+- Period switch (week/month, optional longer). Charts of intake versus targets over the period, plus adherence summary.
+- Calls: `GET /me/stats?period=...`.
+- States: empty period shows a friendly empty state, not an error. [FR-16]
+
+## S8 - Settings
+- Edit profile (reuses S1), manage crosses (view and remove persistent exclusions), sign out.
+- Calls: profile and pantry endpoints. [FR-3, FR-7]
+
+## Cross-cutting
+- API base URL from one config constant (docs/conventions.md). Loading and error patterns consistent across screens. Show the "estimate" label wherever photo-derived nutrition appears.
