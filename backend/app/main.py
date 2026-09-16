@@ -2,7 +2,11 @@
 
 from fastapi import FastAPI
 
+from app.routers import catalog
+
 app = FastAPI(title="Fuelo API", version="0.1.0")
+
+app.include_router(catalog.router)
 
 
 @app.get("/")
