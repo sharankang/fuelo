@@ -46,7 +46,8 @@ Recommendation{ dishes:[RecipeSummary], gap_filler:{ingredient_id:int, ingredien
 
 ## Nutrition
 - `POST /nutrition/estimate` body `{ingredients:[{ingredient_id,quantity,unit}], servings:int}` -> 200 `{per_serving:NutritionValue, total:NutritionValue}`. Aggregated from composition data. [FR-11]
-- `POST /classify` multipart `image` (file) -> 200 `{label:string, recipe_key:string|null, confidence:number, per_serving:NutritionValue, estimate:true}`. Stub for the MVP but response shape is final. [FR-12]
+- `POST /classify` multipart `image` (file) -> 200 `{label:string, recipe_id:int|null, recipe_key:string|null, confidence:number, per_serving:NutritionValue, estimate:true}`. [FR-12]
+  - `recipe_id` is the recipe the prediction resolved to. The backend already looks the recipe up to compute `per_serving`, so returning its id costs nothing and saves the client from resolving `recipe_key` itself. Without it a client that wants to log the scanned dish has no lookup available, since there is no key-based recipe endpoint.
 
 ## Saved meals
 - `GET /me/meals?kind=own|recommended` -> 200 `[{id,kind,title,recipe_id?,steps?,created_at}]`. [FR-13, FR-14]

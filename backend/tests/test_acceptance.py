@@ -308,7 +308,14 @@ def test_a8_classify_returns_the_final_shape(client, auth):
     )
     assert response.status_code == 200
     body = response.json()
-    assert set(body) == {"label", "recipe_key", "confidence", "per_serving", "estimate"}
+    assert set(body) == {
+        "label",
+        "recipe_id",
+        "recipe_key",
+        "confidence",
+        "per_serving",
+        "estimate",
+    }
     assert body["estimate"] is True
     assert body["label"]
     assert 0.0 <= body["confidence"] <= 1.0
@@ -316,19 +323,21 @@ def test_a8_classify_returns_the_final_shape(client, auth):
 
 
 def test_a8_classified_nutrition_is_grounded_in_the_recipe(client, auth):
-    """NFR-1: the numbers come from the composition tables, not from the classifier."""
+    """NFR-1: the numbers come from the composition tables, not from the classifier.
+
+    Also pins recipe_id to the same recipe as recipe_key, since the client logs
+    the scanned dish by id and would otherwise log the wrong meal.
+    """
     headers, _ = auth
     body = client.post(
         "/classify", files={"image": ("meal.jpg", io.BytesIO(JPEG), "image/jpeg")}, headers=headers
     ).json()
-    recommended = client.post("/recommendations", json={"limit": 100}, headers=headers)
-    # Find the recipe by key through the detail endpoint.
-    for recipe_id in range(1, 200):
-        detail = client.get(f"/recipes/{recipe_id}")
-        if detail.status_code == 200 and detail.json()["key"] == body["recipe_key"]:
-            assert detail.json()["per_serving"] == body["per_serving"]
-            return
-    pytest.fail(f"classified recipe_key {body['recipe_key']} is not in the recipe table")
+    assert body["recipe_id"] is not None
+
+    detail = client.get(f"/recipes/{body['recipe_id']}")
+    assert detail.status_code == 200
+    assert detail.json()["key"] == body["recipe_key"]
+    assert detail.json()["per_serving"] == body["per_serving"]
 
 
 def test_classify_rejects_an_empty_file(client, auth):

@@ -44,6 +44,10 @@ MAX_IMAGE_BYTES = 10 * 1024 * 1024
 
 class ClassifyOut(BaseModel):
     label: str
+    # The recipe the prediction resolved to. The lookup happens here anyway to
+    # compute per_serving, so returning the id spares every client from
+    # rediscovering it; there is no key-based recipe endpoint to do that with.
+    recipe_id: int | None
     recipe_key: str | None
     confidence: float
     per_serving: NutritionValueOut
@@ -103,6 +107,7 @@ async def classify(
     _, per_serving = recipe_totals(recipe)
     return ClassifyOut(
         label=label,
+        recipe_id=recipe.id,
         recipe_key=recipe.key,
         confidence=confidence,
         per_serving=to_out(per_serving),

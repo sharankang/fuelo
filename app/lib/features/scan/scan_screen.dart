@@ -97,9 +97,7 @@ class _ScanScreenState extends ConsumerState<ScanScreen> {
     // numbers are the same grounded figures shown on the recipe screen.
     setState(() => _logging = true);
     try {
-      final index = await ref.read(recipeIndexProvider.future);
-      final recipeId = result.recipeKey == null ? null : index[result.recipeKey];
-
+      final recipeId = result.recipeId;
       if (recipeId == null) {
         showErrorSnackVia(
           messenger,

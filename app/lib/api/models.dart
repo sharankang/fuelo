@@ -292,6 +292,7 @@ class Recommendations {
 class ClassifyResult {
   const ClassifyResult({
     required this.label,
+    required this.recipeId,
     required this.recipeKey,
     required this.confidence,
     required this.perServing,
@@ -299,6 +300,10 @@ class ClassifyResult {
   });
 
   final String label;
+
+  /// The recipe the prediction resolved to. Returned by the backend so the app
+  /// can log the scanned dish directly, rather than resolving recipeKey itself.
+  final int? recipeId;
   final String? recipeKey;
   final double confidence;
   final NutritionValue perServing;
@@ -306,6 +311,7 @@ class ClassifyResult {
 
   factory ClassifyResult.fromJson(Map<String, dynamic> json) => ClassifyResult(
         label: json['label'] as String,
+        recipeId: json['recipe_id'] as int?,
         recipeKey: json['recipe_key'] as String?,
         confidence: (json['confidence'] as num).toDouble(),
         perServing: NutritionValue.fromJson(json['per_serving'] as Map<String, dynamic>),
