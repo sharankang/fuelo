@@ -48,6 +48,14 @@ Build in this order. Each task lists the specs it satisfies and its definition o
 - M6.1 Polish. DONE. Friendly user-facing copy replaces raw pydantic and validation text across the stack, including the reserved-TLD email case, behind one error-display pattern in the app (ErrorBanner plus shared snack helpers). Empty, loading and error states swept on all eight screens, see the commit for the list of defects fixed.
 - M6.2 Local Docker. DONE. `docker compose up --build` starts Postgres, migrates, seeds idempotently, and serves the backend on host port 8010 and the classifier on 8001. The trained model is bind-mounted and falls back to the stub when absent. See docs/deployment.md.
 
+## M7 - Web target
+- T7.1 Record web as a supported target in CLAUDE.md and the specs. DoD: Android-first no longer reads as Android-only.
+- T7.2 Enable the web platform and select the API base URL by platform. DoD: web uses localhost, mobile keeps the emulator and LAN constants.
+- T7.3 CORS on the backend, configurable. DoD: the browser can call the API; origins come from settings.
+- T7.4 Cross-platform image upload. DoD: classify works from bytes on both web and mobile (XFile.readAsBytes).
+- T7.5 Responsiveness pass. DoD: every screen usable at desktop browser width, mobile layout unchanged.
+- T7.6 Verify A1 to A12 in Chrome. DoD: all pass, with A8 upload-verified where the camera is unavailable.
+
 ## M5 - Integrate and verify
 - T5.1 Run every scenario in 04-acceptance.md on the phone. DoD: all pass or gaps are logged as issues.
 - T5.2 Handle camera/gallery permissions and error states. DoD: A8 permission paths work.

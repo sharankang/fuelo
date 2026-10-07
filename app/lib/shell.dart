@@ -43,8 +43,12 @@ class HomeShell extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final index = ref.watch(selectedTabProvider);
     return Scaffold(
-      body: IndexedStack(index: index, children: _tabs),
-      bottomNavigationBar: NavigationBar(
+      body: ResponsiveBody(child: IndexedStack(index: index, children: _tabs)),
+      // Constrained to the same width as the body, otherwise the destinations
+      // spread across a desktop window while the content sits in a column.
+      bottomNavigationBar: ResponsiveBody(
+        shrinkVertically: true,
+        child: NavigationBar(
         selectedIndex: index,
         onDestinationSelected: (value) =>
             ref.read(selectedTabProvider.notifier).go(value),
@@ -75,6 +79,7 @@ class HomeShell extends ConsumerWidget {
             label: 'Stats',
           ),
         ],
+      ),
       ),
     );
   }

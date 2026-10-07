@@ -1,5 +1,6 @@
-import 'dart:io';
+import 'dart:typed_data';
 
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:image_picker/image_picker.dart';
@@ -29,7 +30,11 @@ const _lowConfidence = 0.6;
 class _ScanScreenState extends ConsumerState<ScanScreen> {
   final _picker = ImagePicker();
 
-  File? _image;
+  /// Bytes rather than a File: a browser gives no path, and bytes are the one
+  /// representation both platforms can produce. Image.memory renders them on
+  /// either, so the preview needs no branch either.
+  Uint8List? _imageBytes;
+  String _imageName = 'meal.jpg';
   ClassifyResult? _result;
   bool _busy = false;
   String? _error;
@@ -64,22 +69,25 @@ class _ScanScreenState extends ConsumerState<ScanScreen> {
     }
     if (picked == null) return;
 
+    final bytes = await picked.readAsBytes();
     setState(() {
-      _image = File(picked!.path);
+      _imageBytes = bytes;
+      _imageName = picked!.name.isEmpty ? 'meal.jpg' : picked.name;
       _result = null;
     });
     await _classifyCurrent();
   }
 
   Future<void> _classifyCurrent() async {
-    final image = _image;
-    if (image == null) return;
+    final bytes = _imageBytes;
+    if (bytes == null) return;
     setState(() {
       _busy = true;
       _error = null;
     });
     try {
-      final result = await ref.read(apiClientProvider).classify(image);
+      final result =
+          await ref.read(apiClientProvider).classify(bytes, filename: _imageName);
       if (mounted) setState(() => _result = result);
     } on ApiException catch (error) {
       if (mounted) setState(() => _error = error.message);
@@ -121,28 +129,39 @@ class _ScanScreenState extends ConsumerState<ScanScreen> {
     final theme = Theme.of(context);
     return Scaffold(
       appBar: AppBar(title: const Text('Scan a meal')),
-      body: ListView(
+      body: ResponsiveBody(
+        child: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          Row(
-            children: [
-              Expanded(
-                child: FilledButton.icon(
-                  icon: const Icon(Icons.photo_camera_outlined),
-                  label: const Text('Take photo'),
-                  onPressed: _busy ? null : () => _pick(ImageSource.camera),
+          // On web the browser decides whether a camera is reachable, and in a
+          // desktop browser it usually is not. Upload is the primary path there,
+          // so the camera button is dropped rather than offered and then failing.
+          if (kIsWeb)
+            FilledButton.icon(
+              icon: const Icon(Icons.upload_file_outlined),
+              label: const Text('Choose a photo'),
+              onPressed: _busy ? null : () => _pick(ImageSource.gallery),
+            )
+          else
+            Row(
+              children: [
+                Expanded(
+                  child: FilledButton.icon(
+                    icon: const Icon(Icons.photo_camera_outlined),
+                    label: const Text('Take photo'),
+                    onPressed: _busy ? null : () => _pick(ImageSource.camera),
+                  ),
                 ),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: FilledButton.tonalIcon(
-                  icon: const Icon(Icons.photo_library_outlined),
-                  label: const Text('Choose photo'),
-                  onPressed: _busy ? null : () => _pick(ImageSource.gallery),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: FilledButton.tonalIcon(
+                    icon: const Icon(Icons.photo_library_outlined),
+                    label: const Text('Choose photo'),
+                    onPressed: _busy ? null : () => _pick(ImageSource.gallery),
+                  ),
                 ),
-              ),
-            ],
-          ),
+              ],
+            ),
           if (_permissionDenied) ...[
             const SizedBox(height: 16),
             Container(
@@ -170,11 +189,16 @@ class _ScanScreenState extends ConsumerState<ScanScreen> {
               ),
             ),
           ],
-          if (_image != null) ...[
+          if (_imageBytes != null) ...[
             const SizedBox(height: 20),
             ClipRRect(
               borderRadius: BorderRadius.circular(12),
-              child: Image.file(_image!, height: 220, width: double.infinity, fit: BoxFit.cover),
+              child: Image.memory(
+                _imageBytes!,
+                height: 220,
+                width: double.infinity,
+                fit: BoxFit.cover,
+              ),
             ),
           ],
           if (_busy) ...[
@@ -186,7 +210,7 @@ class _ScanScreenState extends ConsumerState<ScanScreen> {
             ErrorView(
               message: _error!,
               // Retry the same photo rather than making the user pick it again.
-              onRetry: _image == null ? null : _classifyCurrent,
+              onRetry: _imageBytes == null ? null : _classifyCurrent,
             ),
           ],
           if (_result != null && !_busy) ...[
@@ -230,17 +254,20 @@ class _ScanScreenState extends ConsumerState<ScanScreen> {
               onPressed: _logging ? null : _log,
             ),
           ],
-          if (_image == null && !_busy && _result == null && _error == null) ...[
+          if (_imageBytes == null && !_busy && _result == null && _error == null) ...[
             const SizedBox(height: 40),
-            const EmptyView(
-              icon: Icons.photo_camera_outlined,
+            EmptyView(
+              icon: kIsWeb ? Icons.upload_file_outlined : Icons.photo_camera_outlined,
               title: 'No photo yet',
-              message:
-                  'Take a photo of your meal or choose one from your gallery. '
-                  'Fuelo will name the dish and estimate its nutrition.',
+              message: kIsWeb
+                  ? 'Choose a photo of your meal. Fuelo will name the dish and '
+                      'estimate its nutrition.'
+                  : 'Take a photo of your meal or choose one from your gallery. '
+                      'Fuelo will name the dish and estimate its nutrition.',
             ),
           ],
         ],
+      ),
       ),
     );
   }

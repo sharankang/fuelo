@@ -9,7 +9,11 @@ links: [01-requirements.md, 02-api.md, 03-screens.md]
 
 # 04 - Acceptance Scenarios
 
-End-to-end flows in Given/When/Then. All must pass on a physical Android phone against the local backend and seeded database. These also serve as the viva demo script.
+End-to-end flows in Given/When/Then. All must pass on a physical Android phone against the local backend and
+seeded database, and all must pass in Chrome against the same backend. These also serve as the viva demo script.
+
+Where the two differ: A8's capture path needs a camera, which a desktop browser may not expose. On web A8 is
+verified by file upload, which FR-12 already lists as an equivalent entry point.
 
 ## A1 - New user to targets
 - Given a fresh install, when the user signs up and completes the profile with valid data, then daily calorie and macro targets are shown on Home and match the documented formula.

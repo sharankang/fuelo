@@ -64,4 +64,6 @@ Bottom navigation with five tabs: Home, Pantry, Recommend, Meals, Stats. Scan is
 - Calls: profile and pantry endpoints. [FR-3, FR-7]
 
 ## Cross-cutting
-- API base URL from one config constant (docs/conventions.md). Loading and error patterns consistent across screens. Show the "estimate" label wherever photo-derived nutrition appears.
+- API base URL from one config constant, selected by platform (docs/conventions.md): `localhost` on web, the emulator or LAN address on mobile.
+- Screens are laid out for a phone and centred inside a max-width container on wider viewports, so a desktop browser does not stretch a single column across the whole window. The mobile layout is unchanged.
+- S5 Scan: on web the camera may be unavailable, so **Choose photo** is the primary action and **Take photo** is hidden when the platform cannot offer it. The image is uploaded as bytes, since a browser gives no file path. Loading and error patterns consistent across screens. Show the "estimate" label wherever photo-derived nutrition appears.

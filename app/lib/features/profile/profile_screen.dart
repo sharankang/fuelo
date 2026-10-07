@@ -134,7 +134,8 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
         title: Text(widget.isOnboarding ? 'Set up your profile' : 'Profile'),
         automaticallyImplyLeading: !widget.isOnboarding,
       ),
-      body: SingleChildScrollView(
+      body: ResponsiveBody(
+        child: SingleChildScrollView(
         padding: const EdgeInsets.all(20),
         child: Form(
           key: _formKey,
@@ -255,6 +256,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
             ],
           ),
         ),
+      ),
       ),
     );
   }

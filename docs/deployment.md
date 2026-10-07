@@ -67,6 +67,15 @@ So:
 Nothing else changes. `POST /classify` returns the same shape either way, which
 is the point of the fallback. See [ml-model.md](ml-model.md).
 
+## Running the web app against it
+
+```bash
+cd app && flutter run -d chrome
+```
+
+The browser calls the API at `localhost:8010`, which the compose stack already
+publishes, and CORS already permits any localhost port. Nothing else to set up.
+
 ## Pointing the app at it
 
 The container publishes the API on host port **8010**, matching the constant in
@@ -112,6 +121,8 @@ rebuilds in seconds.
 
 - **No cloud.** No AWS, no registry, no managed database.
 - **No iOS.** Android only, per CLAUDE.md.
-- **The Flutter app is not containerised.** It builds to an APK and runs on a
-  device; there is nothing for a container to serve. `.dockerignore` excludes
-  `app/` from the build context for that reason.
+- **The Flutter app is not containerised.** It builds to an APK for Android, and
+  for web it is served by the Flutter dev server during development or by any
+  static host from `flutter build web`. Either way there is nothing for a
+  container to add here, so `.dockerignore` excludes `app/` from the build
+  context.

@@ -24,7 +24,8 @@ class RecipeDetailScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(title: Text(title)),
-      body: recipe.when(
+      body: ResponsiveBody(
+        child: recipe.when(
         loading: () => const LoadingView(),
         error: (error, _) => ErrorView(
           message: '$error',
@@ -101,6 +102,7 @@ class RecipeDetailScreen extends ConsumerWidget {
             ),
           ],
         ),
+      ),
       ),
     );
   }

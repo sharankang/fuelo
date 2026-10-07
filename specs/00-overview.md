@@ -25,14 +25,17 @@ Fuelo computes a user's daily calorie and macro targets, recommends dishes they 
 - Photo nutrition path with a STUB classifier: capture or upload an image, receive a dish label plus a per-serving nutrition estimate.
 - Save meals: "My Meals" (own recipes with steps) and "Saved Recommendations", as separate collections.
 - Meal logging and weekly/monthly progress statistics.
-- Android build only, tested on a physical phone.
+- Android build, tested on a physical phone, and a **web build** running in Chrome against the same backend.
+  Android is the primary target and where acceptance is signed off. Web runs the same scenarios in a browser.
 
 ## Out of scope for the MVP (explicit non-goals)
 - A trained CNN. The classify endpoint is a stub returning a plausible label; the real model is a later task. Training scaffold lives in `ml/` with a TODO.
-- iOS/Xcode build (deferred to the end).
+- iOS/Xcode build (still deferred, and not built).
 - Cloud deployment (AWS/Docker) - local only for the MVP.
 - Any conversational assistant, LLM, RAG, or vector search.
 - ML-based personalization of recommendations (cold-start; no data yet).
 
 ## Definition of "MVP done"
-Every functional requirement in `01-requirements.md` passes its acceptance criteria, and the end-to-end scenarios in `04-acceptance.md` run on a physical Android phone against the local backend.
+Every functional requirement in `01-requirements.md` passes its acceptance criteria, and the end-to-end scenarios
+in `04-acceptance.md` run on a physical Android phone against the local backend. The same scenarios also run in
+Chrome, with the camera-dependent half of A8 covered by file upload, which is the browser equivalent.

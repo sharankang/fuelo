@@ -19,7 +19,8 @@ class SettingsScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     return Scaffold(
       appBar: AppBar(title: const Text('Settings')),
-      body: ListView(
+      body: ResponsiveBody(
+        child: ListView(
         children: [
           ListTile(
             leading: const Icon(Icons.person_outline),
@@ -68,6 +69,7 @@ class SettingsScreen extends ConsumerWidget {
           ),
         ],
       ),
+      ),
     );
   }
 }
@@ -83,7 +85,8 @@ class _ExclusionsScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(title: const Text('Exclusions')),
-      body: pantry.when(
+      body: ResponsiveBody(
+        child: pantry.when(
         loading: () => const LoadingView(),
         error: (error, _) => ErrorView(
           message: '$error',
@@ -156,6 +159,7 @@ class _ExclusionsScreen extends ConsumerWidget {
             ],
           );
         },
+      ),
       ),
     );
   }

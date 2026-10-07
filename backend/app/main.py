@@ -3,9 +3,11 @@
 import logging
 
 from fastapi import FastAPI, Request, status
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 
+from app.config import settings
 from app.errors import summarise
 from app.routers import (
     auth,
@@ -21,6 +23,19 @@ from app.routers import (
 logger = logging.getLogger("fuelo")
 
 app = FastAPI(title="Fuelo API", version="1.0.0")
+
+# CORS exists for the Flutter web build. A browser refuses a cross-origin call
+# without it, and the web app is served from a different port than the API.
+# Credentials are off because auth travels in the Authorization header, not a
+# cookie, so there is nothing for the browser to attach.
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=settings.cors_origin_list,
+    allow_origin_regex=settings.cors_allow_origin_regex or None,
+    allow_credentials=False,
+    allow_methods=["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+    allow_headers=["Authorization", "Content-Type"],
+)
 
 app.include_router(auth.router)
 app.include_router(catalog.router)

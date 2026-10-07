@@ -105,5 +105,18 @@ end to end.
 Nothing in this touches a cloud or paid service. Full detail in
 [docs/deployment.md](docs/deployment.md).
 
+## Running on web
+
+```bash
+cd app && flutter run -d chrome
+```
+
+The browser reaches the backend at `http://localhost:8010` directly, so there is
+no LAN IP to find and no macOS firewall exception needed. That is the whole
+difference from the phone path; everything else is the same build.
+
+If the web platform files are ever missing from a fresh clone, recreate them
+with `flutter create --platforms=web .` from `app/`.
+
 ## After M0
 Proceed through M1..M6 in CLAUDE.md. Keep the app runnable on the phone after each milestone. Commit locally after each working step.

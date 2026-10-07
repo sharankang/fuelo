@@ -58,6 +58,9 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
         child: Center(
           child: SingleChildScrollView(
             padding: const EdgeInsets.all(24),
+            // Capped so the form stays a readable column in a desktop browser.
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 420),
             child: Form(
               key: _formKey,
               child: Column(
@@ -148,6 +151,7 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
                   ),
                 ],
               ),
+            ),
             ),
           ),
         ),

@@ -1,6 +1,7 @@
 import 'dart:convert';
-import 'dart:io';
+import 'dart:typed_data';
 
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:http/http.dart' as http;
 
 import '../config.dart';
@@ -32,6 +33,10 @@ class ApiClient {
 
   static const _timeout = Duration(seconds: 15);
 
+  static String get _unreachableMessage =>
+      'Cannot reach the Fuelo server at ${ApiConfig.baseUrl}. '
+      'Check that the backend is running${kIsWeb ? '.' : ' and that this device is on the same Wi-Fi.'}';
+
   void setToken(String? token) => _token = token;
 
   Map<String, String> get _headers => {
@@ -46,13 +51,11 @@ class ApiClient {
     late http.Response response;
     try {
       response = await request().timeout(_timeout);
-    } on SocketException {
-      throw ApiException(
-        'Cannot reach the Fuelo server at ${ApiConfig.baseUrl}. '
-        'Check that the backend is running and that this phone is on the same Wi-Fi.',
-      );
-    } on HttpException {
-      throw ApiException('The connection to the server was interrupted.');
+    } on http.ClientException {
+      // Covers a refused connection and a dropped one. Deliberately not caught
+      // as SocketException: that type lives in dart:io, which does not exist on
+      // web, so importing it here would break the web build.
+      throw ApiException(_unreachableMessage);
     } catch (_) {
       throw ApiException(
         'The server did not respond in time. Check that the backend is running.',
@@ -161,12 +164,19 @@ class ApiClient {
 
   // ------------------------------ classify ------------------------------
 
-  Future<ClassifyResult> classify(File image) async {
+  /// Upload an image for classification.
+  ///
+  /// Takes bytes rather than a path because a browser never gives one:
+  /// image_picker returns an in-memory blob on web. Reading bytes is the one
+  /// form that works on both platforms, so there is no branch here at all.
+  Future<ClassifyResult> classify(Uint8List bytes, {required String filename}) async {
     final request = http.MultipartRequest('POST', _uri('/classify'));
     if (_token != null) {
       request.headers['Authorization'] = 'Bearer $_token';
     }
-    request.files.add(await http.MultipartFile.fromPath('image', image.path));
+    request.files.add(
+      http.MultipartFile.fromBytes('image', bytes, filename: filename),
+    );
 
     final http.Response response;
     try {

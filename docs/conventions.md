@@ -13,10 +13,26 @@ links: [architecture.md]
 - Backend config via `pydantic-settings` reading `backend/.env` (DATABASE_URL, ML_SERVICE_URL). Never hard-code secrets; `.env` is git-ignored.
 - App config in one `lib/config.dart` (or similar) with a single `apiBaseUrl` constant.
 
-## API base URL (the physical-phone gotcha)
-- Android **emulator** reaches the Mac's localhost at `http://10.0.2.2:8000`.
-- A **physical phone** must use the Mac's LAN IP, e.g. `http://192.168.x.x:8000` (find via `ipconfig getifaddr en0`); phone + Mac on the same Wi-Fi.
-- Keep this as one switchable constant so moving between emulator and real device is a one-line change. Run uvicorn with `--host 0.0.0.0` so the phone can connect.
+## API base URL (selected by platform)
+`app/lib/config.dart` picks the address from the platform, so one build setting
+covers all three cases:
+
+| where | address | why |
+| --- | --- | --- |
+| **web** | `http://localhost:8010` | A browser on this Mac reaches the backend directly. Nothing crosses the network boundary, so no LAN IP and no firewall exception. |
+| **Android emulator** | `http://10.0.2.2:8010` | The emulator's alias for the host's loopback. |
+| **physical phone** | `http://192.168.x.x:8010` | On a phone `localhost` is the phone. Find the Mac's IP with `ipconfig getifaddr en0`; phone and Mac on the same Wi-Fi. |
+
+Run uvicorn with `--host 0.0.0.0` so a phone can connect, or use
+`docker compose up`, which publishes 8010 already. A one-off override needs no
+edit: `flutter run --dart-define=FUELO_API_BASE_URL=http://host:8010`.
+
+### CORS applies to web only
+A browser blocks a cross-origin call unless the API allows the origin, and the
+web app is served from a different port than the API. `CORSMiddleware` in
+`backend/app/main.py` permits any localhost port by default, configurable via
+`CORS_ALLOW_ORIGINS` and `CORS_ALLOW_ORIGIN_REGEX`. Android sends no Origin
+header, so none of this affects the phone.
 
 ## Style
 - Backend: FastAPI + SQLAlchemy; pydantic schemas for every request/response; thin routers, logic in `services/`.

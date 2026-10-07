@@ -40,3 +40,6 @@ ml/dataset_raw/
 ml/dataset/
 ml/model/*
 !ml/model/.gitkeep
+
+# Scratch images used to verify the web upload path
+.webtest/

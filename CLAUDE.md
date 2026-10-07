@@ -9,7 +9,7 @@ A goal-aware, constraint-aware meal recommendation and nutrition-estimation app:
 Sharanpreet Kaur (Roll 2310993929). This is a Co-Op Module-1 course project (course 22AI026), also meant as transferable learning for work at GeekyAnts. It does NOT need to be production-scale - it needs to be correct, demoable, and defensible in a viva.
 
 ## Golden rules for building this
-1. **Android-first.** Build and test entirely on Android (physical phone via USB, hot reload) throughout. Do NOT set up iOS/Xcode until the app is essentially done - it only adds friction now.
+1. **Android-first, and web is now a supported target too.** Android (physical phone via USB, hot reload) stays the primary device and the one acceptance is signed off on. Web is a real target, not a someday: it runs in Chrome against the same backend and the same acceptance scenarios. iOS/Xcode remains deferred and unbuilt. Android-first never meant Android-only.
 2. **Only ONE machine-learning component exists: the food-photo classifier.** Everything else (targets, recommender, nutrition-from-ingredients) is deterministic - plain arithmetic and SQL queries. Do not introduce ML, RAG, LLMs, or vector search into those paths. See `docs/recommender-logic.md`.
 3. **No RAG / OKF inside the shipped app.** The app's data is structured (a Postgres database). OKF is used only as *this* dev-time knowledge bundle (`docs/`).
 4. **Nutrition numbers must be grounded**, never guessed by an LLM. They come from a food-composition database (USDA FoodData Central + IFCT). See `docs/nutrition-rules.md`.
@@ -17,7 +17,7 @@ Sharanpreet Kaur (Roll 2310993929). This is a Co-Op Module-1 course project (cou
 6. Keep changes small and runnable. After each milestone, the app should still launch on the Android phone.
 
 ## Finalised tech stack (do not swap without asking the owner)
-- **App:** Flutter (Dart). One codebase; Android now, iOS/web later. State mgmt: Riverpod. Charts: fl_chart. Image input: image_picker (camera + gallery/upload).
+- **App:** Flutter (Dart). One codebase targeting **Android and web**; iOS later. State mgmt: Riverpod. Charts: fl_chart. Image input: image_picker (camera + gallery/upload on Android, file upload on web).
 - **Backend:** Python + FastAPI (REST). Uvicorn dev server.
 - **ML service:** Python; CNN via transfer learning (start with MobileNetV2). Served behind a FastAPI endpoint. Classifier labels map directly to recipe keys.
 - **Database:** PostgreSQL. Migrations via Alembic. ORM: SQLAlchemy.
@@ -44,12 +44,14 @@ fuelo/
 - **M3** ML classifier. Start with a STUB endpoint returning a fixed/most-likely dish so the app integrates early; train the real MobileNet model afterwards. Map labels to recipe keys.
 - **M4** Flutter app. Screens: onboarding/profile, pantry (tick/cross ingredients + equipment), recommendations list + detail, scan (capture/upload) + result, My Meals + Saved Recommendations, stats, settings. Wire to API.
 - **M5** Integrate + test on Android (permissions for camera/gallery; the LAN-IP backend gotcha below).
-- **M6** Polish; Dockerize; (optional) AWS; then iOS/Xcode; record a demo video as a backup.
+- **M6** Polish; Dockerize; (optional) AWS; record a demo video as a backup.
+- **M7** Web target. Enable the web platform, platform-aware API base URL, CORS, cross-platform image upload, and a desktop-width responsiveness pass. iOS/Xcode stays deferred.
 
 ## How to run (dev)
 - Backend: from `backend/`, `uvicorn app.main:app --reload --host 0.0.0.0 --port 8000` (bind 0.0.0.0 so a physical phone can reach it).
 - App on a physical Android phone: enable Developer Options + USB debugging, plug in, `flutter run` from `app/`.
-- **LAN-IP gotcha:** on a physical phone, `localhost` is the PHONE, not the Mac. The app's API base URL must be the Mac's LAN IP (e.g. `http://192.168.x.x:8000`), phone + Mac on the same Wi-Fi. Keep this in one config constant (see `docs/conventions.md`) so it's a one-line switch between emulator (`10.0.2.2`) and real device.
+- **Web:** `flutter run -d chrome` from `app/`. A browser on this Mac reaches the backend at `localhost` directly, so the LAN-IP gotcha below does not apply on web, and no firewall exception is needed.
+- **LAN-IP gotcha (mobile only):** on a physical phone, `localhost` is the PHONE, not the Mac. The app's API base URL must be the Mac's LAN IP (e.g. `http://192.168.x.x:8000`), phone + Mac on the same Wi-Fi. Keep this in one config constant (see `docs/conventions.md`) so it's a one-line switch between emulator (`10.0.2.2`) and real device.
 
 ## Domain rules that are easy to get wrong
 - **Tick/cross semantics:** a TICK (have it) is transient and clears next session; a CROSS (exclude) PERSISTS across sessions because it usually means an allergy or a missing appliance. The user removes a cross manually. Applies to both ingredients and equipment. See `docs/data-model.md`.

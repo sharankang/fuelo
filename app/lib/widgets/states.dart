@@ -274,3 +274,41 @@ Future<bool> confirmAction(
   );
   return answer ?? false;
 }
+
+/// Centre a phone-shaped column inside a wide window.
+///
+/// Every screen here is laid out for a phone. In a maximised desktop browser
+/// that same single column stretches across the whole window, which leaves list
+/// rows with their text on the far left and their controls on the far right.
+/// Capping the width and centring keeps the mobile layout untouched while making
+/// the desktop case readable. Below the cap this is a no-op.
+class ResponsiveBody extends StatelessWidget {
+  const ResponsiveBody({
+    super.key,
+    required this.child,
+    this.maxWidth = 640,
+    this.shrinkVertically = false,
+  });
+
+  final Widget child;
+  final double maxWidth;
+
+  /// Size to the child's height instead of filling the available space.
+  ///
+  /// Needed when this wraps a Scaffold's bottomNavigationBar. Scaffold sizes
+  /// that slot from its child's intrinsic height, and a plain Align reports the
+  /// full available height, which pushes the body off the screen entirely.
+  final bool shrinkVertically;
+
+  @override
+  Widget build(BuildContext context) {
+    return Align(
+      alignment: Alignment.topCenter,
+      heightFactor: shrinkVertically ? 1.0 : null,
+      child: ConstrainedBox(
+        constraints: BoxConstraints(maxWidth: maxWidth),
+        child: child,
+      ),
+    );
+  }
+}
