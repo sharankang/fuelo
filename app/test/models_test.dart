@@ -1,0 +1,213 @@
+// Client-side logic the backend suite cannot reach.
+//
+// The Python tests prove the API behaves. These prove the app reads it
+// correctly, which is a separate failure mode: a parsing slip would show wrong
+// numbers or log the wrong meal while every backend test stayed green.
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:fuelo/api/models.dart';
+
+void main() {
+  group('Pantry three-state mapping', () {
+    // The wire has three states but the database has two: "unset" means no row.
+    // The client has to mirror that, because a lingering key would render an
+    // item as still ticked or still crossed.
+    test('tick and cross are stored, unset removes the entry', () {
+      var pantry = Pantry.empty;
+      expect(pantry.ingredientState(7), PantryState.unset);
+
+      pantry = pantry.withIngredient(7, PantryState.tick);
+      expect(pantry.ingredientState(7), PantryState.tick);
+
+      pantry = pantry.withIngredient(7, PantryState.cross);
+      expect(pantry.ingredientState(7), PantryState.cross);
+
+      pantry = pantry.withIngredient(7, PantryState.unset);
+      expect(pantry.ingredientState(7), PantryState.unset);
+      expect(pantry.ingredients.containsKey(7), isFalse,
+          reason: 'unset must drop the key, not store a third value');
+    });
+
+    test('equipment is tracked separately from ingredients', () {
+      final pantry = Pantry.empty
+          .withIngredient(1, PantryState.tick)
+          .withEquipment(1, PantryState.cross);
+      expect(pantry.ingredientState(1), PantryState.tick);
+      expect(pantry.equipmentState(1), PantryState.cross);
+    });
+
+    test('parses the server shape', () {
+      final pantry = Pantry.fromJson({
+        'ingredients': [
+          {'ingredient_id': 3, 'state': 'tick'},
+          {'ingredient_id': 4, 'state': 'cross'},
+        ],
+        'equipment': [
+          {'equipment_id': 11, 'state': 'cross'},
+        ],
+      });
+      expect(pantry.ingredientState(3), PantryState.tick);
+      expect(pantry.ingredientState(4), PantryState.cross);
+      expect(pantry.equipmentState(11), PantryState.cross);
+      expect(pantry.ingredientState(999), PantryState.unset);
+    });
+  });
+
+  group('ClassifyResult', () {
+    // recipe_id is what the scan screen logs by. If it stopped parsing, logging
+    // would silently fail or record the wrong meal.
+    test('parses recipe_id and flags the result as an estimate', () {
+      final result = ClassifyResult.fromJson({
+        'label': 'Dal makhani',
+        'recipe_id': 64,
+        'recipe_key': 'dal_makhani',
+        'confidence': 0.9699,
+        'per_serving': {
+          'calories': 311,
+          'protein_g': 12.2,
+          'carbs_g': 35.3,
+          'fat_g': 14.5,
+        },
+        'estimate': true,
+      });
+
+      expect(result.recipeId, 64);
+      expect(result.recipeKey, 'dal_makhani');
+      expect(result.label, 'Dal makhani');
+      expect(result.confidence, closeTo(0.97, 0.01));
+      expect(result.estimate, isTrue);
+      expect(result.perServing.calories, 311);
+    });
+
+    test('tolerates a null recipe_id rather than throwing', () {
+      final result = ClassifyResult.fromJson({
+        'label': 'Something',
+        'recipe_id': null,
+        'recipe_key': null,
+        'confidence': 0.2,
+        'per_serving': {'calories': 0, 'protein_g': 0, 'carbs_g': 0, 'fat_g': 0},
+        'estimate': true,
+      });
+      expect(result.recipeId, isNull);
+    });
+  });
+
+  group('NutritionValue', () {
+    test('accepts integer and fractional macros from JSON', () {
+      final value = NutritionValue.fromJson({
+        'calories': 238,
+        'protein_g': 13,
+        'carbs_g': 36.2,
+        'fat_g': 5.4,
+      });
+      expect(value.calories, 238);
+      expect(value.proteinG, 13.0);
+      expect(value.carbsG, closeTo(36.2, 0.001));
+    });
+  });
+
+  group('Stats', () {
+    // Drives the empty state, which the spec requires instead of an error.
+    test('a period with only zero days reports no intake', () {
+      final stats = Stats.fromJson({
+        'period': 'week',
+        'days': [
+          {
+            'date': '2026-10-01',
+            'intake': {'calories': 0, 'protein_g': 0, 'carbs_g': 0, 'fat_g': 0},
+          },
+        ],
+        'targets': null,
+        'adherence': null,
+      });
+      expect(stats.days, hasLength(1));
+      expect(stats.hasAnyIntake, isFalse);
+    });
+
+    test('a single logged day counts as intake', () {
+      final stats = Stats.fromJson({
+        'period': 'week',
+        'days': [
+          {
+            'date': '2026-10-01',
+            'intake': {'calories': 0, 'protein_g': 0, 'carbs_g': 0, 'fat_g': 0},
+          },
+          {
+            'date': '2026-10-02',
+            'intake': {'calories': 238, 'protein_g': 13.1, 'carbs_g': 36.2, 'fat_g': 5.4},
+          },
+        ],
+        'targets': {'calories': 2085, 'protein_g': 96, 'carbs_g': 285, 'fat_g': 63},
+        'adherence': {
+          'calories_pct': 11.4,
+          'protein_pct': 13.6,
+          'carbs_pct': 6.3,
+          'fat_pct': 4.3,
+        },
+      });
+      expect(stats.hasAnyIntake, isTrue);
+      expect(stats.targets!.calories, 2085);
+      expect(stats.adherence!.caloriesPct, closeTo(11.4, 0.01));
+    });
+  });
+
+  group('ProfileEnvelope', () {
+    test('a user with no profile yet parses as incomplete', () {
+      final envelope = ProfileEnvelope.fromJson({'profile': null, 'targets': null});
+      expect(envelope.isComplete, isFalse);
+      expect(envelope.targets, isNull);
+    });
+
+    test('a saved profile round trips through toJson', () {
+      final envelope = ProfileEnvelope.fromJson({
+        'profile': {
+          'age': 25,
+          'sex': 'female',
+          'height_cm': 165,
+          'weight_kg': 60,
+          'activity_level': 'moderate',
+          'goal': 'lose',
+          'dietary_preference': 'veg',
+        },
+        'targets': {'calories': 1720, 'protein_g': 120, 'carbs_g': 194, 'fat_g': 52},
+      });
+      expect(envelope.isComplete, isTrue);
+      expect(envelope.targets!.calories, 1720);
+
+      final json = envelope.profile!.toJson();
+      expect(json['height_cm'], 165.0);
+      expect(json['dietary_preference'], 'veg');
+    });
+  });
+
+  group('RecipeDetail', () {
+    test('carries ingredients, equipment and per-serving nutrition', () {
+      final detail = RecipeDetail.fromJson({
+        'id': 23,
+        'key': 'masoor_dal',
+        'name': 'Red lentil dal',
+        'dietary_category': 'vegan',
+        'match_ratio': 1.0,
+        'per_serving': {
+          'calories': 238,
+          'protein_g': 13.1,
+          'carbs_g': 36.2,
+          'fat_g': 5.4,
+        },
+        'servings': 4,
+        'steps': 'Simmer the lentils.',
+        'ingredients': [
+          {'id': 1, 'name': 'Red lentils', 'quantity': 200, 'unit': 'g'},
+        ],
+        'equipment': [
+          {'id': 10, 'name': 'induction'},
+        ],
+      });
+      expect(detail.summary.key, 'masoor_dal');
+      expect(detail.servings, 4);
+      expect(detail.ingredients.single.name, 'Red lentils');
+      expect(detail.equipment.single.name, 'induction');
+      expect(detail.summary.perServing.calories, 238);
+    });
+  });
+}

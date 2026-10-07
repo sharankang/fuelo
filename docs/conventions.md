@@ -40,8 +40,33 @@ header, so none of this affects the phone.
 - Commit locally after each working step. Small, runnable increments.
 
 ## Testing
+
+Three suites, each covering what the others cannot:
+
+```bash
+# Backend: the acceptance scenarios at API level, against its own seeded database
+cd backend && PYTHONPATH=. .venv/bin/pytest -q
+
+# App: client-side parsing and domain rules, no device needed
+cd app && flutter test
+
+# App: static analysis over the WHOLE project, not just lib/
+cd app && flutter analyze
+```
+
+`flutter analyze` without a path matters. Scoping it to `lib` hides breakage in
+`test/`, which is how the default scaffold counter test sat broken from M4 until
+M7 was already finished.
+
+The app tests deliberately cover parsing and domain mapping rather than widgets:
+a parsing slip would show wrong numbers or log the wrong meal while every backend
+test stayed green, which is the failure the Python suite structurally cannot see.
+
+Beyond the suites:
 - Test on a physical Android phone throughout (hot reload). Defer iOS to the end.
-- Add a backend health route (`GET /`) and hit it from the phone before wiring real screens.
+- Web runs the same scenarios in Chrome, see [deployment.md](deployment.md).
+- Add a backend health route (`GET /`) and hit it from the phone before wiring
+  real screens.
 
 ## Local ports and the firewall (found during M2)
 
