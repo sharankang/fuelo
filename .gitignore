@@ -1,45 +1,55 @@
-# Flutter / Dart
+# ---- Flutter / Dart (Android and web) ----
 app/build/
 app/.dart_tool/
 app/.flutter-plugins
 app/.flutter-plugins-dependencies
 app/.packages
-app/ios/Pods/
-app/ios/.symlinks/
 app/android/.gradle/
+app/android/local.properties
+app/android/key.properties
+app/android/app/*.jks
 app/**/GeneratedPluginRegistrant.*
+# Web build output. `flutter build web` writes into app/build/, already covered
+# above, but a stray release copy at the repo root should not slip in either.
+build/web/
 *.iml
 
-# Python
+# iOS is scaffolded but deliberately not built, see CLAUDE.md.
+app/ios/Pods/
+app/ios/.symlinks/
+app/ios/Flutter/Flutter.podspec
+
+# ---- Python (backend and ml) ----
 backend/.venv/
 ml/.venv/
 **/__pycache__/
 *.pyc
 *.pyo
+backend/.pytest_cache/
+.pytest_cache/
 
-# Env / secrets
+# ---- Secrets ----
+# backend/.env.example IS tracked as the template. Real .env files are not.
 .env
 *.env.local
 
-# Data artifacts (regenerate via scripts), keep the scripts, not the dumps
+# ---- Data artifacts (regenerate via data/scripts), keep the scripts ----
 data/raw/
 data/*.dump
-ml/checkpoints/
-ml/*.h5
-ml/*.pt
 
-# OS / editor
+# ---- Model weights and training data ----
+# Weights are fetched or reproduced, never committed. ml/model/.gitkeep keeps the
+# mount point that docker-compose binds. See README.md and docs/ml-model.md.
+ml/model/*
+!ml/model/.gitkeep
+ml/dataset/
+ml/dataset_raw/
+ml/checkpoints/
+*.pt
+*.h5
+*.tflite
+
+# ---- OS / editor ----
 .DS_Store
 .idea/
 .vscode/
-
-# Test artifacts
-backend/.pytest_cache/
-app/.flutter-plugins-dependencies
-ml/dataset_raw/
-ml/dataset/
-ml/model/*
-!ml/model/.gitkeep
-
-# Scratch images used to verify the web upload path
-.webtest/
