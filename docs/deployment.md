@@ -67,6 +67,32 @@ So:
 Nothing else changes. `POST /classify` returns the same shape either way, which
 is the point of the fallback. See [ml-model.md](ml-model.md).
 
+## Verified from a cold clone
+
+The one-command bring-up was tested the way someone new would meet it: a fresh
+`git clone` into a temporary directory, with no `.env`, no virtualenvs, no model
+weights and no database volume.
+
+```bash
+git clone <repo> /tmp/fuelo-test && cd /tmp/fuelo-test
+docker compose -p fuelocold up -d     # isolated project, so it gets an empty volume
+```
+
+Result:
+
+- migrations applied, then `seeded 6 equipment, 107 ingredients, 80 recipes`
+- all three services healthy
+- signup issued a token, targets computed to 2085 kcal for the reference profile,
+  the recommender returned dishes, and `/classify` answered with grounded
+  nutrition
+- the classifier reported `"model":"stub"`, which is correct: weights are not
+  committed, and the stub is the documented fallback
+
+Use `-p` with a distinct project name when testing a clone on a machine that
+already runs Fuelo. Without it Compose derives the project from the directory
+name, reuses the existing `fuelo_fuelo_pgdata` volume, and the run proves
+nothing about a first-time bring-up.
+
 ## Running the web app against it
 
 ```bash
