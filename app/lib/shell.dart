@@ -28,9 +28,14 @@ class AppRoot extends ConsumerWidget {
   }
 }
 
-class HomeShell extends ConsumerWidget {
+class HomeShell extends ConsumerStatefulWidget {
   const HomeShell({super.key});
 
+  @override
+  ConsumerState<HomeShell> createState() => _HomeShellState();
+}
+
+class _HomeShellState extends ConsumerState<HomeShell> {
   static const _tabs = [
     HomeScreen(),
     PantryScreen(),
@@ -39,11 +44,32 @@ class HomeShell extends ConsumerWidget {
     StatsScreen(),
   ];
 
+  /// Tabs the user has actually opened.
+  ///
+  /// A plain IndexedStack builds every child immediately, so all five screens
+  /// used to fetch their data a second after launch even if the user never
+  /// opened them. That wasted four requests on startup, and it meant a tab's
+  /// data was fixed at launch time: anything that changed afterwards stayed
+  /// invisible until a manual refresh.
+  ///
+  /// Building a tab on first view fixes both. Once built, the entry stays in
+  /// the stack, so switching tabs still preserves scroll position and state.
+  final Set<int> _visited = {0};
+
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final index = ref.watch(selectedTabProvider);
+    _visited.add(index);
     return Scaffold(
-      body: ResponsiveBody(child: IndexedStack(index: index, children: _tabs)),
+      body: ResponsiveBody(
+        child: IndexedStack(
+          index: index,
+          children: [
+            for (var i = 0; i < _tabs.length; i++)
+              if (_visited.contains(i)) _tabs[i] else const SizedBox.shrink(),
+          ],
+        ),
+      ),
       // Constrained to the same width as the body, otherwise the destinations
       // spread across a desktop window while the content sits in a column.
       bottomNavigationBar: ResponsiveBody(

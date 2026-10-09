@@ -53,3 +53,6 @@ ml/checkpoints/
 .DS_Store
 .idea/
 .vscode/
+
+# Intermediate frames for the demo backup capture, the mp4 is what ships
+.demoframes/
