@@ -324,6 +324,8 @@ def test_a8_classify_returns_the_final_shape(client, auth):
         "recipe_key",
         "confidence",
         "confident",
+        "margin",
+        "candidates",
         "per_serving",
         "estimate",
     }
@@ -1401,3 +1403,116 @@ def test_a27_unit_conversions_are_shown_not_hidden(client):
                 # A conversion happened, and it is visible.
                 assert line["grams"] > 0
     assert all(count > 0 for count in checked.values()), checked
+
+
+# --------------------------- A28, scan candidates ---------------------------
+
+def classify(client, headers, payload=JPEG):
+    response = client.post(
+        "/classify", files={"image": ("meal.jpg", payload, "image/jpeg")}, headers=headers
+    )
+    assert response.status_code == 200
+    return response.json()
+
+
+def test_a28_a_scan_always_offers_candidates(client, auth):
+    """A28: never a single guess and never a dead end. Always a choice."""
+    headers, _ = auth
+    result = classify(client, headers)
+    assert result["candidates"], "a scan must always offer something to pick"
+    assert len(result["candidates"]) <= 3
+    for candidate in result["candidates"]:
+        assert candidate["recipe_id"] > 0
+        assert candidate["label"]
+        assert 0.0 <= candidate["confidence"] <= 1.0
+        assert candidate["per_serving"]["calories"] > 0
+
+
+def test_a28_candidates_are_ordered_and_lead_with_the_named_dish(client, auth):
+    headers, _ = auth
+    result = classify(client, headers)
+    confidences = [c["confidence"] for c in result["candidates"]]
+    assert confidences == sorted(confidences, reverse=True)
+    assert result["candidates"][0]["label"] == result["label"]
+    assert result["candidates"][0]["recipe_id"] == result["recipe_id"]
+    assert result["candidates"][0]["confidence"] == result["confidence"]
+
+
+def test_a28_every_candidate_resolves_to_a_real_recipe(client, auth):
+    """An option the database cannot price would be a dead end on screen."""
+    headers, _ = auth
+    for candidate in classify(client, headers)["candidates"]:
+        detail = client.get(f"/recipes/{candidate['recipe_id']}").json()
+        assert detail["key"] == candidate["recipe_key"]
+        # And the nutrition offered alongside it is the grounded figure.
+        assert detail["per_serving"] == candidate["per_serving"]
+
+
+def test_a28_acceptance_needs_both_the_threshold_and_the_margin(client, auth):
+    """A28: auto-accept only when the top score clears the threshold AND is
+    clearly ahead of the runner up. The response carries both so the decision
+    can be read rather than guessed at."""
+    from app.routers.classify import LOW_CONFIDENCE_THRESHOLD, MIN_MARGIN_OVER_SECOND
+
+    headers, _ = auth
+    result = classify(client, headers)
+    expected = (
+        result["confidence"] >= LOW_CONFIDENCE_THRESHOLD
+        and result["margin"] >= MIN_MARGIN_OVER_SECOND
+    )
+    assert result["confident"] is expected
+
+
+def test_a28_the_margin_is_the_gap_to_the_second_candidate(client, auth):
+    headers, _ = auth
+    result = classify(client, headers)
+    candidates = result["candidates"]
+    runner_up = candidates[1]["confidence"] if len(candidates) > 1 else 0.0
+    assert abs(result["margin"] - (result["confidence"] - runner_up)) < 0.001
+
+
+def test_a28_a_weak_prediction_is_not_auto_accepted(client, auth):
+    """The stub scores well below the threshold, so it must never be accepted."""
+    from app.routers.classify import LOW_CONFIDENCE_THRESHOLD
+
+    headers, _ = auth
+    result = classify(client, headers)
+    if result["confidence"] < LOW_CONFIDENCE_THRESHOLD:
+        assert result["confident"] is False
+
+
+def test_a28_a_margin_cannot_bind_below_the_threshold_it_sits_behind(client):
+    """The arithmetic behind the two conditions, stated as a test.
+
+    Softmax sums to one, so a top score of at least 0.75 leaves at most 0.25 for
+    the second, and the gap is therefore at least 0.50 before anything is
+    measured. A margin set above 0.50 would start rejecting predictions the
+    threshold accepts; set at or below it, it can only ever agree.
+    """
+    from app.routers.classify import LOW_CONFIDENCE_THRESHOLD, MIN_MARGIN_OVER_SECOND
+
+    implied = LOW_CONFIDENCE_THRESHOLD - (1.0 - LOW_CONFIDENCE_THRESHOLD)
+    assert MIN_MARGIN_OVER_SECOND <= implied, (
+        "a margin above the implied gap would override the threshold, which was "
+        "measured on the validation set and is the condition that was tuned"
+    )
+
+
+def test_a28_nutrition_still_comes_from_the_recipe_after_a_pick(client, auth):
+    """Picking a candidate resolves nutrition the ordinary grounded way.
+
+    There is nothing model-derived in the numbers: the recipe a candidate points
+    at prices exactly as it does anywhere else in the app.
+    """
+    headers, _ = auth
+    candidate = classify(client, headers)["candidates"][-1]
+    detail = client.get(f"/recipes/{candidate['recipe_id']}").json()
+    assert detail["breakdown"], "the picked dish still exposes its arithmetic"
+    summed = sum(line["contribution"]["calories"] for line in detail["breakdown"])
+    tolerance = 0.05 * len(detail["breakdown"]) + 0.05
+    assert abs(summed - detail["total"]["calories"]) <= tolerance
+
+
+def test_a28_scanning_still_requires_a_logged_in_user(client):
+    response = client.post("/classify", files={"image": ("m.jpg", JPEG, "image/jpeg")})
+    assert response.status_code == 401

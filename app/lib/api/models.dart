@@ -582,6 +582,35 @@ class Recommendations {
 
 /// The photo path result. [estimate] is always true and drives the estimate
 /// labelling the spec requires wherever these numbers are shown.
+/// One dish the classifier was weighing, resolved to a recipe.
+class ClassifyCandidate {
+  const ClassifyCandidate({
+    required this.label,
+    required this.recipeId,
+    required this.recipeKey,
+    required this.confidence,
+    required this.perServing,
+  });
+
+  final String label;
+  final int recipeId;
+  final String recipeKey;
+  final double confidence;
+
+  /// Carried with the candidate so the choice can be made without a request
+  /// per option. The calories are often what tells two candidates apart.
+  final NutritionValue perServing;
+
+  factory ClassifyCandidate.fromJson(Map<String, dynamic> json) => ClassifyCandidate(
+        label: json['label'] as String,
+        recipeId: json['recipe_id'] as int,
+        recipeKey: json['recipe_key'] as String,
+        confidence: (json['confidence'] as num).toDouble(),
+        perServing:
+            NutritionValue.fromJson(json['per_serving'] as Map<String, dynamic>),
+      );
+}
+
 class ClassifyResult {
   const ClassifyResult({
     required this.label,
@@ -589,6 +618,8 @@ class ClassifyResult {
     required this.recipeKey,
     required this.confidence,
     required this.confident,
+    required this.margin,
+    required this.candidates,
     required this.perServing,
     required this.estimate,
   });
@@ -607,6 +638,16 @@ class ClassifyResult {
   /// rather than of any one screen. False means the photo may not be one of
   /// the dishes the classifier knows, and the screen has to say so.
   final bool confident;
+
+  /// How far ahead of the runner up the top prediction was. Part of the accept
+  /// decision, returned so the decision can be read rather than inferred.
+  final double margin;
+
+  /// Every dish the model offered, highest first, the first being [label].
+  /// Present whether or not the prediction was accepted, because a user looking
+  /// at a confident but wrong answer needs somewhere to go too.
+  final List<ClassifyCandidate> candidates;
+
   final NutritionValue perServing;
   final bool estimate;
 
@@ -618,6 +659,11 @@ class ClassifyResult {
         // Tolerate the field being absent so an older backend still renders,
         // erring towards unsure rather than towards a false identification.
         confident: json['confident'] as bool? ?? false,
+        margin: (json['margin'] as num?)?.toDouble() ?? 0,
+        candidates: ((json['candidates'] as List?) ?? const [])
+            .cast<Map<String, dynamic>>()
+            .map(ClassifyCandidate.fromJson)
+            .toList(),
         perServing: NutritionValue.fromJson(json['per_serving'] as Map<String, dynamic>),
         estimate: json['estimate'] as bool? ?? true,
       );

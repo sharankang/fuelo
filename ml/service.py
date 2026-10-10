@@ -13,9 +13,9 @@ Two modes, chosen at startup by whether a trained model file is present:
 
 The stub is not dead code. It keeps the app working on a fresh clone before
 anyone has trained or downloaded weights, which matters because the weights are
-deliberately not committed. The response shape is identical in both modes, so
-nothing downstream can tell the difference apart from the confidence value and
-the /health readout.
+deliberately not committed. The response shape is identical in both modes, including the candidate list,
+so nothing downstream can tell the difference apart from the confidence values
+and the /health readout.
 
 Run: ml/.venv/bin/uvicorn service:app --host 0.0.0.0 --port 8001 --app-dir ml
 """
@@ -46,10 +46,28 @@ STD = [0.229, 0.224, 0.225]
 app = FastAPI(title="Fuelo classifier", version="1.0.0")
 
 
-class Prediction(BaseModel):
+# How many candidates to return. Three is what fits on a phone screen as a
+# choice without becoming a list to read, and it is where the model's accuracy
+# flattens: top-1 is 84.9% and top-3 is 93.6%, while top-5 adds very little.
+TOP_K = 3
+
+
+class Candidate(BaseModel):
     label: str
     recipe_key: str
     confidence: float
+
+
+class Prediction(BaseModel):
+    # The top candidate, repeated at the top level. Nothing downstream has to
+    # reach into the list to find the single best guess.
+    label: str
+    recipe_key: str
+    confidence: float
+    # Highest first, the first entry always equal to the fields above. The model
+    # knows twenty dishes and softmax spreads over all of them, so the runners
+    # up are real information about what else it was weighing, not padding.
+    candidates: list[Candidate]
 
 
 class Classifier:
@@ -107,12 +125,29 @@ class Classifier:
         print(f"Loaded trained model with {len(self._classes)} classes.")
 
     def _stub(self, payload: bytes) -> Prediction:
-        index = int(hashlib.sha256(payload).hexdigest(), 16) % len(LABELS)
-        chosen = LABELS[index]
+        """Deterministic from the bytes, and shaped like a real prediction.
+
+        It returns TOP_K candidates too, so a fresh clone exercises the same
+        pick-from-a-list path the trained model drives. A stub that returned one
+        guess would leave that path untested until someone trained a model.
+        """
+        digest = int(hashlib.sha256(payload).hexdigest(), 16)
+        picks = [LABELS[(digest + offset) % len(LABELS)] for offset in range(TOP_K)]
+        candidates = [
+            Candidate(
+                label=entry["label"],
+                recipe_key=entry["recipe_key"],
+                # Decreasing, and all far below the app's threshold.
+                confidence=round(STUB_CONFIDENCE / (rank + 1), 4),
+            )
+            for rank, entry in enumerate(picks)
+        ]
+        first = candidates[0]
         return Prediction(
-            label=chosen["label"],
-            recipe_key=chosen["recipe_key"],
-            confidence=STUB_CONFIDENCE,
+            label=first.label,
+            recipe_key=first.recipe_key,
+            confidence=first.confidence,
+            candidates=candidates,
         )
 
     def predict(self, payload: bytes) -> Prediction:
@@ -125,12 +160,21 @@ class Classifier:
             tensor = self._transform(image).unsqueeze(0)
             with self._torch.no_grad():
                 probabilities = self._model(tensor).softmax(dim=1)[0]
-            confidence, index = probabilities.max(dim=0)
-            entry = self._by_class[self._classes[int(index)]]
+            top = self._torch.topk(probabilities, min(TOP_K, len(self._classes)))
+            candidates = [
+                Candidate(
+                    label=self._by_class[self._classes[int(index)]]["label"],
+                    recipe_key=self._by_class[self._classes[int(index)]]["recipe_key"],
+                    confidence=round(float(score), 4),
+                )
+                for score, index in zip(top.values, top.indices)
+            ]
+            first = candidates[0]
             return Prediction(
-                label=entry["label"],
-                recipe_key=entry["recipe_key"],
-                confidence=round(float(confidence), 4),
+                label=first.label,
+                recipe_key=first.recipe_key,
+                confidence=first.confidence,
+                candidates=candidates,
             )
         except Exception as error:
             # An undecodable upload must not take the endpoint down. Falling back

@@ -111,6 +111,73 @@ class _ScanScreenState extends ConsumerState<ScanScreen> {
     }
   }
 
+  /// Accept one of the model's own candidates.
+  ///
+  /// Stored the same way a manual pick is, because from here on it is the same
+  /// thing: the user has named the dish, and the nutrition is resolved from
+  /// that recipe exactly as it would be anywhere else in the app. The model's
+  /// confidence stops mattering the moment a person decides.
+  void _chooseCandidate(ClassifyCandidate candidate) {
+    setState(() {
+      _manual = RecipeOption(
+        id: candidate.recipeId,
+        key: candidate.recipeKey,
+        name: candidate.label,
+        dietaryCategory: '',
+        perServing: candidate.perServing,
+      );
+    });
+  }
+
+  /// Reopen the choice after a prediction was accepted.
+  ///
+  /// Goes to the candidate list first rather than straight to the full search,
+  /// since the right dish is in the top three about 94% of the time. Falls back
+  /// to the search when there are no candidates to offer.
+  Future<void> _showAlternatives() async {
+    final candidates = _result?.candidates ?? const <ClassifyCandidate>[];
+    if (candidates.isEmpty) {
+      await _pickDish();
+      return;
+    }
+    final chosen = await showModalBottomSheet<ClassifyCandidate>(
+      context: context,
+      builder: (sheetContext) => SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const SizedBox(height: 12),
+            Text('What Fuelo was weighing',
+                style: Theme.of(sheetContext).textTheme.titleMedium),
+            const SizedBox(height: 8),
+            for (final candidate in candidates)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+                child: _CandidateTile(
+                  candidate: candidate,
+                  onTap: () => Navigator.of(sheetContext).pop(candidate),
+                ),
+              ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+              child: OutlinedButton.icon(
+                icon: const Icon(Icons.search),
+                label: const Text('None of these, search all dishes'),
+                onPressed: () => Navigator.of(sheetContext).pop(),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+    if (!mounted) return;
+    if (chosen != null) {
+      _chooseCandidate(chosen);
+    } else {
+      await _pickDish();
+    }
+  }
+
   /// Let the user name the dish when the classifier could not.
   Future<void> _pickDish() async {
     final chosen = await showModalBottomSheet<RecipeOption>(
@@ -247,10 +314,10 @@ class _ScanScreenState extends ConsumerState<ScanScreen> {
             // the user, because a wrong name silently becomes a wrong calorie
             // count in their log.
             if (!_isSure) ...[
-              _UnsurePanel(
-                guess: _result!.label,
-                confidence: _result!.confidence,
-                onPick: _pickDish,
+              _CandidatePanel(
+                candidates: _result!.candidates,
+                onChoose: _chooseCandidate,
+                onSearch: _pickDish,
               ),
               const SizedBox(height: 20),
             ] else ...[
@@ -275,10 +342,13 @@ class _ScanScreenState extends ConsumerState<ScanScreen> {
                     theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.outline),
               ),
               const SizedBox(height: 8),
+              // Offered even when the prediction was accepted. A confident
+              // answer is right about 98.7% of the time, which still leaves a
+              // user staring at a wrong dish with nowhere to go.
               TextButton.icon(
                 icon: const Icon(Icons.edit_outlined, size: 18),
                 label: const Text('Not this dish?'),
-                onPressed: _pickDish,
+                onPressed: _showAlternatives,
               ),
               const SizedBox(height: 12),
               Text('Estimated per standard serving', style: theme.textTheme.titleMedium),
@@ -432,16 +502,16 @@ class _AssumedIngredients extends ConsumerWidget {
 /// came back at 69 percent and was presented as an identification. Saying "this
 /// might be X" and asking is the only honest option, because the alternative is
 /// a wrong dish quietly becoming a wrong calorie count in someone's log.
-class _UnsurePanel extends StatelessWidget {
-  const _UnsurePanel({
-    required this.guess,
-    required this.confidence,
-    required this.onPick,
+class _CandidatePanel extends StatelessWidget {
+  const _CandidatePanel({
+    required this.candidates,
+    required this.onChoose,
+    required this.onSearch,
   });
 
-  final String guess;
-  final double confidence;
-  final VoidCallback onPick;
+  final List<ClassifyCandidate> candidates;
+  final ValueChanged<ClassifyCandidate> onChoose;
+  final VoidCallback onSearch;
 
   @override
   Widget build(BuildContext context) {
@@ -462,7 +532,7 @@ class _UnsurePanel extends StatelessWidget {
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
-                  'Not confident',
+                  'Which of these is it?',
                   style: theme.textTheme.titleMedium
                       ?.copyWith(color: theme.colorScheme.onSecondaryContainer),
                 ),
@@ -471,24 +541,30 @@ class _UnsurePanel extends StatelessWidget {
           ),
           const SizedBox(height: 8),
           Text(
-            'This may not be one of the dishes Fuelo recognises. It knows twenty '
-            'common dishes and nothing outside that list.',
+            'Fuelo is not sure enough to name this one. It knows twenty common '
+            'dishes and nothing outside that list. Here is what it was weighing.',
             style: theme.textTheme.bodyMedium
                 ?.copyWith(color: theme.colorScheme.onSecondaryContainer),
           ),
           const SizedBox(height: 12),
-          Text(
-            'Closest match: $guess, at ${(confidence * 100).toStringAsFixed(0)}% confidence.',
-            style: theme.textTheme.bodySmall
-                ?.copyWith(color: theme.colorScheme.onSecondaryContainer),
+          for (final candidate in candidates)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 8),
+              child: _CandidateTile(
+                candidate: candidate,
+                onTap: () => onChoose(candidate),
+              ),
+            ),
+          const SizedBox(height: 4),
+          // The way out when none of the three is right, which is the case the
+          // twenty-class model hits most: the photo is of something else
+          // entirely. Searching all 111 recipes is the only honest answer.
+          OutlinedButton.icon(
+            icon: const Icon(Icons.search),
+            label: const Text('None of these, search all dishes'),
+            onPressed: onSearch,
           ),
-          const SizedBox(height: 16),
-          FilledButton.icon(
-            icon: const Icon(Icons.restaurant_menu),
-            label: const Text('Pick the dish yourself'),
-            onPressed: onPick,
-          ),
-          const SizedBox(height: 8),
+          const SizedBox(height: 10),
           Text(
             'Nothing is logged until you name the dish, so a wrong guess cannot '
             'end up in your numbers.',
@@ -496,6 +572,53 @@ class _UnsurePanel extends StatelessWidget {
                 ?.copyWith(color: theme.colorScheme.onSecondaryContainer),
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// One candidate, with what the model gave it and what it would cost.
+class _CandidateTile extends StatelessWidget {
+  const _CandidateTile({required this.candidate, required this.onTap});
+
+  final ClassifyCandidate candidate;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final percent = (candidate.confidence * 100);
+    return Material(
+      color: theme.colorScheme.surface,
+      borderRadius: BorderRadius.circular(10),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(10),
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+          child: Row(
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(candidate.label, style: theme.textTheme.titleSmall),
+                    const SizedBox(height: 2),
+                    Text(
+                      // Below a tenth of a percent, "0%" reads as "impossible"
+                      // when the model is really saying "very unlikely".
+                      '${percent < 0.1 ? "under 0.1" : percent.toStringAsFixed(percent < 10 ? 1 : 0)}% '
+                      'confidence  ·  ${candidate.perServing.calories} kcal a serving',
+                      style: theme.textTheme.bodySmall
+                          ?.copyWith(color: theme.colorScheme.outline),
+                    ),
+                  ],
+                ),
+              ),
+              Icon(Icons.chevron_right, color: theme.colorScheme.outline),
+            ],
+          ),
+        ),
       ),
     );
   }

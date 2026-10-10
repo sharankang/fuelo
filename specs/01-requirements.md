@@ -60,6 +60,9 @@ Each requirement has an ID and acceptance criteria (AC) in Given/When/Then form.
   - AC: Given an image, when submitted to classify, then a dish label, a confidence, and a per-serving nutrition estimate are returned.
   - AC: Given the result is shown, when displayed, then it is labelled as an estimate (not an exact measurement).
   - AC: Given the classifier is a stub, when called, then it still returns a well-formed response so the app integrates end to end.
+  - AC: Given any image, when classified, then the response carries the model's top three candidates with their confidences, each resolved to a real recipe, whether or not the top one was accepted.
+  - AC: Given the top candidate clears the confidence threshold and is clearly ahead of the second, when the result is shown, then the dish is named. Otherwise the candidates are offered as a choice, alongside a search over every recipe.
+  - AC: Given the user picks a candidate or searches out a dish, when the result redraws, then its nutrition is resolved from that recipe by the ordinary grounded path, with nothing model-derived in the numbers.
 
 ## Save and track
 - **FR-13 My Meals.** The user saves their own recipe with steps.

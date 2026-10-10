@@ -164,4 +164,10 @@ separate commit.
       row and the grams each quantity converted to. Shown collapsed on recipe
       detail and on the scan result. Tested to reconcile across all 111
       recipes. A27, FR-22.
+- [x] **I2 Scan offers candidates.** The ML service returns its top three in
+      both trained and stub modes. The backend resolves each to a recipe, prices
+      it, and accepts the top one only when it clears 0.75 and leads the second
+      by 0.50. The screen offers the three as a choice with a search behind
+      them, and a confident result can be reopened. Model untouched: same
+      weights, same twenty classes, same preprocessing. A28, A13 restated.
 

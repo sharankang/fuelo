@@ -210,3 +210,99 @@ The threshold lives in `backend/app/routers/classify.py` as
 `LOW_CONFIDENCE_THRESHOLD` and reaches the app as a `confident` boolean on the
 classify response. It is a property of the model rather than of any one screen,
 so the server decides and the app renders what it is told.
+
+## Presenting three candidates instead of one
+
+A twenty-class classifier shown a photo of something else still returns a
+confident-looking number, because softmax normalises over the twenty whatever
+it is given. The threshold stops that becoming a wrong calorie count, but on
+its own it produced a dead end: "not confident", no figures, go and find the
+dish yourself.
+
+The model's own ranking is better information than that. Top-1 is 84.9% and
+top-3 is 93.6%, so when the first guess is wrong the right answer is still on
+screen about nine times in ten. The service now returns its top three, the
+backend resolves each to a recipe and prices it, and the screen offers them as
+a choice with a search over all 111 recipes behind them.
+
+Nothing about the model changed: same weights, same twenty classes, same
+preprocessing. Only what is done with the output it was already producing.
+
+### Why the margin condition cannot bind, and is kept anyway
+
+Auto-accept now requires two things: the top score clears 0.75, and it is
+clearly ahead of the second. The second condition turns out to be implied by
+the first.
+
+Softmax sums to one. If the top score is at least 0.75 then the second is at
+most 0.25, so the gap is at least 0.50 before any data is consulted. Measured on
+the 941 validation images, of the 9 wrong predictions that clear 0.75 the
+smallest gap is 0.597 and the median is 0.794. No margin threshold at or below
+0.50 removes a single error, because none can:
+
+| margin | accepted | of which right | precision | wrong removed | right removed |
+| --- | --- | --- | --- | --- | --- |
+| 0.00 | 546 | 537 | 98.35% | 0 | 0 |
+| 0.30 | 546 | 537 | 98.35% | 0 | 0 |
+| 0.50 | 546 | 537 | 98.35% | 0 | 0 |
+| 0.60 | 542 | 534 | 98.52% | 1 | 3 |
+
+Raising it to 0.60 is the first value that binds, and it trades three correct
+answers for one wrong one. That is a worse deal, so `MIN_MARGIN_OVER_SECOND`
+sits at 0.50.
+
+It is kept rather than deleted for two reasons. It states the rule the accept
+decision is meant to follow, instead of leaving it an unstated consequence of
+where the threshold happens to sit. And it starts doing real work the moment
+anyone lowers the threshold below 0.50, which is exactly when close calls would
+begin being auto-accepted.
+
+Worth noting which condition actually saves the salad: its top score is 0.683,
+below the threshold, but its margin over the second candidate is 0.593, which
+is wide. A margin rule alone would have waved it through. The absolute
+threshold is what catches it.
+
+## Diagnostic, 11 October 2026
+
+Re-run of the trained checkpoint to confirm nothing drifted in preprocessing or
+thresholding. No retraining, no change to the weights.
+
+    ml/.venv/bin/python ml/evaluate.py
+
+**Validation split, 941 images.** Top-1 84.91%, top-3 93.62%. Identical to the
+figures recorded in `ml/model/metrics.json` at training time, to two decimal
+places, so the serving-time preprocessing still matches the training-time
+preprocessing.
+
+Weakest classes: kulfi 75.0%, samosa 75.0%, pav bhaji 76.2%, dal makhani 76.4%.
+Most common confusions: butter naan taken for chapati (7), dal makhani for pav
+bhaji (5), idli for masala dosa (4). All are visually reasonable mistakes
+between dishes that genuinely look alike, which is the shape of error to expect
+rather than a sign of a broken pipeline.
+
+**Demo images**, scored through the same transform the service uses:
+
+| image | top-1 | confidence | 2nd | margin | accepted |
+| --- | --- | --- | --- | --- | --- |
+| 01-fried-rice.jpg | Vegetable fried rice | 0.9907 | Jalebi 0.0016 | 0.9891 | yes |
+| 02-dal-makhani.jpg | Dal makhani | 0.9699 | Jalebi 0.0044 | 0.9655 | yes |
+| 03-jalebi.jpg | Jalebi | 0.9881 | Chapati 0.0019 | 0.9861 | yes |
+| 04-salad-unsure.jpg | Vegetable fried rice | 0.6828 | Margherita pizza 0.0898 | 0.5930 | no |
+
+The three known dishes all score above 0.96, comfortably clear of the 0.9 the
+demo relies on, so nothing has regressed. The salad, which is deliberately
+outside the twenty classes, lands at 0.683 and is correctly held back.
+
+### One caveat on these numbers
+
+There is no held-out test split. The repository has `train` and `val` only, and
+`val` does double duty: `train.py` saves the checkpoint on best validation
+top-1, and `ml/threshold.py` chose 0.75 on the same 941 images. So these figures
+are measured on the set used to select both the checkpoint and the threshold,
+and should be read as a regression check rather than as an unbiased estimate of
+performance on new photos. The true figure on genuinely unseen images is likely
+a little lower.
+
+That is a limitation of how the dataset was split, not of this run, and it is
+worth saying out loud rather than quoting 84.91% as though it were a test score.
+

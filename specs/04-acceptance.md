@@ -54,7 +54,7 @@ verified by file upload, which FR-12 already lists as an equivalent entry point.
 - Given no external network, when the user gets recommendations and views recipe nutrition, then both work from the local seeded database (only the photo classifier stub and any external data refresh may require the backend process, not the internet).
 
 ## A13 - A weak prediction is shown as unsure, not as the dish
-- Given a photo of something outside the classifier's twenty classes (for example a green salad), when it is scanned, then the screen says it is not confident, names the closest match only as a closest match, offers no nutrition and no log action, and prompts the user to pick the dish themselves.
+- Given a photo of something outside the classifier's twenty classes (for example a green salad), when it is scanned, then the screen says it is not sure, offers the model's candidates as a choice rather than naming one, offers no nutrition and no log action, and provides a search over every recipe for when none of them fit.
 - Given the user then picks a dish from the list, when the result redraws, then it shows that dish, its grounded per-serving nutrition and a log action, and says the user named it.
 - Verified in Chrome against the trained model: the salad scores 0.68 and is reported unsure; dal makhani scores 0.97 and is reported as the dish. The threshold is 0.75, chosen from validation data (specs/02-api.md).
 
@@ -151,4 +151,13 @@ verified by file upload, which FR-12 already lists as an equivalent entry point.
 - Given the total, when it is divided by the number of servings, then the result is the per-serving figure the screen leads with.
 - Given an ingredient whose figures come from a documented stand-in food, when its line is read, then the substitution is stated there rather than only in the project docs.
 - Given a quantity in millilitres or pieces, when its line is read, then the grams it converted to are shown, because that conversion is where a plausible figure can quietly go wrong.
+
+## A28 - A scan offers choices, never a single guess or a dead end
+- Given any scan, when the result returns, then it carries the model's top three candidates, highest first, each resolved to a real recipe and priced, whether or not the top one was accepted.
+- Given the top candidate clears 0.75 and leads the second by at least 0.50, when the result is shown, then the dish is named. Otherwise the candidates are presented as a choice.
+- Given the response, when it is read, then it states both the confidence and the margin that produced the accept decision, so the decision can be checked rather than inferred.
+- Given a candidate whose recipe key is missing from the database, when the result is built, then it is dropped rather than offered, because an option that cannot be priced is a dead end.
+- Given the user picks a candidate, when the result redraws, then it shows that dish with its grounded per-serving nutrition and its breakdown, exactly as naming the dish by hand does.
+- Given none of the candidates fit, when the user searches, then every recipe in the catalogue is available to pick from.
+- Given a confident result, when the user taps "Not this dish?", then the same candidates are offered before the full search.
 

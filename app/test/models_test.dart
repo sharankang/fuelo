@@ -801,4 +801,97 @@ void main() {
       expect(detail.total.calories, 0);
     });
   });
+
+  group('ClassifyResult candidates', () {
+    Map<String, dynamic> candidate(String label, int id, double confidence) => {
+          'label': label,
+          'recipe_id': id,
+          'recipe_key': label.toLowerCase().replaceAll(' ', '_'),
+          'confidence': confidence,
+          'per_serving': {
+            'calories': 300,
+            'protein_g': 10.0,
+            'carbs_g': 40.0,
+            'fat_g': 8.0,
+          },
+        };
+
+    Map<String, dynamic> body({
+      required bool confident,
+      required double confidence,
+      required double margin,
+      List<Map<String, dynamic>>? candidates,
+    }) =>
+        {
+          'label': 'Vegetable fried rice',
+          'recipe_id': 40,
+          'recipe_key': 'veg_fried_rice',
+          'confidence': confidence,
+          'confident': confident,
+          'margin': margin,
+          'candidates': candidates ??
+              [
+                candidate('Vegetable fried rice', 40, confidence),
+                candidate('Margherita pizza', 79, 0.09),
+                candidate('Kadai paneer', 73, 0.06),
+              ],
+          'per_serving': {
+            'calories': 342,
+            'protein_g': 7.0,
+            'carbs_g': 55.0,
+            'fat_g': 9.0,
+          },
+          'estimate': true,
+        };
+
+    test('all three candidates are parsed, with their own nutrition', () {
+      final result = ClassifyResult.fromJson(
+          body(confident: false, confidence: 0.68, margin: 0.59));
+      expect(result.candidates.length, 3);
+      expect(result.candidates.first.label, 'Vegetable fried rice');
+      expect(result.candidates.last.label, 'Kadai paneer');
+      expect(result.candidates.first.perServing.calories, 300);
+      expect(result.candidates.first.recipeId, 40);
+    });
+
+    test('an unsure result still carries candidates, so it is never a dead end', () {
+      final result = ClassifyResult.fromJson(
+          body(confident: false, confidence: 0.68, margin: 0.59));
+      expect(result.confident, isFalse);
+      expect(result.candidates, isNotEmpty);
+    });
+
+    test('a confident result carries them too, for a wrong confident answer', () {
+      final result = ClassifyResult.fromJson(
+          body(confident: true, confidence: 0.99, margin: 0.98));
+      expect(result.confident, isTrue);
+      expect(result.candidates.length, 3);
+    });
+
+    test('the margin is read from the response, not recomputed', () {
+      final result = ClassifyResult.fromJson(
+          body(confident: false, confidence: 0.68, margin: 0.59));
+      expect(result.margin, 0.59);
+    });
+
+    test('an older backend without the fields still parses as unsure', () {
+      final result = ClassifyResult.fromJson({
+        'label': 'Samosa',
+        'recipe_id': 1,
+        'recipe_key': 'samosa',
+        'confidence': 0.9,
+        'per_serving': {
+          'calories': 430,
+          'protein_g': 8.0,
+          'carbs_g': 50.0,
+          'fat_g': 20.0,
+        },
+        'estimate': true,
+      });
+      // Erring towards asking rather than towards a false identification.
+      expect(result.confident, isFalse);
+      expect(result.candidates, isEmpty);
+      expect(result.margin, 0);
+    });
+  });
 }
