@@ -7,6 +7,7 @@ from sqlalchemy.orm import Session
 from app.db import get_db
 from app.deps import get_current_user
 from app.models import User
+from app.models.enums import DishType
 from app.routers.nutrition import build_detail, to_out
 from app.schemas.nutrition import RecipeDetail, RecipeSummary
 from app.services.nutrition import recipe_totals
@@ -21,6 +22,10 @@ class RecommendIn(BaseModel):
     # truncated list and could not tell the difference between a dish being
     # excluded and a dish being cut off the end.
     limit: int = Field(default=DEFAULT_LIMIT, ge=1, le=500)
+    # Narrow the ranked list to these courses. Omitted or empty means all of
+    # them, which is the default the screen opens on. Validated against the
+    # enum, so an unknown course is a 422 rather than a silently empty list.
+    dish_types: list[DishType] | None = None
 
 
 class GapFillerOut(BaseModel):
@@ -41,7 +46,8 @@ def post_recommendations(
     db: Session = Depends(get_db),
 ) -> RecommendationOut:
     limit = body.limit if body is not None else DEFAULT_LIMIT
-    result = recommend(db, user.id, limit=limit)
+    dish_types = set(body.dish_types) if body is not None and body.dish_types else None
+    result = recommend(db, user.id, limit=limit, dish_types=dish_types)
     dishes = []
     for scored in result.dishes:
         _, per_serving = recipe_totals(scored.recipe)
@@ -51,6 +57,7 @@ def post_recommendations(
                 key=scored.recipe.key,
                 name=scored.recipe.name,
                 dietary_category=scored.recipe.dietary_category.value,
+                dish_type=scored.recipe.dish_type.value,
                 match_ratio=round(scored.match_ratio, 3),
                 per_serving=to_out(per_serving),
             )
@@ -82,8 +89,19 @@ class SurpriseOut(BaseModel):
     dish: RecipeDetail | None
 
 
+class SurpriseIn(BaseModel):
+    """Optionally narrow the draw to a set of courses.
+
+    So "surprise me" on a screen filtered to desserts stays a surprise about
+    desserts, rather than ignoring the filter the user is looking at.
+    """
+
+    dish_types: list[DishType] | None = None
+
+
 @router.post("/recommendations/surprise", response_model=SurpriseOut)
 def post_surprise(
+    body: SurpriseIn | None = None,
     user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ) -> SurpriseOut:
@@ -96,7 +114,8 @@ def post_surprise(
     pantry, the crosses, the equipment and the dietary preference all apply
     exactly as they do there.
     """
-    chosen = surprise(db, user.id)
+    dish_types = set(body.dish_types) if body is not None and body.dish_types else None
+    chosen = surprise(db, user.id, dish_types=dish_types)
     if chosen is None:
         return SurpriseOut(dish=None)
     return SurpriseOut(

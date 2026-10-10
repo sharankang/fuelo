@@ -35,6 +35,7 @@ FIELD_LABELS: dict[str, str] = {
     "unit": "Unit",
     "ingredients": "Ingredients",
     "limit": "Limit",
+    "dish_types": "Dish type",
     "period": "Period",
     "from": "From date",
     "to": "To date",
@@ -69,7 +70,11 @@ def _range_sentence(field: str, error: dict[str, Any]) -> str | None:
 
 def humanise(error: dict[str, Any]) -> str:
     """One readable sentence for one pydantic error."""
-    location = [str(part) for part in error["loc"][1:]]
+    # List indices are part of the path, not the name of anything. Without
+    # dropping them, a bad value in dish_types[0] produced "Choose a valid 0."
+    location = [
+        str(part) for part in error["loc"][1:] if not isinstance(part, int)
+    ]
     field = location[-1] if location else "request"
     label = field_label(field)
     kind = error["type"]

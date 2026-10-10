@@ -27,7 +27,7 @@ from app.models import (
     RecipeEquipment,
     RecipeIngredient,
 )
-from app.models.enums import DietaryCategory, MeasurementUnit
+from app.models.enums import DietaryCategory, DishType, MeasurementUnit
 
 DATA_DIR = pathlib.Path(__file__).resolve().parents[2] / "data"
 sys.path.insert(0, str(DATA_DIR / "scripts"))
@@ -97,6 +97,11 @@ def seed_recipes(
         recipe.name = entry["name"]
         recipe.steps = entry["steps"]
         recipe.dietary_category = DietaryCategory(entry["dietary_category"])
+        # No default. A recipe without a course is a data error, not something
+        # to paper over with "main_course" and discover on the Recommend screen.
+        if "dish_type" not in entry:
+            raise SystemExit(f"Recipe {entry['key']} has no dish_type in data/recipes.json")
+        recipe.dish_type = DishType(entry["dish_type"])
         recipe.servings = entry["servings"]
         db.flush()
 

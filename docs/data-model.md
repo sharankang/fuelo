@@ -17,6 +17,7 @@ Relational (PostgreSQL). SQLAlchemy models + Alembic migrations. Names are indic
 - **ingredients** - id, name, food_composition_ref (link to USDA/IFCT item), category, dietary_category, proxy_note, grams_per_piece, density_g_per_ml. Controlled vocabulary, 242 rows. `proxy_note` is set only when the ingredient has no USDA row of its own and borrows a named stand-in, so a borrowed number is traceable from the database alone (NFR-1); it is null for the other 232.
 - **equipment** - id, name (salad/no-cook, microwave, induction, kettle, oven, air_fryer). Controlled vocabulary.
 - **recipes** - id, name, steps (text), dietary_category (veg/vegan/egg/non-veg), servings, key (stable slug; classifier labels map to this).
+- **recipes** - also carries `dish_type`, the course the dish belongs to, from a fixed eight-value vocabulary. NOT NULL with no server default: a default would let an untyped recipe through and surface as a dish filed under the wrong course, which is exactly the failure grouping is meant to prevent. Authored per recipe, never inferred, because no rule over names or ingredients puts "Mixed fruit salad" in desserts or "jacket potato" in sides.
 - **recipe_ingredients** - recipe_id, ingredient_id, quantity, unit.
 - **recipe_equipment** - recipe_id, equipment_id (required appliances; derived, see [equipment-tagging.md](equipment-tagging.md)).
 - **nutrition** (per ingredient/100g and/or per recipe/serving) - calories, protein_g, carbs_g, fat_g. Sourced from USDA/IFCT.

@@ -45,6 +45,9 @@ class RecipeSummary(BaseModel):
     key: str
     name: str
     dietary_category: str
+    # The course this dish belongs to. Carried on every summary so the client
+    # can group and filter the ranked list without a second request per dish.
+    dish_type: str
     match_ratio: float
     per_serving: NutritionValueOut
 
@@ -61,6 +64,7 @@ class RecipeOption(BaseModel):
     key: str
     name: str
     dietary_category: str
+    dish_type: str
     per_serving: NutritionValueOut
 
 

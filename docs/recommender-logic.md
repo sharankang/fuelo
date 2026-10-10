@@ -37,6 +37,13 @@ A single dish drawn uniformly at random from the step-1 feasible set, returned w
 
 This is the only non-deterministic path in the recommender, and it is confined to the choice of row. Feasibility and ranking are untouched, so a dish that is unsafe to suggest (crossed ingredient, missing appliance, wrong dietary category) is unreachable here exactly as it is in the list. An empty feasible set returns nothing rather than relaxing a constraint to find something.
 
+## Step 5 - Course filter (a view, not a constraint)
+The caller may narrow the ranked list to a set of `dish_type` values. This is applied *after* steps 1 and 2, never inside them, and is the only thing in the recommender that is about what the user wants to look at rather than what they can cook.
+
+Two consequences follow, and both are deliberate:
+- Filtering cannot change the order. The filtered list is the ranked list with rows removed, so a dish never moves up because another was hidden.
+- The gap filler does not narrow. "Buy X to unlock N more dishes" is a fact about the pantry, and looking only at desserts does not make the other dishes stop existing. Filtering it would move the number for no reason the user could see.
+
 ## Notes
 - Controlled-vocabulary input means exact ingredient/equipment IDs - no fuzzy/semantic matching needed here.
 - ML-based personalisation (learning taste from history) is explicitly OUT of v1 (cold-start, no data). Revisit only if there's time and real usage data.

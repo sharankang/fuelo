@@ -15,7 +15,7 @@ Base URL: `http://<host>:8000`. JSON everywhere except image upload (multipart).
 ```
 Target        { calories:int, protein_g:int, carbs_g:int, fat_g:int }
 NutritionValue{ calories:int, protein_g:number, carbs_g:number, fat_g:number }
-RecipeSummary { id:int, key:string, name:string, dietary_category:string,
+RecipeSummary { id:int, key:string, name:string, dietary_category:string, dish_type:string,
                 match_ratio:number, per_serving:NutritionValue }
 RecipeDetail  { ...RecipeSummary, servings:int, steps:string,
                 ingredients:[{id,name,quantity,unit}], equipment:[{id,name}] }
@@ -42,13 +42,13 @@ Recommendation{ dishes:[RecipeSummary], gap_filler:{ingredient_id:int, ingredien
 - Session-start behavior: on first authenticated request of a new session (or an explicit `POST /me/session/start`), delete pantry rows with state="tick" and nothing else; "staple" and "cross" survive by construction rather than by a second rule. The response counts only the deleted ticks. Document which trigger is used. [FR-7]
 
 ## Recommendations
-- `POST /recommendations` body optional `{limit?:int}`, default 20, maximum 500 (uses the caller's stored profile and pantry) -> 200 `Recommendation`. The maximum must stay above the size of the recipe catalogue, otherwise a caller asking for everything feasible gets a silently truncated list. Deterministic per docs/recommender-logic.md. [FR-8, FR-9, FR-10]
-- `POST /recommendations/surprise` (no body) -> 200 `{dish: RecipeDetail|null}`. One dish drawn uniformly at random from the same feasible set `POST /recommendations` ranks. `dish` is null when nothing is feasible, which is a normal answer and not an error, so the client renders its empty state rather than a failure. POST rather than GET because the result changes on every call. [FR-19]
+- `POST /recommendations` body optional `{limit?:int, dish_types?:[string]}`, limit default 20, maximum 500 (uses the caller's stored profile and pantry) -> 200 `Recommendation`. The maximum must stay above the size of the recipe catalogue, otherwise a caller asking for everything feasible gets a silently truncated list. Deterministic per docs/recommender-logic.md. `dish_types` narrows the ranked list to those courses, applied after ranking so the relative order is untouched; omitted or empty means all of them. An unrecognised course is rejected with "Choose a valid dish type." rather than silently matching nothing. The gap filler is computed from the whole feasible set and does not narrow with the filter. [FR-8, FR-9, FR-10, FR-21]
+- `POST /recommendations/surprise` body optional `{dish_types?:[string]}` -> 200 `{dish: RecipeDetail|null}`. A course filter narrows the draw, so a surprise on a filtered screen stays within what the user is looking at. One dish drawn uniformly at random from the same feasible set `POST /recommendations` ranks. `dish` is null when nothing is feasible, which is a normal answer and not an error, so the client renders its empty state rather than a failure. POST rather than GET because the result changes on every call. [FR-19]
 - `GET /recipes/{id}` -> 200 `RecipeDetail` including per-serving nutrition; 404 if unknown. [FR-11]
 
 ## Nutrition
 - `POST /nutrition/estimate` body `{ingredients:[{ingredient_id,quantity,unit}], servings:int}` -> 200 `{per_serving:NutritionValue, total:NutritionValue}`. Aggregated from composition data. [FR-11]
-- `GET /recipes` -> 200 `[{id, key, name, dietary_category, per_serving}]`, sorted by name. Every dish in the database, for naming one by hand when `POST /classify` comes back unsure. Not pantry filtered: a dish already eaten has nothing to do with what the user can cook. [FR-12]
+- `GET /recipes` -> 200 `[{id, key, name, dietary_category, dish_type, per_serving}]`, sorted by name. Every dish in the database, for naming one by hand when `POST /classify` comes back unsure. Not pantry filtered: a dish already eaten has nothing to do with what the user can cook. [FR-12]
 - `POST /classify` multipart `image` (file) -> 200 `{label:string, recipe_id:int|null, recipe_key:string|null, confidence:number, confident:bool, per_serving:NutritionValue, estimate:true}`. [FR-12]
   - `confident` is `confidence >= 0.75`. The threshold lives on the server because it is a property of the model, not of any one screen, and it was chosen from the validation set rather than by feel: above it the model is right 98.7% of the time, and it clears the 90th percentile of wrong predictions, which sits at 0.662. See `ml/threshold.py` and the comment on `LOW_CONFIDENCE_THRESHOLD`.
   - When `confident` is false the client must not present the label as an identification. The model knows twenty dishes, but softmax always sums to one, so a photo of anything else still returns a confident-looking number.

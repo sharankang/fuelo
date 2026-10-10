@@ -35,6 +35,28 @@ class DietaryCategory(str, enum.Enum):
     non_veg = "non_veg"
 
 
+class DishType(str, enum.Enum):
+    """The course a dish belongs to. A fixed vocabulary, authored per recipe.
+
+    Not derived from the name or the ingredients. "Mixed fruit salad" is a
+    dessert and "jacket potato" is a side, and no rule over the text would get
+    either right. Tagged by reading each recipe's quantities, servings and
+    method, which is also why it is stored rather than computed.
+
+    Independent of dietary_category and of equipment: a dish has a course, a
+    diet and an appliance, and none of the three implies another.
+    """
+
+    main_course = "main_course"
+    breakfast = "breakfast"
+    salad = "salad"
+    soup = "soup"
+    snack = "snack"
+    side = "side"
+    dessert = "dessert"
+    beverage = "beverage"
+
+
 class PantryState(str, enum.Enum):
     """What the user has said about an item. See docs/data-model.md.
 

@@ -149,4 +149,10 @@ separate commit.
       a tested downgrade; no existing row reclassified. Pin control and badge on
       the row, own group in the selection panel. A25, FR-6, FR-7 and FR-20
       updated.
+- [x] **H4 Dish type on recipes.** A `dish_type` column from a fixed eight-value
+      vocabulary, authored per recipe for all 111 and verified against each
+      recipe's ingredients and method rather than its name. NOT NULL with no
+      default; the seed raises on an untyped recipe. Exposed on every recipe
+      summary, with an optional course filter on the recommendation list and on
+      Surprise me. Ranking, feasibility and the gap filler are untouched. A26.
 

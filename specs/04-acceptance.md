@@ -129,3 +129,15 @@ verified by file upload, which FR-12 already lists as an equivalent entry point.
 - Given a staple, when the user un-pins it, then it becomes a plain tick and clears at the next session. When the user clears it outright, it becomes unset.
 - Given an unrecognised state value, when it is sent to the pantry endpoint, then it is rejected rather than stored.
 
+## A26 - Recommendations are grouped and filterable by dish type
+- Given any recipe, when it is read, then it carries exactly one dish type from the fixed set, and none of the catalogue is untyped.
+- Given recommendations, when they are returned, then every dish carries its type, so the client groups and filters without a further request per dish.
+- Given a dish-type filter, when recommendations are generated, then only dishes of those types are returned, and in the same relative order they held in the unfiltered list.
+- Given several dish types, when they are filtered on together, then the result is their union, still in ranked order.
+- Given no filter, or an empty one, when recommendations are generated, then the result is identical to the call without the field. "All" is the default.
+- Given a dish-type filter, when the gap filler is read, then it is unchanged from the unfiltered call, because it describes the pantry rather than the current view.
+- Given a crossed ingredient, when a dish-type filter is also applied, then feasibility still wins and no dish using that ingredient is returned.
+- Given an unrecognised dish type, when it is sent, then the request is rejected with a readable sentence naming the field, not a list index.
+- Given a dish type is active, when the user asks to be surprised, then the pick is of that type and still drawn from the feasible set. With no type active it draws from every course.
+- Given a dish type with nothing feasible, when the user asks to be surprised, then the answer is a 200 with a null dish, the same contract as the unfiltered empty case.
+

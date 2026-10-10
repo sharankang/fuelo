@@ -6,7 +6,7 @@ from sqlalchemy import Float, ForeignKey, Integer, String, Text, UniqueConstrain
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db import Base
-from app.models.enums import DietaryCategory, MeasurementUnit
+from app.models.enums import DietaryCategory, DishType, MeasurementUnit
 
 
 class Ingredient(Base):
@@ -79,6 +79,10 @@ class Recipe(Base):
     steps: Mapped[str] = mapped_column(Text, nullable=False)
     dietary_category: Mapped[DietaryCategory] = mapped_column(
         SAEnum(DietaryCategory, name="dietary_category"), nullable=False
+    )
+    # The course the dish belongs to. Authored, not inferred, see enums.DishType.
+    dish_type: Mapped[DishType] = mapped_column(
+        SAEnum(DishType, name="dish_type"), nullable=False
     )
     servings: Mapped[int] = mapped_column(Integer, nullable=False, default=1)
 

@@ -74,6 +74,12 @@ Each requirement has an ID and acceptance criteria (AC) in Given/When/Then form.
   - AC: Given the pick, when it is made, then it honours the same pantry, crosses, equipment and dietary constraints the recommendation list honours.
   - AC: Given nothing is feasible, when the user asks to be surprised, then the same empty state the recommendation list uses is shown, not an error.
 
+- **FR-21 Dish type.** Every recipe belongs to one course from a fixed set: main course, breakfast, salad, soup, snack or starter, bread and sides, dessert, beverage.
+  - AC: Given any recipe, when it is read, then it carries exactly one dish type from that set, and none is untyped.
+  - AC: Given recommendations, when they are returned, then each dish carries its type, so a client can group and filter without a further request.
+  - AC: Given a dish-type filter, when recommendations are generated, then only dishes of those types are returned, in the same relative order they had unfiltered.
+  - AC: Given a dish-type filter, when the gap filler is computed, then it is unchanged, because it describes the pantry and not the current view.
+
 ## Statistics
 - **FR-16 Progress stats.** The system shows nutrition fulfilment over weekly and monthly windows.
   - AC: Given logged meals over a period, when stats are requested for that period, then aggregated intake versus targets is returned and charted.

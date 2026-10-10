@@ -24,7 +24,7 @@ from app.models import (
     UserEquipment,
     UserPantry,
 )
-from app.models.enums import DietaryCategory, PantryState
+from app.models.enums import DietaryCategory, DishType, PantryState
 from app.services.nutrition import recipe_totals
 from app.services.targets import compute_targets
 
@@ -218,16 +218,48 @@ def feasible(db: Session, user_id: int) -> FeasibleSet:
     return FeasibleSet(dishes=scored, near_misses=near_misses)
 
 
-def recommend(db: Session, user_id: int, limit: int = DEFAULT_LIMIT) -> Recommendation:
-    """The ranked list, trimmed to the top `limit`, with the gap-filler banner."""
+def _of_type(
+    dishes: list[ScoredRecipe], dish_types: set[DishType] | None
+) -> list[ScoredRecipe]:
+    """Keep only dishes of the requested courses, in the order they arrived.
+
+    Applied after ranking, never during it. A course is the user narrowing what
+    they want to look at, not a statement about what they can cook, so it must
+    not disturb the scores or the order the scores produced. An empty or absent
+    set means no narrowing.
+    """
+    if not dish_types:
+        return dishes
+    return [d for d in dishes if d.recipe.dish_type in dish_types]
+
+
+def recommend(
+    db: Session,
+    user_id: int,
+    limit: int = DEFAULT_LIMIT,
+    dish_types: set[DishType] | None = None,
+) -> Recommendation:
+    """The ranked list, trimmed to the top `limit`, with the gap-filler banner.
+
+    The gap filler is deliberately computed from the whole feasible set, not
+    from the filtered one. "Buy X to unlock N more dishes" is a fact about the
+    pantry, and narrowing the view to desserts does not make the other dishes
+    stop existing. Filtering it too would make the number change for no reason
+    the user could see.
+    """
     result = feasible(db, user_id)
     return Recommendation(
-        dishes=result.dishes[:limit],
+        dishes=_of_type(result.dishes, dish_types)[:limit],
         gap_filler=_gap_filler(db, result.near_misses),
     )
 
 
-def surprise(db: Session, user_id: int, rng: random.Random | None = None) -> ScoredRecipe | None:
+def surprise(
+    db: Session,
+    user_id: int,
+    rng: random.Random | None = None,
+    dish_types: set[DishType] | None = None,
+) -> ScoredRecipe | None:
     """One dish picked at random from the feasible set, or None if it is empty.
 
     Uniform over every feasible dish rather than weighted by score, which is the
@@ -236,9 +268,13 @@ def surprise(db: Session, user_id: int, rng: random.Random | None = None) -> Sco
     is the only random thing in the recommender. Feasibility and ranking are
     untouched, so a dish that is unsafe to suggest stays unreachable here too.
 
+    `dish_types` narrows the draw to those courses, so "surprise me with a
+    dessert" is the same feature rather than a second one. An empty set means
+    no narrowing.
+
     `rng` is injectable so a test can pin the draw.
     """
-    dishes = feasible(db, user_id).dishes
+    dishes = _of_type(feasible(db, user_id).dishes, dish_types)
     if not dishes:
         return None
     return (rng or random).choice(dishes)
@@ -276,6 +312,7 @@ def _gap_filler(
 
 
 __all__ = [
+    "DishType",
     "Equipment",
     "FeasibleSet",
     "GapFiller",

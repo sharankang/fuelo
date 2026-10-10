@@ -363,7 +363,14 @@ def test_recipe_options_list_every_dish(client):
     options = response.json()
     assert len(options) > 20
     first = options[0]
-    assert set(first) == {"id", "key", "name", "dietary_category", "per_serving"}
+    assert set(first) == {
+        "id",
+        "key",
+        "name",
+        "dietary_category",
+        "dish_type",
+        "per_serving",
+    }
     names = [option["name"] for option in options]
     assert names == sorted(names), "sorted by name so the picker reads alphabetically"
     assert all(option["per_serving"]["calories"] > 0 for option in options)
@@ -1132,3 +1139,172 @@ def test_a25_an_unknown_state_is_rejected(client, auth, catalog):
         headers=headers,
     )
     assert response.status_code in (400, 422)
+
+
+# --------------------------- A26, dish types ---------------------------
+
+DISH_TYPES = {
+    "main_course",
+    "breakfast",
+    "salad",
+    "soup",
+    "snack",
+    "side",
+    "dessert",
+    "beverage",
+}
+
+
+def test_a26_every_recipe_carries_a_dish_type(client):
+    """A26: no dish is left untyped, so none can fall out of the grouping."""
+    options = client.get("/recipes").json()
+    assert len(options) >= 110
+    for option in options:
+        assert option["dish_type"] in DISH_TYPES, option
+
+
+def test_a26_recommendations_carry_the_dish_type(client, ready):
+    """The client groups from the list response, with no extra call per dish."""
+    dishes = recommend(client, ready)["dishes"]
+    assert dishes
+    for dish in dishes:
+        assert dish["dish_type"] in DISH_TYPES, dish
+
+
+def test_a26_filtering_returns_only_that_course(client, ready):
+    """A26: a dish-type filter returns only matching dishes."""
+    everything = recommend(client, ready)["dishes"]
+    present = {d["dish_type"] for d in everything}
+    assert len(present) > 1, "the fixture should leave more than one course feasible"
+
+    for dish_type in sorted(present):
+        response = client.post(
+            "/recommendations",
+            json={"limit": 500, "dish_types": [dish_type]},
+            headers=ready,
+        )
+        assert response.status_code == 200
+        filtered = response.json()["dishes"]
+        assert filtered, dish_type
+        assert {d["dish_type"] for d in filtered} == {dish_type}
+        # The same dishes, in the same order, as the unfiltered list restricted
+        # to that course. Filtering must not re-rank anything.
+        assert [d["key"] for d in filtered] == [
+            d["key"] for d in everything if d["dish_type"] == dish_type
+        ]
+
+
+def test_a26_filtering_on_several_courses_returns_their_union(client, ready):
+    everything = recommend(client, ready)["dishes"]
+    present = sorted({d["dish_type"] for d in everything})[:2]
+    response = client.post(
+        "/recommendations", json={"limit": 500, "dish_types": present}, headers=ready
+    )
+    filtered = response.json()["dishes"]
+    assert {d["dish_type"] for d in filtered} == set(present)
+    assert [d["key"] for d in filtered] == [
+        d["key"] for d in everything if d["dish_type"] in present
+    ]
+
+
+def test_a26_no_filter_is_the_same_as_before(client, ready):
+    """"All" is the default and must not behave differently from the old call."""
+    plain = recommend(client, ready)
+    empty = client.post(
+        "/recommendations", json={"limit": 500, "dish_types": []}, headers=ready
+    ).json()
+    omitted = client.post(
+        "/recommendations", json={"limit": 500}, headers=ready
+    ).json()
+    assert [d["key"] for d in empty["dishes"]] == [d["key"] for d in plain["dishes"]]
+    assert [d["key"] for d in omitted["dishes"]] == [d["key"] for d in plain["dishes"]]
+
+
+def test_a26_the_gap_filler_is_not_narrowed_by_the_filter(client, ready):
+    """The banner is a fact about the pantry, not about the current view.
+
+    Narrowing to one course does not make the other dishes stop existing, so
+    the unlock count must not move. Keeping it stable is also what A5 expects.
+    """
+    unfiltered = recommend(client, ready)["gap_filler"]
+    for dish_type in ("main_course", "dessert", "beverage"):
+        filtered = client.post(
+            "/recommendations",
+            json={"limit": 500, "dish_types": [dish_type]},
+            headers=ready,
+        ).json()["gap_filler"]
+        assert filtered == unfiltered, dish_type
+
+
+def test_a26_filtering_does_not_change_feasibility(client, ready, catalog):
+    """A crossed ingredient still wins over a filter."""
+    ingredients, _ = catalog
+    set_ingredient(client, ready, catalog, "Peanuts", "cross")
+    response = client.post(
+        "/recommendations", json={"limit": 500, "dish_types": ["snack"]}, headers=ready
+    )
+    for dish in response.json()["dishes"]:
+        detail = client.get(f"/recipes/{dish['id']}").json()
+        assert ingredients["Peanuts"] not in {i["id"] for i in detail["ingredients"]}
+
+
+def test_a26_an_unknown_dish_type_is_rejected(client, ready):
+    """The vocabulary stays controlled rather than silently matching nothing.
+
+    And the rejection reads as a sentence. A list index is part of the path and
+    not the name of anything, so this used to come back as "Choose a valid 0."
+    """
+    for path, body in (
+        ("/recommendations", {"dish_types": ["pudding"]}),
+        ("/recommendations/surprise", {"dish_types": ["pudding"]}),
+    ):
+        response = client.post(path, json=body, headers=ready)
+        assert response.status_code == 400, path
+        detail = response.json()["detail"]
+        assert detail == "Choose a valid dish type.", detail
+        for jargon in ("Input should be", "value_error", "pydantic", "ctx", "loc"):
+            assert jargon not in detail
+
+
+def test_a26_surprise_me_can_be_held_to_one_course(client, ready):
+    """Optional, but when a course is active the pick should respect it."""
+    feasible_desserts = {
+        d["key"]
+        for d in client.post(
+            "/recommendations",
+            json={"limit": 500, "dish_types": ["dessert"]},
+            headers=ready,
+        ).json()["dishes"]
+    }
+    assert feasible_desserts, "the fixture should leave a dessert feasible"
+
+    for _ in range(15):
+        response = client.post(
+            "/recommendations/surprise", json={"dish_types": ["dessert"]}, headers=ready
+        )
+        assert response.status_code == 200
+        dish = response.json()["dish"]
+        assert dish is not None
+        assert dish["dish_type"] == "dessert"
+        assert dish["key"] in feasible_desserts
+
+
+def test_a26_surprise_with_no_course_still_draws_from_everything(client, ready):
+    drawn = set()
+    for _ in range(20):
+        dish = surprise(client, ready)
+        assert dish is not None
+        drawn.add(dish["dish_type"])
+    assert len(drawn) > 1, "an unfiltered surprise should not stick to one course"
+
+
+def test_a26_surprise_on_a_course_with_nothing_feasible_is_empty_not_an_error(
+    client, auth
+):
+    """Same contract as the unfiltered empty case: a 200 with a null dish."""
+    headers, _ = auth
+    response = client.post(
+        "/recommendations/surprise", json={"dish_types": ["dessert"]}, headers=headers
+    )
+    assert response.status_code == 200
+    assert response.json()["dish"] is None

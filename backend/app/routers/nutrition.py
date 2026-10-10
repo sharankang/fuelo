@@ -51,6 +51,7 @@ def build_detail(recipe: Recipe, match_ratio: float = 0.0) -> RecipeDetail:
         key=recipe.key,
         name=recipe.name,
         dietary_category=recipe.dietary_category.value,
+        dish_type=recipe.dish_type.value,
         match_ratio=match_ratio,
         per_serving=to_out(per_serving),
         servings=recipe.servings,
@@ -93,6 +94,7 @@ def list_recipes(db: Session = Depends(get_db)) -> list[RecipeOption]:
                 key=recipe.key,
                 name=recipe.name,
                 dietary_category=recipe.dietary_category.value,
+                dish_type=recipe.dish_type.value,
                 per_serving=to_out(per_serving),
             )
         )
