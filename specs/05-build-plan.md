@@ -87,5 +87,7 @@ separate commit.
 - [x] **F5 Dietary preference applied to ingredients and dishes.** Adds
       `ingredients.dietary_category` with a migration and backfill. The dish
       half already worked and now has tests. A15.
-- [ ] **F6 Surface logged meals.** A visible list of the day's entries.
+- [x] **F6 Surface logged meals.** "Today's meals" on Home, with removal.
+      `LogOut` now returns the `label` it already stored, and `DELETE /me/logs/{id}`
+      is new. A16.
 - [ ] **F7 Daily period in Stats.**

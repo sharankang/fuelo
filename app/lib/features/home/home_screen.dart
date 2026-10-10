@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../api/api_client.dart';
 import '../../api/models.dart';
 import '../../state/providers.dart';
 import '../../widgets/states.dart';
@@ -34,6 +35,7 @@ class HomeScreen extends ConsumerWidget {
         onRefresh: () async {
           ref.invalidate(profileProvider);
           ref.invalidate(todayStatsProvider);
+          ref.invalidate(todayLogProvider);
         },
         child: profile.when(
           loading: () => const LoadingView(),
@@ -83,6 +85,8 @@ class HomeScreen extends ConsumerWidget {
                     MaterialPageRoute<void>(builder: (_) => const ScanScreen()),
                   ),
                 ),
+                const SizedBox(height: 28),
+                const _TodaysMeals(),
               ],
             );
           },
@@ -103,6 +107,101 @@ class HomeScreen extends ConsumerWidget {
     return NutritionValue.zero;
   }
 
+}
+
+/// The meals logged today, with a way to undo one.
+///
+/// Logging used to be write-only. A meal went in, the bars above moved a little,
+/// and that was the whole of the feedback: no list, no names, no way to tell a
+/// double tap from a big lunch, and no way back from either. From the user's
+/// side it was indistinguishable from the button doing nothing.
+class _TodaysMeals extends ConsumerWidget {
+  const _TodaysMeals();
+
+  static String _time(DateTime at) {
+    final hour = at.hour % 12 == 0 ? 12 : at.hour % 12;
+    final minute = at.minute.toString().padLeft(2, '0');
+    return '$hour:$minute ${at.hour < 12 ? 'am' : 'pm'}';
+  }
+
+  Future<void> _remove(BuildContext context, WidgetRef ref, MealLogEntry entry) async {
+    final messenger = ScaffoldMessenger.of(context);
+    final confirmed = await confirmAction(
+      context,
+      title: 'Remove ${entry.label}?',
+      message: 'It comes off today\'s totals and out of your charts.',
+      confirmLabel: 'Remove',
+    );
+    if (!confirmed) return;
+    try {
+      await ref.read(apiClientProvider).deleteLog(entry.id);
+      // Both, always. The totals above and this list read the same rows, so
+      // refreshing one without the other puts Home in disagreement with itself.
+      ref.invalidate(todayLogProvider);
+      ref.invalidate(todayStatsProvider);
+      ref.invalidate(statsProvider);
+      showInfoSnackVia(messenger, 'Removed ${entry.label}');
+    } on ApiException catch (error) {
+      showErrorSnackVia(messenger, error.message);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final theme = Theme.of(context);
+    final logs = ref.watch(todayLogProvider);
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text("Today's meals", style: theme.textTheme.titleMedium),
+        const SizedBox(height: 8),
+        logs.when(
+          loading: () => const Padding(
+            padding: EdgeInsets.symmetric(vertical: 24),
+            child: LoadingView(),
+          ),
+          error: (error, _) => ErrorView(
+            message: '$error',
+            onRetry: () => ref.invalidate(todayLogProvider),
+          ),
+          data: (entries) {
+            if (entries.isEmpty) {
+              return const EmptyView(
+                icon: Icons.restaurant_outlined,
+                title: 'Nothing logged today',
+                message: 'Meals you log from a recipe or a scan show up here, '
+                    'with what they added to your totals.',
+              );
+            }
+            return Column(
+              children: [
+                for (final entry in entries)
+                  Card(
+                    margin: const EdgeInsets.only(bottom: 8),
+                    child: ListTile(
+                      title: Text(entry.label),
+                      subtitle: Text(
+                        '${_time(entry.loggedAt)}  ${entry.snapshot.calories} kcal  '
+                        '${entry.snapshot.proteinG.toStringAsFixed(1)} g protein  '
+                        '${entry.snapshot.carbsG.toStringAsFixed(1)} g carbs  '
+                        '${entry.snapshot.fatG.toStringAsFixed(1)} g fat',
+                        style: theme.textTheme.bodySmall,
+                      ),
+                      trailing: IconButton(
+                        tooltip: 'Remove this meal',
+                        icon: const Icon(Icons.delete_outline),
+                        onPressed: () => _remove(context, ref, entry),
+                      ),
+                    ),
+                  ),
+              ],
+            );
+          },
+        ),
+      ],
+    );
+  }
 }
 
 class _TargetCard extends ConsumerWidget {

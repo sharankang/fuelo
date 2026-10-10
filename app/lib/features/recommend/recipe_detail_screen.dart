@@ -128,6 +128,7 @@ class RecipeDetailScreen extends ConsumerWidget {
       await ref.read(apiClientProvider).logRecipe(detail.summary.id);
       ref.invalidate(statsProvider);
       ref.invalidate(todayStatsProvider);
+          ref.invalidate(todayLogProvider);
       ref.invalidate(recommendationsProvider);
       showInfoSnackVia(messenger, 'Logged ${detail.summary.name}');
     } on ApiException catch (error) {

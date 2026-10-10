@@ -293,4 +293,35 @@ void main() {
       expect(dietAllows('something_new', 'non_veg'), isTrue);
     });
   });
+
+  group('MealLogEntry', () {
+    test('parses the fields the day list shows', () {
+      final entry = MealLogEntry.fromJson({
+        'id': 41,
+        'label': 'Dal makhani',
+        'snapshot': {'calories': 311, 'protein_g': 12.2, 'carbs_g': 35.3, 'fat_g': 14.5},
+        'logged_at': '2026-10-10T13:30:00+00:00',
+      });
+      expect(entry.id, 41);
+      expect(entry.label, 'Dal makhani');
+      expect(entry.snapshot.calories, 311);
+    });
+
+    // "When did I eat" is a question about the user's day. A UTC timestamp
+    // rendered as-is would put a late dinner on the wrong date for anyone east
+    // of London.
+    test('converts the logged time to local', () {
+      final entry = MealLogEntry.fromJson({
+        'id': 1,
+        'label': 'Poha',
+        'snapshot': {'calories': 270, 'protein_g': 5.1, 'carbs_g': 44.0, 'fat_g': 8.2},
+        'logged_at': '2026-10-10T13:30:00Z',
+      });
+      expect(entry.loggedAt.isUtc, isFalse);
+      expect(
+        entry.loggedAt.toUtc(),
+        DateTime.utc(2026, 10, 10, 13, 30),
+      );
+    });
+  });
 }

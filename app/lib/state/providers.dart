@@ -226,6 +226,22 @@ final todayStatsProvider = FutureProvider<Stats>(
   (ref) => ref.watch(apiClientProvider).stats('week'),
 );
 
+/// Today's logged meals, newest first.
+///
+/// Separate from todayStatsProvider deliberately. Stats answers "how much", in
+/// day totals the charts can draw; this answers "what", which is the question
+/// a user asks when they want to check or undo something. Both read the same
+/// rows, so invalidating them together keeps the number on Home and the list
+/// beneath it in agreement.
+final todayLogProvider = FutureProvider<List<MealLogEntry>>((ref) {
+  final now = DateTime.now();
+  final startOfDay = DateTime(now.year, now.month, now.day);
+  return ref.watch(apiClientProvider).logs(
+        from: startOfDay,
+        to: startOfDay.add(const Duration(days: 1)),
+      );
+});
+
 /// Which shell tab is showing. Lives here rather than in HomeShell's State so a
 /// screen can send the user to another tab, which is what Home's "Recommend a
 /// meal" button needs to do.

@@ -59,8 +59,10 @@ Recommendation{ dishes:[RecipeSummary], gap_filler:{ingredient_id:int, ingredien
 - `DELETE /me/meals/{id}` -> 204.
 
 ## Logs and stats
-- `POST /me/logs` body `{recipe_id?:int, saved_meal_id?:int, logged_at?:datetime}` -> 201 `{id, snapshot:NutritionValue, logged_at}`. Snapshot is computed at log time. [FR-15]
-- `GET /me/logs?from&to` -> 200 `[{id, snapshot, logged_at}]`. [FR-15]
+- `POST /me/logs` body `{recipe_id?:int, saved_meal_id?:int, logged_at?:datetime}` -> 201 `{id, label, snapshot:NutritionValue, logged_at}`. Snapshot is computed at log time. [FR-15]
+- `GET /me/logs?from&to` -> 200 `[{id, label, snapshot, logged_at}]`, newest first. [FR-15]
+  - `label` is the dish name as it stood when logged. It was always stored, for the same reason the snapshot is: editing a recipe later must not rewrite what someone already ate. Returning it is what lets a client list a day's meals rather than only total them.
+- `DELETE /me/logs/{id}` -> 204, or 404 if it is not there or belongs to someone else. Logging is one tap and easy to do twice or against the wrong dish, so it needs one tap back. The row is deleted rather than marked, since the snapshot exists only to feed the charts. [FR-15]
 - `GET /me/stats?period=week|month|custom&from&to` -> 200 `{period, days:[{date, intake:NutritionValue}], targets:Target, adherence:{calories_pct,protein_pct,...}}`. Empty period returns empty `days`, not an error. [FR-16]
 
 ## Health

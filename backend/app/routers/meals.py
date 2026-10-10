@@ -134,7 +134,12 @@ def create_log(
     db.add(entry)
     db.commit()
     db.refresh(entry)
-    return LogOut(id=entry.id, snapshot=to_out(snapshot), logged_at=entry.logged_at)
+    return LogOut(
+        id=entry.id,
+        label=entry.label,
+        snapshot=to_out(snapshot),
+        logged_at=entry.logged_at,
+    )
 
 
 def _log_value(entry: MealLog) -> NutritionValue:
@@ -155,8 +160,42 @@ def list_logs(
         query = query.where(MealLog.logged_at <= to)
     entries = db.scalars(query.order_by(MealLog.logged_at.desc())).all()
     return [
-        LogOut(id=e.id, snapshot=to_out(_log_value(e)), logged_at=e.logged_at) for e in entries
+        LogOut(
+            id=e.id,
+            label=e.label,
+            snapshot=to_out(_log_value(e)),
+            logged_at=e.logged_at,
+        )
+        for e in entries
     ]
+
+
+@router.delete("/logs/{log_id}", status_code=status.HTTP_204_NO_CONTENT)
+def delete_log(
+    log_id: int,
+    user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+) -> None:
+    """Remove a logged meal.
+
+    Logging is one tap and easy to do twice, or to the wrong dish, and until now
+    there was no way back: the entry only showed up as a slightly taller bar on
+    a chart. A log the user cannot correct is a log they stop trusting.
+
+    Deletes the row rather than marking it, because the snapshot exists to feed
+    the charts and a soft-deleted one would just be a row every query has to
+    remember to skip.
+    """
+    entry = db.get(MealLog, log_id)
+    if entry is None or entry.user_id != user.id:
+        # Same answer either way, so a wrong id cannot be used to find out
+        # whether someone else's log exists.
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="That logged meal is no longer there.",
+        )
+    db.delete(entry)
+    db.commit()
 
 
 def _window(period: str, from_: date | None, to: date | None) -> tuple[date, date]:

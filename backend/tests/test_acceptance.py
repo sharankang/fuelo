@@ -7,6 +7,7 @@ phone run a confirmation rather than a hunt.
 """
 
 import io
+import uuid
 
 import pytest
 
@@ -528,3 +529,74 @@ def test_a15_vegan_preference_is_stricter_than_vegetarian(client, auth, catalog)
 
     body = client.post("/recommendations", json={"limit": 50}, headers=headers).json()
     assert all(r["dietary_category"] == "vegan" for r in body["dishes"])
+
+
+def _log_a_recipe(client, headers):
+    recipe_id = client.get("/recipes").json()[0]["id"]
+    response = client.post("/me/logs", json={"recipe_id": recipe_id}, headers=headers)
+    assert response.status_code == 201
+    return response.json()
+
+
+def test_a16_logs_name_the_dish_they_recorded(client, auth):
+    """A16: a logged meal has to be identifiable, not just countable.
+
+    The label was already stored so that editing a recipe later cannot rewrite
+    history. It simply was not returned, which left the app able to total a
+    day's intake but not to list what was in it.
+    """
+    headers, _ = auth
+    _log_a_recipe(client, headers)
+    entries = client.get("/me/logs", headers=headers).json()
+    assert len(entries) == 1
+    entry = entries[0]
+    assert set(entry) == {"id", "label", "snapshot", "logged_at"}
+    assert entry["label"], "a logged meal with no name cannot be reviewed or removed"
+    assert entry["snapshot"]["calories"] > 0
+
+
+def test_a16_a_logged_meal_can_be_removed(client, auth):
+    """A16: logging is one tap, so mislogging has to be one tap back."""
+    headers, _ = auth
+    logged = _log_a_recipe(client, headers)
+    assert len(client.get("/me/logs", headers=headers).json()) == 1
+
+    assert client.delete(f"/me/logs/{logged['id']}", headers=headers).status_code == 204
+    assert client.get("/me/logs", headers=headers).json() == []
+
+    # Gone means gone, and asking again says so rather than erroring oddly.
+    assert client.delete(f"/me/logs/{logged['id']}", headers=headers).status_code == 404
+
+
+def test_a16_removing_a_log_updates_the_day_total(client, auth):
+    """The list and the charts read the same rows, so they cannot disagree."""
+    headers, _ = auth
+    client.put("/me/profile", json={
+        "age": 30, "sex": "male", "height_cm": 180, "weight_kg": 75,
+        "activity_level": "moderate", "goal": "maintain", "dietary_preference": "non_veg",
+    }, headers=headers)
+    logged = _log_a_recipe(client, headers)
+
+    before = client.get("/me/stats?period=week", headers=headers).json()
+    today_before = sum(d["intake"]["calories"] for d in before["days"])
+    assert today_before > 0
+
+    client.delete(f"/me/logs/{logged['id']}", headers=headers)
+    after = client.get("/me/stats?period=week", headers=headers).json()
+    assert sum(d["intake"]["calories"] for d in after["days"]) == 0
+
+
+def test_a16_one_user_cannot_delete_another_users_log(client, auth):
+    """A wrong id must not become a way to probe for someone else's rows."""
+    headers, _ = auth
+    logged = _log_a_recipe(client, headers)
+
+    other = client.post(
+        "/auth/signup",
+        json={"email": f"{uuid.uuid4().hex[:10]}@example.com", "password": "secret123"},
+    ).json()
+    other_headers = {"Authorization": f"Bearer {other['token']}"}
+
+    assert client.delete(f"/me/logs/{logged['id']}", headers=other_headers).status_code == 404
+    # And the owner's log is untouched.
+    assert len(client.get("/me/logs", headers=headers).json()) == 1

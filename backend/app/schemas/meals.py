@@ -58,6 +58,10 @@ class LogIn(BaseModel):
 
 class LogOut(BaseModel):
     id: int
+    # The dish name as it stood when logged. Already stored on the row for this
+    # reason; it was simply never returned, which left the app able to total up
+    # a day's intake but not to say what was in it.
+    label: str
     snapshot: NutritionValueOut
     logged_at: datetime
 

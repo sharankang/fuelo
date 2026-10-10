@@ -231,6 +231,24 @@ class ApiClient {
 
   Future<void> logRecipe(int recipeId) => _post('/me/logs', {'recipe_id': recipeId});
 
+  /// Meals logged between two instants. Sent as UTC, because the backend
+  /// compares against stored UTC timestamps.
+  Future<List<MealLogEntry>> logs({DateTime? from, DateTime? to}) async {
+    final query = <String, String>{
+      if (from != null) 'from': from.toUtc().toIso8601String(),
+      if (to != null) 'to': to.toUtc().toIso8601String(),
+    };
+    final path = query.isEmpty
+        ? '/me/logs'
+        : '/me/logs?${query.entries.map((e) => '${e.key}=${Uri.encodeComponent(e.value)}').join('&')}';
+    return (await _get(path) as List)
+        .cast<Map<String, dynamic>>()
+        .map(MealLogEntry.fromJson)
+        .toList();
+  }
+
+  Future<void> deleteLog(int logId) => _delete('/me/logs/$logId');
+
   Future<void> logSavedMeal(int savedMealId) =>
       _post('/me/logs', {'saved_meal_id': savedMealId});
 

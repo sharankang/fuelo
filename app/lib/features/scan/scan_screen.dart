@@ -140,6 +140,7 @@ class _ScanScreenState extends ConsumerState<ScanScreen> {
       await ref.read(apiClientProvider).logRecipe(recipeId);
       ref.invalidate(statsProvider);
       ref.invalidate(todayStatsProvider);
+      ref.invalidate(todayLogProvider);
       showInfoSnackVia(messenger, 'Logged $name');
     } on ApiException catch (error) {
       showErrorSnackVia(messenger, error.message);

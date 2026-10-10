@@ -473,3 +473,30 @@ class Stats {
             : Adherence.fromJson(json['adherence'] as Map<String, dynamic>),
       );
 }
+
+/// One meal the user recorded.
+///
+/// The nutrition is a snapshot taken when it was logged, not a live read of the
+/// recipe, so editing a recipe later cannot rewrite what someone already ate.
+class MealLogEntry {
+  const MealLogEntry({
+    required this.id,
+    required this.label,
+    required this.snapshot,
+    required this.loggedAt,
+  });
+
+  final int id;
+  final String label;
+  final NutritionValue snapshot;
+  final DateTime loggedAt;
+
+  factory MealLogEntry.fromJson(Map<String, dynamic> json) => MealLogEntry(
+        id: json['id'] as int,
+        label: json['label'] as String,
+        snapshot: NutritionValue.fromJson(json['snapshot'] as Map<String, dynamic>),
+        // Sent as UTC; shown in local time, since "when did I eat" is a
+        // question about the user's day, not the server's.
+        loggedAt: DateTime.parse(json['logged_at'] as String).toLocal(),
+      );
+}

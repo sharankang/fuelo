@@ -28,8 +28,10 @@ Bottom navigation with five tabs: Home, Pantry, Recommend, Meals, Stats. Scan is
 
 ## S2 - Home / Dashboard
 - Shows today's targets versus logged intake (rings or bars for calories and macros), a "Recommend a meal" button, and a camera action for Scan.
-- Calls: `GET /me/profile` (targets), `GET /me/stats?period=custom&from=today&to=today` or `GET /me/logs` for today.
-- States: empty (no logs yet) shows targets with zero intake. [FR-4, FR-16]
+- Below those, "Today's meals" lists the day's logged entries newest first, each showing the dish, the time it was logged and its per-serving nutrition, with a delete action behind a confirmation. Logging was otherwise write-only: a meal went in, the bars moved slightly, and there was no way to tell a double tap from a large lunch or to undo either.
+- Removing an entry refreshes the totals above it in the same action. The bars and the list read the same rows, so they must never be refreshed independently.
+- Calls: `GET /me/profile` (targets), `GET /me/stats?period=week` for the totals, `GET /me/logs?from&to` for today's entries, `DELETE /me/logs/{id}`.
+- States: empty (nothing logged today) says so and explains where entries come from; loading and error states are per section, so a failed log list does not hide the targets. [FR-4, FR-16]
 
 ## S3 - Pantry
 - Two sub-tabs: Ingredients and Equipment. Each item is a chip/row with tick and cross controls (three visual states: unset, tick, cross).
