@@ -167,6 +167,20 @@ String dayAxisLabel(DateTime value) {
   return '${value.day} ${_monthsShort[value.month - 1]}';
 }
 
+/// How many bars apart the axis labels sit.
+///
+/// Written dates are wider than "4/10" was, so a month cannot carry thirty of
+/// them. Six or so is what fits.
+int axisLabelStep(int dayCount) => (dayCount / 6).ceil().clamp(1, 99);
+
+/// Whether the bar at [index] carries a label.
+///
+/// Counted back from the last bar, so the most recent day is always labelled.
+/// Stepping forward from index 0 left today unlabelled whenever the bar count
+/// was not a multiple of the step, which is the one label a reader looks for.
+bool isAxisLabelled(int index, int dayCount) =>
+    (dayCount - 1 - index) % axisLabelStep(dayCount) == 0;
+
 /// Which day the Day view is showing, and the controls to move between days.
 ///
 /// Without this, Day would only ever mean today and would say nothing Home does
@@ -251,8 +265,6 @@ class _IntakeChart extends StatelessWidget {
     // the edge of the chart.
     final maxY = highest <= 0 ? step : ((highest / step).ceil() + 1) * step;
 
-    // A month of labels will not fit, so label roughly six points either way.
-    final labelEvery = (stats.days.length / 6).ceil().clamp(1, 99);
 
     return BarChart(
       BarChartData(
@@ -292,22 +304,23 @@ class _IntakeChart extends StatelessWidget {
           bottomTitles: AxisTitles(
             sideTitles: SideTitles(
               showTitles: true,
-              reservedSize: isSingleDay ? 34 : 28,
+              reservedSize: 34,
               getTitlesWidget: (value, meta) {
                 final index = value.toInt();
                 if (index < 0 || index >= stats.days.length) {
                   return const SizedBox.shrink();
                 }
-                if (index % labelEvery != 0) return const SizedBox.shrink();
+                if (!isAxisLabelled(index, stats.days.length)) {
+                  return const SizedBox.shrink();
+                }
                 final date = stats.days[index].date;
-                // "10/10" under a lone bar reads as a fraction, not a date.
-                // With one bar there is room to name the day properly, and
-                // naming it is the whole point of the Day view.
-                final text =
-                    isSingleDay ? dayAxisLabel(date) : '${date.day}/${date.month}';
+                // Never "4/10". A slash-separated pair reads as a score out of
+                // ten, or as a US-ordered date, and nothing on this axis says
+                // which. The same helper names the day here as names it in the
+                // date control above, so Day, Week and Month all agree.
                 return Padding(
                   padding: const EdgeInsets.only(top: 6),
-                  child: Text(text, style: theme.textTheme.labelSmall),
+                  child: Text(dayAxisLabel(date), style: theme.textTheme.labelSmall),
                 );
               },
             ),

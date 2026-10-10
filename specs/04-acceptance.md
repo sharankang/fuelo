@@ -95,7 +95,7 @@ verified by file upload, which FR-12 already lists as an equivalent entry point.
 - Given any recipe, when its declared dietary category is compared to its ingredients, then no recipe claims to be more permissive than its least permissive ingredient allows.
 - Given any recipe, when its ingredients are re-aggregated through the nutrition endpoint, then the result matches the per-serving figures the recipe reports. Nutrition comes from the ingredients, never from the prose.
 
-## A21 - The day chart names its day
+## A21 - Chart axes name dates, never slash-separated pairs
 - Given the Day view on the current day, when the chart is drawn, then the bar is labelled "Today", not a date and never a slash-separated pair.
 - Given the Day view on the previous day, when the chart is drawn, then the bar is labelled "Yesterday".
 - Given any older day, when the chart is drawn, then the bar carries a short written date such as "9 Mar", and the date control above it names the same day in full.
@@ -107,4 +107,10 @@ verified by file upload, which FR-12 already lists as an equivalent entry point.
 - Given a macro is selected, when the chart is drawn, then the y axis is scaled to that macro rather than to calories, so the bars fill the plot instead of being crushed at the bottom.
 - Given a nutrient is selected, when the user switches between Day, Week and Month, then the nutrient stays selected.
 - Given any selection, when the adherence section is read, then it still reports all four nutrients unchanged.
+
+## A23 - Week and Month axes are unambiguous dates
+- Given the Week view, when the chart is drawn, then every x-axis tick is a written date such as "6 Oct" or the word "Today", and none contains a slash.
+- Given the Month view, when the chart is drawn, then the ticks carry the month as well as the day, so a window spanning two months reads correctly.
+- Given any period, when the chart is drawn, then the most recent bar always carries a label.
+- Given any period, when the chart is drawn, then the number of labels stays readable rather than one per bar.
 

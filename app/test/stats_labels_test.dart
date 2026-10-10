@@ -46,4 +46,53 @@ void main() {
       }
     });
   });
+
+  group('axis ticks on Week and Month', () {
+    // The bug: "4/10" under a bar reads as four out of ten, or as an
+    // American-ordered date. Nothing on the axis said which.
+    test('a week of ticks never uses slash-separated pairs', () {
+      final week = List.generate(
+          7, (i) => StatsPeriod.today().subtract(Duration(days: 6 - i)));
+      for (var i = 0; i < week.length; i++) {
+        if (!isAxisLabelled(i, week.length)) continue;
+        expect(dayAxisLabel(week[i]).contains('/'), isFalse,
+            reason: 'bar $i');
+      }
+    });
+
+    test('the most recent bar is always labelled, at any bar count', () {
+      for (final count in [1, 2, 5, 7, 14, 28, 30, 31, 90]) {
+        expect(isAxisLabelled(count - 1, count), isTrue,
+            reason: '$count bars: today must carry a label');
+      }
+    });
+
+    test('today reads as Today on a week chart, not as a date', () {
+      final week = List.generate(
+          7, (i) => StatsPeriod.today().subtract(Duration(days: 6 - i)));
+      expect(dayAxisLabel(week.last), 'Today');
+      expect(dayAxisLabel(week.first), isNot('Today'));
+    });
+
+    test('a month stays readable, roughly six labels rather than thirty', () {
+      const count = 30;
+      final labelled =
+          List.generate(count, (i) => i).where((i) => isAxisLabelled(i, count)).length;
+      expect(labelled, lessThanOrEqualTo(8));
+      expect(labelled, greaterThanOrEqualTo(4));
+    });
+
+    test('a week labels every other bar rather than all seven', () {
+      const count = 7;
+      final labelled =
+          List.generate(count, (i) => i).where((i) => isAxisLabelled(i, count)).length;
+      expect(labelled, lessThanOrEqualTo(5));
+      expect(labelled, greaterThanOrEqualTo(3));
+    });
+
+    test('a single day labels its one bar', () {
+      expect(isAxisLabelled(0, 1), isTrue);
+      expect(axisLabelStep(1), 1);
+    });
+  });
 }

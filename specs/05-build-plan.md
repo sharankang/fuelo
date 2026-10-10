@@ -132,3 +132,10 @@ separate commit.
       Verified in Chrome: Surprise me (dish and empty states), the Day label and
       the nutrient selector.
 
+## H - Third round of fixes from user testing (web)
+
+- [x] **H1 Week and Month axis dates.** The numeric day/month ticks read as
+      scores out of ten. All three periods now use the same written-date helper,
+      and ticks are counted back from the most recent bar so today is always
+      labelled. A23, A21 retitled.
+
