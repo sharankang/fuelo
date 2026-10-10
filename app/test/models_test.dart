@@ -433,19 +433,28 @@ void main() {
       CatalogItem(id: 5, name: 'Garlic'),
     ];
 
-    test('ticked and crossed are separated, never merged', () {
+    test('ticked, staples and crossed are separated, never merged', () {
       final split = splitBySelection(catalog, {
         1: PantryState.tick,
         4: PantryState.tick,
+        5: PantryState.staple,
         2: PantryState.cross,
       });
       expect(split.ticked.map((i) => i.name), ['Onion', 'Tomato']);
+      expect(split.staples.map((i) => i.name), ['Garlic']);
       expect(split.crossed.map((i) => i.name), ['Peanuts']);
     });
 
-    test('untouched items appear in neither list', () {
+    test('a staple is not counted as an ordinary tick', () {
+      final split = splitBySelection(catalog, {1: PantryState.staple});
+      expect(split.ticked, isEmpty);
+      expect(split.staples.single.name, 'Onion');
+    });
+
+    test('untouched items appear in no list', () {
       final split = splitBySelection(catalog, {1: PantryState.tick});
-      final named = [...split.ticked, ...split.crossed].map((i) => i.name);
+      final named =
+          [...split.ticked, ...split.staples, ...split.crossed].map((i) => i.name);
       expect(named, isNot(contains('Apple')));
       expect(named, isNot(contains('Garlic')));
       expect(named.length, 1);
@@ -472,9 +481,10 @@ void main() {
       expect(split.crossed.map((i) => i.name), ['Garlic', 'Peanuts']);
     });
 
-    test('an empty pantry gives two empty groups, not an error', () {
+    test('an empty pantry gives three empty groups, not an error', () {
       final split = splitBySelection(catalog, const {});
       expect(split.ticked, isEmpty);
+      expect(split.staples, isEmpty);
       expect(split.crossed, isEmpty);
     });
 
@@ -485,10 +495,62 @@ void main() {
       expect(states, before);
     });
 
+    test('staples sort alphabetically within their own group', () {
+      final split = splitBySelection(catalog, {
+        4: PantryState.staple,
+        1: PantryState.staple,
+        3: PantryState.staple,
+      });
+      expect(split.staples.map((i) => i.name), ['Apple', 'Onion', 'Tomato']);
+    });
+
     test('an empty catalog is handled, not assumed away', () {
       final split = splitBySelection(const [], {1: PantryState.tick});
       expect(split.ticked, isEmpty);
+      expect(split.staples, isEmpty);
       expect(split.crossed, isEmpty);
+    });
+  });
+
+  group('PantryState staple', () {
+    test('staple round trips over the wire', () {
+      expect(pantryStateFrom('staple'), PantryState.staple);
+      expect(pantryStateTo(PantryState.staple), 'staple');
+    });
+
+    test('an unknown state from the server reads as unset, never as available', () {
+      expect(pantryStateFrom('stapel'), PantryState.unset);
+      expect(isAvailable(pantryStateFrom('stapel')), isFalse);
+    });
+
+    test('tick and staple both mean the user has the item', () {
+      expect(isAvailable(PantryState.tick), isTrue);
+      expect(isAvailable(PantryState.staple), isTrue);
+    });
+
+    test('cross and unset never mean available', () {
+      expect(isAvailable(PantryState.cross), isFalse);
+      expect(isAvailable(PantryState.unset), isFalse);
+    });
+
+    test('a pantry carries a staple through parsing', () {
+      final pantry = Pantry.fromJson({
+        'ingredients': [
+          {'ingredient_id': 7, 'state': 'staple'},
+          {'ingredient_id': 8, 'state': 'tick'},
+        ],
+        'equipment': [],
+      });
+      expect(pantry.ingredientState(7), PantryState.staple);
+      expect(pantry.ingredientState(8), PantryState.tick);
+      expect(pantry.ingredientState(9), PantryState.unset);
+    });
+
+    test('setting a staple keeps the row, setting unset drops it', () {
+      final pantry = Pantry.empty.withIngredient(3, PantryState.staple);
+      expect(pantry.ingredientState(3), PantryState.staple);
+      expect(pantry.withIngredient(3, PantryState.unset).ingredientState(3),
+          PantryState.unset);
     });
   });
 }
