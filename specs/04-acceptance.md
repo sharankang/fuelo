@@ -81,3 +81,10 @@ verified by file upload, which FR-12 already lists as an equivalent entry point.
 - Given repeated asks, when the pick is made, then it varies across the feasible set rather than returning the same dish every time.
 - Given a crossed ingredient or a dietary preference, when the user asks to be surprised, then the pick never contains that ingredient and never breaks the preference, exactly as the recommendation list behaves.
 - Given no feasible dishes, when the user asks to be surprised, then the same "Nothing feasible yet" empty state the recommendation list uses is shown, and the request is not an error.
+
+## A19 - The ingredient catalog is broad and every row is grounded
+- Given the catalog, when it is listed, then it holds at least 214 ingredients (double the original 107) with unique names.
+- Given any ingredient, when its composition is read, then it carries a USDA source reference and a per-100g row, and no value was authored by hand.
+- Given an ingredient with no USDA row of its own, when it is seeded, then the stand-in food and the reason are recorded on the ingredient row, not only in the CSV.
+- Given the seed is run twice, when the catalog is listed again, then the ingredient and recipe counts and every source reference are unchanged.
+

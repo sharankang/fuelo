@@ -104,4 +104,10 @@ separate commit.
       is empty. The recommender's filter and rank are extracted into `feasible()`
       so the list and the pick read one definition. Buttons on Recommend and
       Home. A18.
+- [x] **G2 Ingredient catalog expanded, 107 -> 242.** 135 new rows, every one
+      resolved against the local USDA SR Legacy index by `resolve_usda.py`, none
+      authored. 10 documented proxies, up from 7. Two candidates dropped rather
+      than proxied (fresh methi, dry pinto) because no close stand-in exists.
+      `ingredients.proxy_note` added by migration so a borrowed figure is
+      traceable from the database. A19.
 

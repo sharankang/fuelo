@@ -32,7 +32,7 @@ Grounding on a real composition database is what makes the numbers defensible in
 
 ## Composition sourcing as built (M1)
 
-The catalog's 106 ingredients are pinned to USDA **SR Legacy (2018-04)** rows. The
+The catalog's 242 ingredients are pinned to USDA **SR Legacy (2018-04)** rows. The
 pipeline is three committed scripts under `data/scripts/`:
 
 1. `build_usda_index.py` reduces the USDA bulk JSON to a per-100g index. The bulk
@@ -68,8 +68,26 @@ per row in the `proxy_note` column of `data/ingredients.csv` and
 | Curry leaves | Coriander (cilantro) leaves, raw | Fresh-herb proxy, used in pinches |
 | Garam masala | Spices, curry powder | Closest ground mixed-spice blend |
 | Asafoetida | Wheat flour, white, all-purpose | Compounded hing is mostly wheat flour, used in pinches |
+| Star anise | Spices, anise seed | No star anise row; closest aniseed-flavoured spice |
+| Carom seeds (ajwain) | Spices, thyme, dried | Closest thymol-dominant dried spice |
+| Chilli flakes | Spices, pepper, red or cayenne | The same dried red chilli, differing only in grind |
 
 Bottle gourd needed no proxy: USDA carries it as "Gourd, white-flowered (calabash)".
+
+Ten of 242 is the whole of it. Two candidates were **dropped rather than proxied**,
+because a proxy is only honest when the stand-in is nutritionally close:
+
+- **Fresh fenugreek leaf (methi)** would have had to borrow fenugreek *seed*, at
+  323 kcal against the leaf's roughly 49. A sevenfold error is not a proxy, it is
+  a wrong number, so the leaf is not in the catalog. The seed is, under its own name.
+- **Dry pinto beans** have no raw row with complete macros in SR Legacy. The only
+  "raw" match is the *sprouted* bean at 62 kcal, a different food from the 340 kcal
+  dry bean, so pinto was dropped. Black, navy, lima, adzuki and kidney beans all
+  resolve properly and cover the same cooking role.
+
+The substitution is also stored on the ingredient row itself, in
+`ingredients.proxy_note`, so a borrowed figure stays traceable from the database
+alone and not only from the repo.
 
 Every number in the database therefore traces to a real USDA row. If verified IFCT
 values are supplied later, replace the affected rows and set `source` to `IFCT2017`.

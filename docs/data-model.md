@@ -14,7 +14,7 @@ Relational (PostgreSQL). SQLAlchemy models + Alembic migrations. Names are indic
 ## Entities
 - **users** - id, email, password_hash, created_at.
 - **profiles** - user_id (FK, 1:1), age, sex, height_cm, weight_kg, activity_level, goal. Drives target computation ([nutrition-rules.md](nutrition-rules.md)).
-- **ingredients** - id, name, food_composition_ref (link to USDA/IFCT item), category. Controlled vocabulary.
+- **ingredients** - id, name, food_composition_ref (link to USDA/IFCT item), category, dietary_category, proxy_note, grams_per_piece, density_g_per_ml. Controlled vocabulary, 242 rows. `proxy_note` is set only when the ingredient has no USDA row of its own and borrows a named stand-in, so a borrowed number is traceable from the database alone (NFR-1); it is null for the other 232.
 - **equipment** - id, name (salad/no-cook, microwave, induction, kettle, oven, air_fryer). Controlled vocabulary.
 - **recipes** - id, name, steps (text), dietary_category (veg/vegan/egg/non-veg), servings, key (stable slug; classifier labels map to this).
 - **recipe_ingredients** - recipe_id, ingredient_id, quantity, unit.

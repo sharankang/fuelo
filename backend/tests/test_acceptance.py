@@ -732,3 +732,129 @@ def test_a18_surprise_is_empty_rather_than_an_error_when_nothing_is_feasible(cli
 def test_a18_surprise_requires_a_logged_in_user(client):
     response = client.post("/recommendations/surprise")
     assert response.status_code == 401
+
+
+# --------------------------- A19, the expanded catalog ---------------------------
+
+def _catalog_rows():
+    """Read the ingredient table directly: grounding lives in columns the
+    catalog endpoint does not expose, and should not need to."""
+    from app.db import SessionLocal
+    from app.models import Ingredient
+    from sqlalchemy import select
+    from sqlalchemy.orm import selectinload
+
+    with SessionLocal() as db:
+        return list(
+            db.scalars(select(Ingredient).options(selectinload(Ingredient.nutrition)))
+        )
+
+
+def test_a19_catalog_is_at_least_double_the_original_107(client):
+    """A19: the vocabulary grew from 107 to at least 214."""
+    names = [i["name"] for i in client.get("/catalog/ingredients").json()]
+    assert len(names) >= 214
+    assert len(names) == len(set(names)), "ingredient names must stay unique"
+
+
+def test_a19_every_ingredient_is_pinned_to_a_real_source_row(client):
+    """NFR-1: no ingredient carries numbers that are not traceable to a source."""
+    for ingredient in _catalog_rows():
+        assert ingredient.food_composition_ref, f"{ingredient.name} has no source ref"
+        assert ingredient.food_composition_ref.startswith(
+            "USDA:"
+        ), f"{ingredient.name} is not pinned to a USDA row"
+        assert ingredient.nutrition is not None, f"{ingredient.name} has no composition"
+        assert ingredient.nutrition.source
+
+
+def test_a19_composition_values_are_within_physical_bounds(client):
+    """A wrong USDA match usually shows up as impossible numbers, not as an error.
+
+    No Atwater cross-check here, deliberately. USDA counts fibre inside
+    carbohydrate-by-difference, so high-fibre spices come out with far more
+    energy from macros than their stated calories (cloves: 274 kcal, 403 from
+    macros), and vanilla extract runs the other way because a third of it is
+    alcohol, which no macro column carries. Both are correct USDA rows, so an
+    Atwater assertion would fail honest data. The pinned spot checks below are
+    the real guard against a bad match.
+    """
+    for ingredient in _catalog_rows():
+        n = ingredient.nutrition
+        # Pure fat is 884 kcal per 100 g, the ceiling for any real food.
+        assert 0 <= n.calories <= 950, f"{ingredient.name}: {n.calories} kcal"
+        for macro in (n.protein_g, n.carbs_g, n.fat_g):
+            assert 0 <= macro <= 100, f"{ingredient.name}: macro {macro} per 100 g"
+        assert n.protein_g + n.carbs_g + n.fat_g <= 100.5, ingredient.name
+
+
+# Known rows, pinned to the USDA id and the figures that id carries. This is
+# what actually catches a mis-resolved query: the shortest-description rule can
+# quietly land on "sprouted" or "canned" instead of the plain food, and the
+# result looks perfectly plausible until it is compared to the real row.
+PINNED = {
+    "Rice (white)": ("USDA:168877", 365.0),  # Rice, white, long-grain, regular, raw, enriche
+    "Olive oil": ("USDA:171413", 884.0),  # Oil, olive, salad or cooking
+    "Chicken breast": ("USDA:171509", 108.0),  # Chicken, broilers or fryers, breast, skinless,
+    "Egg": ("USDA:171287", 143.0),  # Egg, whole, raw, fresh
+    "Almonds": ("USDA:170567", 579.0),  # Nuts, almonds
+    "Tofu": ("USDA:172475", 144.0),  # Tofu, raw, firm, prepared with calcium sulfate
+    "Black beans": ("USDA:173734", 341.0),  # Beans, black, mature seeds, raw
+    "Salmon": ("USDA:175167", 208.0),  # Fish, salmon, Atlantic, farmed, raw
+    "Quinoa": ("USDA:168874", 368.0),  # Quinoa, uncooked
+    "Cottage cheese": ("USDA:172182", 81.0),  # Cheese, cottage, lowfat, 2% milkfat
+}
+
+
+def test_a19_known_ingredients_resolve_to_their_expected_usda_row(client):
+    """Guards the resolver's matching rule against silent drift."""
+    rows = {i.name: i for i in _catalog_rows()}
+    for name, (ref, calories) in PINNED.items():
+        ingredient = rows.get(name)
+        assert ingredient is not None, f"{name} missing from the catalog"
+        assert ingredient.food_composition_ref == ref, (
+            f"{name} resolved to {ingredient.food_composition_ref}, expected {ref}"
+        )
+        assert ingredient.nutrition.calories == calories, name
+
+
+def test_a19_proxy_substitutions_are_recorded_on_the_row(client):
+    """A borrowed number is the case where traceability matters most, so the
+    database says which food was borrowed and why, not just the CSV."""
+    proxied = [i for i in _catalog_rows() if i.proxy_note]
+    assert proxied, "the catalog is expected to carry documented proxies"
+    for ingredient in proxied:
+        # A note that does not explain itself is not a record of anything.
+        assert len(ingredient.proxy_note) > 40, ingredient.name
+    # Everything else resolved to its own row and says nothing.
+    assert all(i.proxy_note is None for i in _catalog_rows() if not i.proxy_note)
+
+
+def test_a19_proxy_notes_match_the_authored_source():
+    """The database and data/nutrition_composition.csv must agree about which
+    ingredients are proxies. A drift here means the seed stopped carrying them."""
+    import csv
+    import pathlib
+
+    source = pathlib.Path(__file__).resolve().parents[2] / "data" / "nutrition_composition.csv"
+    expected = {
+        row["name"] for row in csv.DictReader(source.open()) if (row["proxy_note"] or "").strip()
+    }
+    actual = {i.name for i in _catalog_rows() if i.proxy_note}
+    assert actual == expected
+
+
+def test_a19_seeding_twice_changes_nothing(client):
+    """The seed is re-run on every container start, so it has to be idempotent."""
+    from app.seed import main as seed
+
+    before = {(i.name, i.food_composition_ref) for i in _catalog_rows()}
+    count_before = len(client.get("/catalog/ingredients").json())
+    recipes_before = len(client.get("/recipes").json())
+
+    seed()
+
+    after = {(i.name, i.food_composition_ref) for i in _catalog_rows()}
+    assert after == before
+    assert len(client.get("/catalog/ingredients").json()) == count_before
+    assert len(client.get("/recipes").json()) == recipes_before

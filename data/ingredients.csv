@@ -1,108 +1,243 @@
 name,category,dietary_category,usda_query,proxy_note,grams_per_piece,density_g_per_ml
-Rice (white),grain,vegan,rice|white|long-grain|regular|raw|enriched,,,0.85
-Brown rice,grain,vegan,rice|brown|long-grain|raw,,,0.85
-Rolled oats,grain,vegan,cereals|oats|regular and quick|not fortified|dry,,,0.4
-Whole wheat flour,grain,vegan,wheat flour|whole-grain|soft wheat,,,0.6
 All-purpose flour,grain,vegan,wheat flour|white|all-purpose|enriched|bleached,,,0.55
-Gram flour,grain,vegan,chickpea flour|besan,,,0.55
-Semolina,grain,vegan,semolina|enriched,,,0.6
-Flattened rice,grain,vegan,rice|white|long-grain|regular|raw|enriched,Poha is parboiled flattened rice. USDA SR Legacy has no entry for it so plain raw white rice stands in for its composition.,,0.45
-Whole wheat bread,grain,vegan,bread|whole-wheat|commercially prepared,,28,
-Pasta (dry),grain,vegan,pasta|dry|enriched,,,0.45
-Quinoa,grain,vegan,quinoa|uncooked,,,0.7
+Barley,grain,vegan,barley|pearled|raw,,,0.78
+Brown rice,grain,vegan,rice|brown|long-grain|raw,,,0.85
+Buckwheat,grain,vegan,buckwheat,,,0.68
+Bulgur,grain,vegan,bulgur|dry,,,0.6
 Corn flakes,grain,vegan,corn flakes,,,0.13
+Corn starch,grain,vegan,cornstarch,,,0.55
+Cornmeal,grain,vegan,cornmeal|whole-grain|yellow,,,0.6
+Couscous,grain,vegan,couscous|dry,,,0.65
+Flattened rice,grain,vegan,rice|white|long-grain|regular|raw|enriched,Poha is parboiled flattened rice. USDA SR Legacy has no entry for it so plain raw white rice stands in for its composition.,,0.45
+Gram flour,grain,vegan,chickpea flour|besan,,,0.55
+Pasta (dry),grain,vegan,pasta|dry|enriched,,,0.45
+Pearl millet,grain,vegan,millet|raw,,,0.75
+Pita bread,grain,vegan,bread|pita|white|unenriched,,60,
+Puffed rice,grain,vegan,cereals ready-to-eat|rice|puffed|fortified,,,0.06
+Quinoa,grain,vegan,quinoa|uncooked,,,0.7
+Rice (white),grain,vegan,rice|white|long-grain|regular|raw|enriched,,,0.85
+Rice flour,grain,vegan,rice flour|white|unenriched,,,0.58
+Rice noodles,grain,vegan,rice noodles|dry,,,0.4
+Rolled oats,grain,vegan,cereals|oats|regular and quick|not fortified|dry,,,0.4
+Semolina,grain,vegan,semolina|enriched,,,0.6
+Sorghum,grain,vegan,sorghum grain,,,0.72
+Tortilla,grain,vegan,tortillas|ready-to-bake or -fry|corn,,25,
 Vermicelli,grain,vegan,noodles|japanese|somen|dry,Indian wheat vermicelli has no USDA entry. Somen is the closest thin dried wheat noodle.,,0.4
-Red lentils,pulse,vegan,lentils|raw,,,0.85
-Pigeon peas,pulse,vegan,pigeon peas|red gram|mature seeds|raw,,,0.85
-Mung beans,pulse,vegan,mung beans|mature seeds|raw,,,0.85
-Chickpeas (dried),pulse,vegan,chickpeas|bengal gram|mature seeds|raw,,,0.85
-Kidney beans,pulse,vegan,beans|kidney|red|mature seeds|raw,,,0.85
+Whole wheat bread,grain,vegan,bread|whole-wheat|commercially prepared,,28,
+Whole wheat flour,grain,vegan,wheat flour|whole-grain|soft wheat,,,0.6
+Adzuki beans,pulse,vegan,beans|adzuki|mature seeds|raw,,,0.8
+Black beans,pulse,vegan,beans|black|mature seeds|raw,,,0.8
 Black gram,pulse,vegan,beans|black|mature seeds|raw,,,0.85
-Green peas,vegetable,vegan,peas|green|frozen|unprepared,,,0.7
-Peanuts,nut,vegan,peanuts|all types|raw,,,0.6
-Onion,vegetable,vegan,onions|raw,,110,
-Tomato,vegetable,vegan,tomatoes|red|ripe|raw|year round average,,120,
-Potato,vegetable,vegan,potatoes|flesh and skin|raw,,170,
-Carrot,vegetable,vegan,carrots|raw,,60,
-Spinach,vegetable,vegan,spinach|raw,,,
-Cauliflower,vegetable,vegan,cauliflower|raw,,,
-Cabbage,vegetable,vegan,cabbage|raw,,,
+Black-eyed peas,pulse,vegan,cowpeas|common|mature seeds|raw,,,0.8
+Brown lentils,pulse,vegan,lentils|raw,,,0.85
+Chickpeas (dried),pulse,vegan,chickpeas|bengal gram|mature seeds|raw,,,0.85
+Fava beans,pulse,vegan,broadbeans|(fava beans)|mature seeds|raw,,,0.8
+Kidney beans,pulse,vegan,beans|kidney|red|mature seeds|raw,,,0.85
+Lima beans,pulse,vegan,lima beans|large|mature seeds|raw,,,0.8
+Mung beans,pulse,vegan,mung beans|mature seeds|raw,,,0.85
+Navy beans,pulse,vegan,beans|navy|mature seeds|raw,,,0.8
+Pigeon peas,pulse,vegan,pigeon peas|red gram|mature seeds|raw,,,0.85
+Red lentils,pulse,vegan,lentils|raw,,,0.85
+Soybeans,pulse,vegan,soybeans|mature seeds|raw,,,0.75
+Split peas,pulse,vegan,peas|split|mature seeds|raw,,,0.8
+Asparagus,vegetable,vegan,asparagus|raw,,,
+Bean sprouts,vegetable,vegan,mung beans|mature seeds|sprouted|raw,,,
+Beetroot,vegetable,vegan,beets|raw,,80,
 Bell pepper,vegetable,vegan,peppers|sweet|green|raw,,120,
-Green beans,vegetable,vegan,beans|snap|green|raw,,,
+Bitter gourd,vegetable,vegan,balsam-pear|bitter gourd|pods|raw,,,
+Bok choy,vegetable,vegan,cabbage|chinese|pak-choi|raw,,,
+Bottle gourd,vegetable,vegan,gourd|white-flowered|calabash|raw,,,
+Broccoli,vegetable,vegan,broccoli|raw,,,
+Brussels sprouts,vegetable,vegan,brussels sprouts|raw,,,
+Butternut squash,vegetable,vegan,squash|winter|butternut|raw,,,
+Cabbage,vegetable,vegan,cabbage|raw,,,
+Carrot,vegetable,vegan,carrots|raw,,60,
+Cassava,vegetable,vegan,cassava|raw,,,
+Cauliflower,vegetable,vegan,cauliflower|raw,,,
+Celery,vegetable,vegan,celery|raw,,40,
 Cucumber,vegetable,vegan,cucumber|with peel|raw,,200,
 Eggplant,vegetable,vegan,eggplant|raw,,250,
-Okra,vegetable,vegan,okra|raw,,,
-Pumpkin,vegetable,vegan,pumpkin|raw,,,
-Sweet potato,vegetable,vegan,sweet potato|raw|unprepared,,130,
-Mushroom,vegetable,vegan,mushrooms|white|raw,,20,
-Zucchini,vegetable,vegan,squash|summer|zucchini|includes skin|raw,,200,
-Broccoli,vegetable,vegan,broccoli|raw,,,
-Lettuce,vegetable,vegan,lettuce|iceberg|includes crisphead types|raw,,,
-Sweet corn,vegetable,vegan,corn|sweet|yellow|raw,,,
-Green chilli,vegetable,vegan,peppers|hot chili|green|raw,,5,
-Coriander leaves,herb,vegan,coriander|cilantro|leaves|raw,,,
-Mint leaves,herb,vegan,peppermint|fresh,,,
-Curry leaves,herb,vegan,coriander|cilantro|leaves|raw,Curry leaf has no USDA entry. Fresh cilantro leaf stands in as a fresh-herb proxy. Used in pinches so its contribution is small.,,
+Fennel bulb,vegetable,vegan,fennel|bulb|raw,,,
 Garlic,vegetable,vegan,garlic|raw,,3,
 Ginger,vegetable,vegan,ginger root|raw,,,
-Spring onion,vegetable,vegan,onions|spring or scallions|includes tops and bulb|raw,,15,
-Beetroot,vegetable,vegan,beets|raw,,80,
+Green beans,vegetable,vegan,beans|snap|green|raw,,,
+Green chilli,vegetable,vegan,peppers|hot chili|green|raw,,5,
+Green olives,vegetable,vegan,olives|pickled|canned or bottled|green,,4,
+Green peas,vegetable,vegan,peas|green|frozen|unprepared,,,0.7
+Jalapeno,vegetable,vegan,peppers|jalapeno|raw,,14,
+Kale,vegetable,vegan,kale|raw,,,
+Leek,vegetable,vegan,leeks|(bulb and lower leaf-portion)|raw,,,
+Lettuce,vegetable,vegan,lettuce|iceberg|includes crisphead types|raw,,,
+Mushroom,vegetable,vegan,mushrooms|white|raw,,20,
+Mustard greens,vegetable,vegan,mustard greens|raw,,,
+Okra,vegetable,vegan,okra|raw,,,
+Onion,vegetable,vegan,onions|raw,,110,
+Plantain,vegetable,vegan,plantains|yellow|raw,,180,
+Potato,vegetable,vegan,potatoes|flesh and skin|raw,,170,
+Pumpkin,vegetable,vegan,pumpkin|raw,,,
 Radish,vegetable,vegan,radishes|raw,,10,
-Bottle gourd,vegetable,vegan,gourd|white-flowered|calabash|raw,,,
-Banana,fruit,vegan,bananas|raw,,120,
+Red cabbage,vegetable,vegan,cabbage|red|raw,,,
+Shallot,vegetable,vegan,shallots|raw,,20,
+Snow peas,vegetable,vegan,peas|edible-podded|raw,,,
+Spinach,vegetable,vegan,spinach|raw,,,
+Spring onion,vegetable,vegan,onions|spring or scallions|includes tops and bulb|raw,,15,
+Sweet corn,vegetable,vegan,corn|sweet|yellow|raw,,,
+Sweet potato,vegetable,vegan,sweet potato|raw|unprepared,,130,
+Taro,vegetable,vegan,taro|raw,,,
+Tomato,vegetable,vegan,tomatoes|red|ripe|raw|year round average,,120,
+Turnip,vegetable,vegan,turnips|raw,,120,
+Yam,vegetable,vegan,yam|raw,,,
+Zucchini,vegetable,vegan,squash|summer|zucchini|includes skin|raw,,200,
+Almond butter,nut,vegan,nuts|almond butter|plain|without salt added,,,
+Almonds,nut,vegan,nuts|almonds,,,0.6
+Brazil nuts,nut,vegan,nuts|brazilnuts|dried|unblanched,,,
+Cashews,nut,vegan,nuts|cashew nuts|raw,,,0.6
+Chia seeds,nut,vegan,seeds|chia seeds|dried,,,0.6
+Coconut milk,nut,vegan,nuts|coconut milk|raw|(liquid expressed from grated meat and water),,,0.98
+Desiccated coconut,nut,vegan,nuts|coconut meat|dried|desiccated|not sweetened,,,0.35
+Flax seeds,nut,vegan,seeds|flaxseed,,,0.6
+Hazelnuts,nut,vegan,nuts|hazelnuts or filberts,,,
+Peanut butter,nut,vegan,peanut butter|smooth style|without salt,,,1.05
+Peanuts,nut,vegan,peanuts|all types|raw,,,0.6
+Pecans,nut,vegan,nuts|pecans,,,
+Pistachios,nut,vegan,nuts|pistachio nuts|raw,,,
+Poppy seeds,nut,vegan,spices|poppy seed,,,
+Pumpkin seeds,nut,vegan,seeds|pumpkin and squash seed kernels|dried,,,
+Sesame seeds,nut,vegan,seeds|sesame seeds|whole|dried,,,0.6
+Sunflower seeds,nut,vegan,seeds|sunflower seed kernels|dried,,,0.6
+Tahini,nut,vegan,seeds|sesame butter|tahini|from roasted and toasted kernels,,,
+Walnuts,nut,vegan,nuts|walnuts|english,,,0.5
+Basil,herb,vegan,basil|fresh,,,
+Chives,herb,vegan,chives|raw,,,
+Coriander leaves,herb,vegan,coriander|cilantro|leaves|raw,,,
+Curry leaves,herb,vegan,coriander|cilantro|leaves|raw,Curry leaf has no USDA entry. Fresh cilantro leaf stands in as a fresh-herb proxy. Used in pinches so its contribution is small.,,
+Dill,herb,vegan,dill weed|fresh,,,
+Mint leaves,herb,vegan,peppermint|fresh,,,
+Parsley,herb,vegan,parsley|fresh,,,
+Rosemary,herb,vegan,rosemary|fresh,,,
+Thyme,herb,vegan,thyme|fresh,,,
 Apple,fruit,vegan,apples|raw|with skin,,180,
-Lemon,fruit,vegan,lemons|raw|without peel,,60,
-Orange,fruit,vegan,oranges|raw|all commercial varieties,,130,
-Mango,fruit,vegan,mangos|raw,,200,
-Strawberry,fruit,vegan,strawberries|raw,,12,
+Apricots (dried),fruit,vegan,apricots|dried|sulfured|uncooked,,,
+Avocado,fruit,vegan,avocados|raw|all commercial varieties,,150,
+Banana,fruit,vegan,bananas|raw,,120,
+Blueberries,fruit,vegan,blueberries|raw,,,
+Cherries,fruit,vegan,cherries|sweet|raw,,8,
+Coconut (fresh),fruit,vegan,nuts|coconut meat|raw,,,
 Dates,fruit,vegan,dates|medjool,,24,
+Figs (dried),fruit,vegan,figs|dried|uncooked,,8,
+Grapes,fruit,vegan,grapes|red or green|(european type|such as thompson seedless)|raw,,5,
+Guava,fruit,vegan,guavas|common|raw,,55,
+Jackfruit,fruit,vegan,jackfruit|raw,,,
+Kiwi,fruit,vegan,kiwifruit|green|raw,,75,
+Lemon,fruit,vegan,lemons|raw|without peel,,60,
+Lime,fruit,vegan,limes|raw,,67,
+Mango,fruit,vegan,mangos|raw,,200,
+Orange,fruit,vegan,oranges|raw|all commercial varieties,,130,
+Papaya,fruit,vegan,papayas|raw,,,
+Peach,fruit,vegan,peaches|raw,,150,
+Pear,fruit,vegan,pears|raw,,180,
+Pineapple,fruit,vegan,pineapple|raw|all varieties,,,
+Plum,fruit,vegan,plums|raw,,65,
+Pomegranate,fruit,vegan,pomegranates|raw,,,
 Raisins,fruit,vegan,raisins|golden|seedless,,,0.6
-Milk,dairy,veg,milk|whole|3.25% milkfat|without added vitamin a and vitamin d,,,1.03
-Yogurt,dairy,veg,yogurt|plain|whole milk,,,1.03
-Paneer,dairy,veg,cheese|ricotta|whole milk,Paneer has no USDA entry. Whole-milk ricotta is the closest fresh unripened whole-milk cheese.,,
-Cheddar cheese,dairy,veg,cheese|cheddar,,,
+Raspberries,fruit,vegan,raspberries|raw,,,
+Strawberry,fruit,vegan,strawberries|raw,,12,
+Watermelon,fruit,vegan,watermelon|raw,,,
 Butter,dairy,veg,butter|without salt,,,0.91
-Ghee,dairy,veg,butter oil|anhydrous,,,0.9
+Buttermilk,dairy,veg,milk|buttermilk|fluid|cultured|lowfat,,,1.03
+Cheddar cheese,dairy,veg,cheese|cheddar,,,
+Condensed milk,dairy,veg,milk|canned|condensed|sweetened,,,1.28
+Cottage cheese,dairy,veg,cheese|cottage|lowfat|2% milkfat,,,
 Cream,dairy,veg,cream|fluid|heavy whipping,,,1.0
+Cream cheese,dairy,veg,cheese|cream,,,
+Feta cheese,dairy,veg,cheese|feta,,,
+Ghee,dairy,veg,butter oil|anhydrous,,,0.9
+Greek yogurt,dairy,veg,yogurt|greek|plain|nonfat,,,1.03
+Milk,dairy,veg,milk|whole|3.25% milkfat|without added vitamin a and vitamin d,,,1.03
+Milk powder,dairy,veg,milk|dry|whole|with added vitamin d,,,0.45
 Mozzarella cheese,dairy,veg,cheese|mozzarella|whole milk,,,
-Egg,protein,egg,egg|whole|raw|fresh,,50,
+Paneer,dairy,veg,cheese|ricotta|whole milk,Paneer has no USDA entry. Whole-milk ricotta is the closest fresh unripened whole-milk cheese.,,
+Parmesan cheese,dairy,veg,cheese|parmesan|grated,,,
+Skim milk,dairy,veg,milk|nonfat|fluid|with added vitamin a and vitamin d,,,1.03
+Sour cream,dairy,veg,cream|sour|cultured,,,1.0
+Yogurt,dairy,veg,yogurt|plain|whole milk,,,1.03
+Beef mince,protein,non_veg,beef|ground|85% lean meat|15% fat|raw,,,
 Chicken breast,protein,non_veg,chicken|broilers or fryers|breast|meat only|raw,,,
+Chicken thigh,protein,non_veg,chicken|broilers or fryers|thigh|meat only|raw,,,
+Cod,protein,non_veg,fish|cod|atlantic|raw,,,
+Egg,protein,egg,egg|whole|raw|fresh,,50,
+Egg white,protein,egg,egg|white|raw|fresh,,33,
 Fish fillet,protein,non_veg,fish|tilapia|raw,,,
 Lamb,protein,non_veg,lamb|leg|shank half|separable lean only|choice|raw,,,
+Pork loin,protein,non_veg,pork|fresh|loin|whole|separable lean only|raw,,,
 Prawns,protein,non_veg,crustaceans|shrimp|raw,,,
-Tofu,protein,vegan,tofu|raw|firm|prepared with calcium sulfate,,,
+Salmon,protein,non_veg,fish|salmon|atlantic|farmed|raw,,,
+Sardines,protein,non_veg,fish|sardine|atlantic|canned in oil|drained solids with bone,,,
+Seitan,protein,vegan,vital wheat gluten,,,
 Soya chunks,protein,vegan,soy protein concentrate|produced by alcohol extraction,Soya chunks (textured soy protein) have no USDA entry. Soy protein concentrate is the closest defatted soy product.,,
-Almonds,nut,vegan,nuts|almonds,,,0.6
-Cashews,nut,vegan,nuts|cashew nuts|raw,,,0.6
-Walnuts,nut,vegan,nuts|walnuts|english,,,0.5
-Peanut butter,nut,vegan,peanut butter|smooth style|without salt,,,1.05
-Sesame seeds,nut,vegan,seeds|sesame seeds|whole|dried,,,0.6
-Flax seeds,nut,vegan,seeds|flaxseed,,,0.6
-Chia seeds,nut,vegan,seeds|chia seeds|dried,,,0.6
-Sunflower seeds,nut,vegan,seeds|sunflower seed kernels|dried,,,0.6
-Desiccated coconut,nut,vegan,nuts|coconut meat|dried|desiccated|not sweetened,,,0.35
-Sunflower oil,fat,vegan,oil|sunflower|linoleic|approx. 65%,,,0.92
-Olive oil,fat,vegan,oil|olive|salad or cooking,,,0.92
+Tempeh,protein,vegan,tempeh,,,
+Tilapia,protein,non_veg,fish|tilapia|raw,,,
+Tofu,protein,vegan,tofu|raw|firm|prepared with calcium sulfate,,,
+Tuna,protein,non_veg,fish|tuna|fresh|yellowfin|raw,,,
+Turkey breast,protein,non_veg,turkey|breast|meat only|raw,,,
+Canola oil,fat,vegan,oil|canola,,,0.92
 Coconut oil,fat,vegan,oil|coconut,,,0.92
 Mustard oil,fat,vegan,oil|mustard,,,0.92
-Salt,spice,vegan,salt|table,,,1.2
-Black pepper,spice,vegan,spices|pepper|black,,,0.45
-Turmeric,spice,vegan,spices|turmeric|ground,,,0.55
-Cumin seeds,spice,vegan,spices|cumin seed,,,0.45
-Coriander powder,spice,vegan,spices|coriander seed,,,0.4
-Red chilli powder,spice,vegan,spices|pepper|red or cayenne,,,0.45
-Garam masala,spice,vegan,spices|curry powder,Garam masala has no USDA entry. Curry powder is the closest ground mixed-spice blend.,,0.45
-Mustard seeds,spice,vegan,spices|mustard seed|ground,,,0.5
-Bay leaf,spice,vegan,spices|bay leaf,,,0.1
-Cinnamon,spice,vegan,spices|cinnamon|ground,,,0.5
-Cardamom,spice,vegan,spices|cardamom,,,0.4
+Olive oil,fat,vegan,oil|olive|salad or cooking,,,0.92
+Peanut oil,fat,vegan,oil|peanut|salad or cooking,,,0.92
+Sesame oil,fat,vegan,oil|sesame|salad or cooking,,,0.92
+Sunflower oil,fat,vegan,oil|sunflower|linoleic|approx. 65%,,,0.92
 Asafoetida,spice,vegan,wheat flour|white|all-purpose|enriched|bleached,"Compounded asafoetida sold for cooking is mostly wheat flour carrying a small share of resin, so all-purpose flour stands in. Used in pinches.",,0.5
+Basil (dried),spice,vegan,spices|basil|dried,,,
+Bay leaf,spice,vegan,spices|bay leaf,,,0.1
+Black pepper,spice,vegan,spices|pepper|black,,,0.45
+Cardamom,spice,vegan,spices|cardamom,,,0.4
+Carom seeds,spice,vegan,spices|thyme|dried,Ajwain has no USDA entry. Dried thyme is the closest thymol-dominant dried spice and is the documented stand-in.,,
+Cayenne pepper,spice,vegan,spices|pepper|red or cayenne,,,
+Chilli flakes,spice,vegan,spices|pepper|red or cayenne,"Crushed red pepper flakes and cayenne are the same dried red chilli, differing only in grind, so the cayenne row is used.",,
+Cinnamon,spice,vegan,spices|cinnamon|ground,,,0.5
+Cloves,spice,vegan,spices|cloves|ground,,,
+Coriander powder,spice,vegan,spices|coriander seed,,,0.4
+Cumin seeds,spice,vegan,spices|cumin seed,,,0.45
+Curry powder,spice,vegan,spices|curry powder,,,
+Fennel seeds,spice,vegan,spices|fennel seed,,,
 Fenugreek seeds,spice,vegan,spices|fenugreek seed,,,0.5
-Sugar,condiment,vegan,sugars|granulated,,,0.85
-Jaggery,condiment,vegan,sugars|brown,,,0.9
+Garam masala,spice,vegan,spices|curry powder,Garam masala has no USDA entry. Curry powder is the closest ground mixed-spice blend.,,0.45
+Garlic powder,spice,vegan,spices|garlic powder,,,
+Ginger powder,spice,vegan,spices|ginger|ground,,,
+Mustard seeds,spice,vegan,spices|mustard seed|ground,,,0.5
+Nutmeg,spice,vegan,spices|nutmeg|ground,,,
+Onion powder,spice,vegan,spices|onion powder,,,
+Oregano (dried),spice,vegan,spices|oregano|dried,,,
+Paprika,spice,vegan,spices|paprika,,,
+Red chilli powder,spice,vegan,spices|pepper|red or cayenne,,,0.45
+Rosemary (dried),spice,vegan,spices|rosemary|dried,,,
+Saffron,spice,vegan,spices|saffron,,,
+Sage (dried),spice,vegan,spices|sage|ground,,,
+Salt,spice,vegan,salt|table,,,1.2
+Star anise,spice,vegan,spices|anise seed,Whole star anise has no USDA entry. Anise seed is the closest aniseed-flavoured spice row.,,
+Thyme (dried),spice,vegan,spices|thyme|dried,,,
+Turmeric,spice,vegan,spices|turmeric|ground,,,0.55
+White pepper,spice,vegan,spices|pepper|white,,,
+Active dry yeast,condiment,vegan,leavening agents|yeast|baker's|active dry,,,0.6
+Apple cider vinegar,condiment,vegan,vinegar|cider,,,1.01
+Baking powder,condiment,vegan,leavening agents|baking powder|double-acting|sodium aluminum sulfate,,,0.9
+Baking soda,condiment,vegan,leavening agents|baking soda,,,1.0
+Brown sugar,condiment,vegan,sugars|brown,,,0.85
+Cocoa powder,condiment,vegan,cocoa|dry powder|unsweetened,,,0.45
+Dark chocolate,condiment,veg,chocolate|dark|70-85% cacao solids,,,
 Honey,condiment,veg,honey,,,1.42
-Vinegar,condiment,vegan,vinegar|distilled,,,1.0
-Soy sauce,condiment,vegan,soy sauce made from soy and wheat|shoyu,,,1.2
-Tomato ketchup,condiment,vegan,catsup,,,1.14
+Hot sauce,condiment,vegan,sauce|ready-to-serve|pepper|tabasco,,,1.0
+Hummus,condiment,vegan,hummus|commercial,,,
+Jaggery,condiment,vegan,sugars|brown,,,0.9
+Maple syrup,condiment,vegan,syrups|maple,,,1.32
 Mayonnaise,condiment,egg,salad dressing|mayonnaise|regular,,,0.94
+Molasses,condiment,vegan,molasses,,,1.4
+Mustard paste,condiment,vegan,mustard|prepared|yellow,,,1.05
+Salsa,condiment,vegan,sauce|salsa|ready-to-serve,,,1.0
+Soy sauce,condiment,vegan,soy sauce made from soy and wheat|shoyu,,,1.2
+Sugar,condiment,vegan,sugars|granulated,,,0.85
 Tamarind,condiment,vegan,tamarinds|raw,,,
+Tomato ketchup,condiment,vegan,catsup,,,1.14
+Vanilla extract,condiment,vegan,vanilla extract,,,0.88
+Vinegar,condiment,vegan,vinegar|distilled,,,1.0

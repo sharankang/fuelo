@@ -30,6 +30,10 @@ class Ingredient(Base):
     # Identifier of the source row in USDA FoodData Central or IFCT, kept so every
     # nutrition number stays traceable to its source (NFR-1).
     food_composition_ref: Mapped[str | None] = mapped_column(String(80))
+    # Set only when this ingredient has no USDA row of its own and borrows the
+    # numbers from a named stand-in food. Null is the normal case. Kept on the
+    # row so a borrowed figure is traceable from the database alone (NFR-1).
+    proxy_note: Mapped[str | None] = mapped_column(Text)
     # Conversions used by services/units.py. Null means that unit is not usable
     # for this ingredient.
     grams_per_piece: Mapped[float | None] = mapped_column(Float)
