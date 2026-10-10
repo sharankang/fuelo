@@ -450,3 +450,81 @@ def test_a11_empty_period_is_not_an_error(client, auth):
 
 def test_health_route(client):
     assert client.get("/").json() == {"status": "ok"}
+
+
+def test_a15_ingredient_catalog_carries_a_dietary_category(client):
+    """A15: the pantry needs to know which ingredients a diet rules out.
+
+    Recipes already had a dietary category, so the recommender could keep lamb
+    curry away from a vegetarian. Ingredients did not, so the same user was
+    still offered lamb to tick.
+    """
+    items = {i["name"]: i["dietary_category"] for i in client.get("/catalog/ingredients").json()}
+    assert items["Chicken breast"] == "non_veg"
+    assert items["Fish fillet"] == "non_veg"
+    assert items["Prawns"] == "non_veg"
+    assert items["Lamb"] == "non_veg"
+    assert items["Egg"] == "egg"
+    # Mayonnaise is made with egg, so a vegan cannot eat it and the catalog has
+    # to say so even though it sits under condiments.
+    assert items["Mayonnaise"] == "egg"
+    assert items["Milk"] == "veg"
+    assert items["Paneer"] == "veg"
+    assert items["Ghee"] == "veg"
+    # Honey is an animal product. Vegetarian yes, vegan no.
+    assert items["Honey"] == "veg"
+    # Plant proteins are not meat, whatever their catalog category says.
+    assert items["Tofu"] == "vegan"
+    assert items["Soya chunks"] == "vegan"
+    assert items["Lentils" if "Lentils" in items else "Red lentils"] == "vegan"
+
+
+def test_a15_every_ingredient_has_a_dietary_category(client):
+    """No ingredient may be silently uncategorised, or it would leak through."""
+    items = client.get("/catalog/ingredients").json()
+    valid = {"vegan", "veg", "egg", "non_veg"}
+    assert items
+    assert all(i["dietary_category"] in valid for i in items)
+
+
+def test_a15_recommender_filters_dishes_by_dietary_preference(client, auth, catalog):
+    """A15: confirms the half of this that was already built still holds.
+
+    A vegetarian must never be recommended a dish categorised egg or non_veg,
+    whatever their pantry says.
+    """
+    headers, _ = auth
+    ingredients, equipment = catalog
+    client.put("/me/profile", json={
+        "age": 30, "sex": "female", "height_cm": 165, "weight_kg": 60,
+        "activity_level": "moderate", "goal": "maintain",
+        "dietary_preference": "veg",
+    }, headers=headers)
+    # Tick everything, so nothing is filtered out for being unavailable and the
+    # only filter left under test is the dietary one.
+    for ingredient_id in ingredients.values():
+        client.put(f"/me/pantry/ingredient/{ingredient_id}", json={"state": "tick"}, headers=headers)
+    for equipment_id in equipment.values():
+        client.put(f"/me/pantry/equipment/{equipment_id}", json={"state": "tick"}, headers=headers)
+
+    body = client.post("/recommendations", json={"limit": 50}, headers=headers).json()
+    assert body["dishes"], "a fully stocked vegetarian pantry should still match dishes"
+    assert all(r["dietary_category"] in {"vegan", "veg"} for r in body["dishes"])
+
+
+def test_a15_vegan_preference_is_stricter_than_vegetarian(client, auth, catalog):
+    """Vegan admits only vegan dishes, not vegetarian ones."""
+    headers, _ = auth
+    ingredients, equipment = catalog
+    client.put("/me/profile", json={
+        "age": 30, "sex": "female", "height_cm": 165, "weight_kg": 60,
+        "activity_level": "moderate", "goal": "maintain",
+        "dietary_preference": "vegan",
+    }, headers=headers)
+    for ingredient_id in ingredients.values():
+        client.put(f"/me/pantry/ingredient/{ingredient_id}", json={"state": "tick"}, headers=headers)
+    for equipment_id in equipment.values():
+        client.put(f"/me/pantry/equipment/{equipment_id}", json={"state": "tick"}, headers=headers)
+
+    body = client.post("/recommendations", json={"limit": 50}, headers=headers).json()
+    assert all(r["dietary_category"] == "vegan" for r in body["dishes"])

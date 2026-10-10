@@ -62,6 +62,7 @@ def seed_ingredients(db: Session) -> dict[str, Ingredient]:
             db.add(ingredient)
             existing[row["name"]] = ingredient
         ingredient.category = row["category"]
+        ingredient.dietary_category = DietaryCategory(row["dietary_category"])
         ingredient.food_composition_ref = row["food_composition_ref"]
         ingredient.grams_per_piece = _optional_float(row["grams_per_piece"])
         ingredient.density_g_per_ml = _optional_float(row["density_g_per_ml"])

@@ -77,6 +77,50 @@ class _Legend extends StatelessWidget {
   }
 }
 
+/// Says why some ingredients cannot be ticked.
+///
+/// Hiding them outright was the other option, and it is worse: an ingredient
+/// that silently vanishes reads as a missing catalog rather than as a setting
+/// the user chose and can change. Showing them struck through with a count and
+/// a route to Settings keeps the cause visible.
+class _DietNote extends StatelessWidget {
+  const _DietNote({required this.preference, required this.count});
+
+  final String preference;
+  final int count;
+
+  static String _label(String value) => switch (value) {
+        'vegan' => 'vegan',
+        'veg' => 'vegetarian',
+        'egg' => 'eggetarian',
+        _ => value,
+      };
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
+      color: theme.colorScheme.secondaryContainer,
+      child: Row(
+        children: [
+          Icon(Icons.eco_outlined, size: 18, color: theme.colorScheme.onSecondaryContainer),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Text(
+              '$count ingredients are greyed out because your diet is set to '
+              '${_label(preference)}. Change it in Settings to see them.',
+              style: theme.textTheme.bodySmall
+                  ?.copyWith(color: theme.colorScheme.onSecondaryContainer),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
 /// One row with the three-state control. Tapping tick or cross again clears it.
 class _PantryRow extends StatelessWidget {
   const _PantryRow({
@@ -84,6 +128,7 @@ class _PantryRow extends StatelessWidget {
     required this.state,
     required this.onChanged,
     this.subtitle,
+    this.excludedByDiet = false,
   });
 
   final String name;
@@ -91,11 +136,39 @@ class _PantryRow extends StatelessWidget {
   final PantryState state;
   final ValueChanged<PantryState> onChanged;
 
+  /// Ruled out by the user's dietary preference rather than by the user.
+  ///
+  /// Deliberately not stored as a cross. A cross is the user's own decision and
+  /// only they remove it, so writing one here would outlive the preference that
+  /// caused it: switch back to non-vegetarian and chicken would still be
+  /// silently excluded, with nothing on screen to explain why. This is derived
+  /// from the profile every time it is drawn, so changing the preference in
+  /// Settings takes effect at once and leaves nothing behind.
+  final bool excludedByDiet;
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final isTicked = state == PantryState.tick;
     final isCrossed = state == PantryState.cross;
+
+    if (excludedByDiet) {
+      return ListTile(
+        dense: true,
+        title: Text(
+          name,
+          style: TextStyle(
+            decoration: TextDecoration.lineThrough,
+            color: theme.colorScheme.outline,
+          ),
+        ),
+        subtitle: Text(
+          'Not in your diet',
+          style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.outline),
+        ),
+        trailing: Icon(Icons.block, size: 20, color: theme.colorScheme.outline),
+      );
+    }
 
     return ListTile(
       dense: true,
@@ -211,6 +284,10 @@ class _IngredientsTabState extends ConsumerState<_IngredientsTab> {
   Widget build(BuildContext context) {
     final catalog = ref.watch(ingredientCatalogProvider);
     final pantry = ref.watch(pantryProvider);
+    // Watched, not read, so changing the preference in Settings redraws this
+    // list rather than leaving a stale one behind.
+    final preference =
+        ref.watch(profileProvider).value?.profile?.dietaryPreference;
 
     return catalog.when(
       loading: () => const LoadingView(),
@@ -244,10 +321,13 @@ class _IngredientsTabState extends ConsumerState<_IngredientsTab> {
             : items
                 .where((item) => item.name.toLowerCase().contains(query))
                 .toList();
+        final excludedCount =
+            items.where((item) => !dietAllows(preference, item.dietaryCategory)).length;
 
         return Column(
           children: [
             const _Legend(),
+            if (excludedCount > 0) _DietNote(preference: preference!, count: excludedCount),
             _SearchField(
               controller: _search,
               onChanged: (value) => setState(() => _query = value),
@@ -256,14 +336,15 @@ class _IngredientsTabState extends ConsumerState<_IngredientsTab> {
               child: RefreshIndicator(
                 onRefresh: () async {
                   ref.invalidate(ingredientCatalogProvider);
+                  ref.invalidate(profileProvider);
                   await ref.read(pantryProvider.notifier).reload();
                 },
                 // While searching the results are a flat list. Keeping the
                 // categories would hide every match behind a collapsed tile,
                 // which defeats the point of searching.
                 child: query.isEmpty
-                    ? _buildGrouped(items, current)
-                    : _buildResults(matches, current),
+                    ? _buildGrouped(items, current, preference)
+                    : _buildResults(matches, current, preference),
               ),
             ),
           ],
@@ -272,7 +353,7 @@ class _IngredientsTabState extends ConsumerState<_IngredientsTab> {
     );
   }
 
-  Widget _buildGrouped(List<CatalogItem> items, Pantry current) {
+  Widget _buildGrouped(List<CatalogItem> items, Pantry current, String? preference) {
     final grouped = <String, List<CatalogItem>>{};
     for (final item in items) {
       grouped.putIfAbsent(item.category ?? 'other', () => []).add(item);
@@ -288,14 +369,18 @@ class _IngredientsTabState extends ConsumerState<_IngredientsTab> {
           title: Text(_label(category)),
           subtitle: Text('${grouped[category]!.length} items'),
           children: [
-            for (final item in grouped[category]!) _row(item, current),
+            for (final item in grouped[category]!) _row(item, current, preference),
           ],
         );
       },
     );
   }
 
-  Widget _buildResults(List<CatalogItem> matches, Pantry current) {
+  Widget _buildResults(
+    List<CatalogItem> matches,
+    Pantry current,
+    String? preference,
+  ) {
     if (matches.isEmpty) {
       return ListView(
         physics: const AlwaysScrollableScrollPhysics(),
@@ -327,14 +412,22 @@ class _IngredientsTabState extends ConsumerState<_IngredientsTab> {
         final item = matches[index - 1];
         // The category is worth showing here, since a flat list drops the
         // heading the user would otherwise have read it under.
-        return _row(item, current, subtitle: _label(item.category ?? 'other'));
+        return _row(item, current, preference,
+            subtitle: _label(item.category ?? 'other'));
       },
     );
   }
 
-  Widget _row(CatalogItem item, Pantry current, {String? subtitle}) => _PantryRow(
+  Widget _row(
+    CatalogItem item,
+    Pantry current,
+    String? preference, {
+    String? subtitle,
+  }) =>
+      _PantryRow(
         name: item.name,
         subtitle: subtitle,
+        excludedByDiet: !dietAllows(preference, item.dietaryCategory),
         state: current.ingredientState(item.id),
         onChanged: (next) => _write(
           context,

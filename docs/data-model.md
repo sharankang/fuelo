@@ -88,3 +88,45 @@ The wire vocabulary has three values (`tick`, `cross`, `unset`) but the database
 enum has two. `unset` means no row exists, so setting an item to `unset` deletes
 its row. This keeps "has the user expressed an opinion about this item" a single
 question about row existence rather than a value check.
+
+## Dietary preference reaches ingredients, not just dishes
+
+Recipes carried a `dietary_category` from the start, and the recommender used it
+to keep a lamb curry away from a vegetarian. Ingredients did not, so the same
+user was still shown lamb, chicken, fish and prawns to tick in the pantry. The
+dishes were filtered, the shopping list was not.
+
+`ingredients.dietary_category` closes that, using the same four-value vocabulary
+and the same rule: a preference admits its own category and every stricter one.
+
+| Category | Count | Examples |
+|---|---|---|
+| vegan | 92 | vegetables, grains, pulses, nuts, spices, tofu, soya chunks |
+| veg | 9 | milk, yogurt, paneer, butter, ghee, cream, cheeses, honey |
+| egg | 2 | egg, mayonnaise |
+| non_veg | 4 | chicken breast, fish fillet, lamb, prawns |
+
+Two of these are worth stating because they are easy to get wrong. Honey is an
+animal product, so vegetarian but not vegan. Mayonnaise is made with egg, so a
+vegan cannot eat it even though it sits under condiments. Tofu and soya chunks
+are the mirror image: they live in the protein category and are entirely vegan.
+
+The data is authored, in `data/ingredients.csv`, and flows into the generated
+`nutrition_composition.csv` through `data/scripts/resolve_usda.py`. Whether milk
+is vegan is a fact about the food, not something to infer at runtime.
+
+### Why an excluded ingredient is not stored as a cross
+
+The app draws these struck through and untickable, but it does **not** write a
+`cross` row for them. A cross is the user's own decision and only the user
+removes it (above), so a cross written on their behalf would outlive the
+preference that caused it: switch back from vegetarian to eating everything, and
+chicken would still be excluded with nothing on screen explaining why.
+
+The exclusion is derived from the profile every time the list is drawn. Changing
+the preference in Settings takes effect immediately and leaves nothing behind.
+
+Ticks on now-excluded ingredients are left alone for the same reason. They are
+harmless, because no dish a vegetarian can be recommended contains chicken, so
+a stale chicken tick can never affect a match ratio. If the user switches back,
+their pantry is as they left it.

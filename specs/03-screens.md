@@ -37,6 +37,7 @@ Bottom navigation with five tabs: Home, Pantry, Recommend, Meals, Stats. Scan is
 - Calls: `GET /catalog/ingredients`, `GET /catalog/equipment`, `GET /me/pantry`, `PUT /me/pantry/ingredient/{id}`, `PUT /me/pantry/equipment/{id}`.
 - Copy: explain that a cross means "exclude (allergy or not available)" and persists; a tick means "have it now". [FR-5, FR-6, FR-7]
 - A search box above the ingredient list filters it as the user types, client side over the already loaded catalog. While a search is active the results are a flat list with each item's category beneath its name, because the categories are collapsed by default and would otherwise hide every match. Empty state names the query and says the ingredient list is fixed. Equipment has no search: the list is short enough to read at a glance.
+- Ingredients outside the user's dietary preference are drawn struck through, labelled "Not in your diet" and have no tick or cross controls, with a banner above saying how many and where to change the setting. They are not written as crosses: the exclusion is derived from the profile, so changing the preference in Settings updates the list at once and leaves no stored state behind.
 
 ## S4 - Recommendations
 - List of ranked dishes (name, dietary tag, match ratio, per-serving calories). A gap-filler banner at top when present ("Buy X to unlock N more dishes").

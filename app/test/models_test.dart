@@ -254,4 +254,43 @@ void main() {
       expect(detail.summary.perServing.calories, 238);
     });
   });
+
+  group('dietAllows', () {
+    // The same rule the recommender applies to dishes: a preference admits its
+    // own category and every stricter one. If these two ever disagree, the
+    // pantry starts offering ingredients that no recommendable dish can use.
+    test('a vegan can eat only vegan ingredients', () {
+      expect(dietAllows('vegan', 'vegan'), isTrue);
+      expect(dietAllows('vegan', 'veg'), isFalse);
+      expect(dietAllows('vegan', 'egg'), isFalse);
+      expect(dietAllows('vegan', 'non_veg'), isFalse);
+    });
+
+    test('a vegetarian can eat vegan and vegetarian, nothing further', () {
+      expect(dietAllows('veg', 'vegan'), isTrue);
+      expect(dietAllows('veg', 'veg'), isTrue);
+      expect(dietAllows('veg', 'egg'), isFalse);
+      expect(dietAllows('veg', 'non_veg'), isFalse);
+    });
+
+    test('eggetarian adds egg but still not meat', () {
+      expect(dietAllows('egg', 'egg'), isTrue);
+      expect(dietAllows('egg', 'non_veg'), isFalse);
+    });
+
+    test('non_veg admits everything', () {
+      for (final category in ['vegan', 'veg', 'egg', 'non_veg']) {
+        expect(dietAllows('non_veg', category), isTrue);
+      }
+    });
+
+    // Failing open matters here. A user who has not set a preference, or an
+    // ingredient the backend has not categorised, must still be usable rather
+    // than silently disappearing from the pantry.
+    test('an unset preference or an uncategorised ingredient allows it', () {
+      expect(dietAllows(null, 'non_veg'), isTrue);
+      expect(dietAllows('vegan', null), isTrue);
+      expect(dietAllows('something_new', 'non_veg'), isTrue);
+    });
+  });
 }

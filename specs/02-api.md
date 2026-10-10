@@ -32,6 +32,7 @@ Recommendation{ dishes:[RecipeSummary], gap_filler:{ingredient_id:int, ingredien
 
 ## Catalogs
 - `GET /catalog/ingredients` -> 200 `[{id,name,category}]`. [FR-5]
+  - Each item carries `dietary_category` (vegan, veg, egg, non_veg): the strictest diet that can eat it. The pantry uses it to stop offering a vegetarian an ingredient they will never tick. Same vocabulary and same admits-stricter rule as recipe categories.
 - `GET /catalog/equipment` -> 200 `[{id,name}]`. [FR-5]
 
 ## Pantry

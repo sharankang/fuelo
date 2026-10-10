@@ -27,6 +27,7 @@ OUT = pathlib.Path("data/nutrition_composition.csv")
 FIELDS = [
     "name",
     "category",
+    "dietary_category",
     "food_composition_ref",
     "usda_description",
     "calories",
@@ -70,6 +71,7 @@ def main() -> int:
             {
                 "name": row["name"],
                 "category": row["category"],
+                "dietary_category": row["dietary_category"],
                 "food_composition_ref": f"USDA:{fdc_id}",
                 "usda_description": data["description"],
                 "calories": round(data["calories"], 2),

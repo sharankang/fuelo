@@ -108,17 +108,46 @@ class ProfileEnvelope {
 }
 
 class CatalogItem {
-  const CatalogItem({required this.id, required this.name, this.category});
+  const CatalogItem({
+    required this.id,
+    required this.name,
+    this.category,
+    this.dietaryCategory,
+  });
 
   final int id;
   final String name;
   final String? category;
 
+  /// The strictest diet that can eat this: vegan, veg, egg or non_veg. Null on
+  /// equipment, which has no such thing.
+  final String? dietaryCategory;
+
   factory CatalogItem.fromJson(Map<String, dynamic> json) => CatalogItem(
         id: json['id'] as int,
         name: json['name'] as String,
         category: json['category'] as String?,
+        dietaryCategory: json['dietary_category'] as String?,
       );
+}
+
+/// Whether someone on [preference] can eat something tagged [itemCategory].
+///
+/// The vocabulary runs from most to least restrictive, and a preference admits
+/// its own category and every stricter one, which is the same rule the
+/// recommender applies to dishes (backend services/recommender.py). Keeping the
+/// two in step matters: a pantry that offers an ingredient no recommendable dish
+/// can contain would just be a list of dead ends.
+///
+/// An unknown or absent preference admits everything, so a user who has not
+/// said sees the full catalog.
+bool dietAllows(String? preference, String? itemCategory) {
+  const rank = {'vegan': 0, 'veg': 1, 'egg': 2, 'non_veg': 3};
+  final limit = rank[preference];
+  if (limit == null) return true;
+  final item = rank[itemCategory];
+  if (item == null) return true;
+  return item <= limit;
 }
 
 /// Three states, matching the pantry contract. "unset" means the backend holds

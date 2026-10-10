@@ -15,6 +15,18 @@ class Ingredient(Base):
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
     name: Mapped[str] = mapped_column(String(120), nullable=False, unique=True)
     category: Mapped[str] = mapped_column(String(60), nullable=False)
+    # The strictest diet that can eat this, using the same vocabulary as recipes.
+    # Authored data: whether milk is vegan is a fact about the food, not
+    # something to infer. Lets the pantry stop offering a vegetarian ingredients
+    # they will never tick (FR-4).
+    dietary_category: Mapped[DietaryCategory] = mapped_column(
+        # Same Postgres enum type as recipes.dietary_category, deliberately.
+        # It is the same vocabulary, so a second type would be a second place
+        # for the two to drift apart.
+        SAEnum(DietaryCategory, name="dietary_category", create_type=False),
+        nullable=False,
+        default=DietaryCategory.vegan,
+    )
     # Identifier of the source row in USDA FoodData Central or IFCT, kept so every
     # nutrition number stays traceable to its source (NFR-1).
     food_composition_ref: Mapped[str | None] = mapped_column(String(80))

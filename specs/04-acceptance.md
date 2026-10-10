@@ -60,3 +60,8 @@ verified by file upload, which FR-12 already lists as an equivalent entry point.
 
 ## A14 - The scan result says what the estimate assumed
 - Given a scan resolves to a dish, when the result is shown, then it lists that recipe's ingredients, labelled as the assumed ingredients of the predicted dish rather than as items detected in the photo.
+
+## A15 - Dietary preference applies to ingredients as well as dishes
+- Given the user's preference is vegetarian, when they open the Pantry, then chicken, fish, lamb, prawns, egg and mayonnaise are shown struck through as "Not in your diet" with no tick or cross controls, and a banner says how many are excluded and why.
+- Given the user changes the preference in Settings, when they return to the Pantry, then the list updates immediately without a reload, and nothing is left stored against the excluded items.
+- Given a fully stocked pantry and a vegetarian preference, when recommendations are generated, then every dish returned is categorised vegan or veg. Vegan is stricter still and admits only vegan dishes.

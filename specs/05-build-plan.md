@@ -84,6 +84,8 @@ separate commit.
 - [x] **F4 Assumed ingredients on the scan result.** Fetched via the existing
       `GET /recipes/{id}`, labelled as the recipe's ingredients rather than as
       anything detected in the photo. A14.
-- [ ] **F5 Dietary preference applied to ingredients and dishes.**
+- [x] **F5 Dietary preference applied to ingredients and dishes.** Adds
+      `ingredients.dietary_category` with a migration and backfill. The dish
+      half already worked and now has tests. A15.
 - [ ] **F6 Surface logged meals.** A visible list of the day's entries.
 - [ ] **F7 Daily period in Stats.**
