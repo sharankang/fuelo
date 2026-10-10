@@ -1,6 +1,7 @@
 """Nutrition estimation from ingredients, and recipe detail (FR-11, A7)."""
 
 from fastapi import APIRouter, Depends, HTTPException, status
+from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.db import get_db
@@ -12,6 +13,7 @@ from app.schemas.nutrition import (
     RecipeDetail,
     RecipeEquipmentOut,
     RecipeIngredientOut,
+    RecipeOption,
 )
 from app.services.nutrition import NutritionValue, aggregate, recipe_totals
 from app.services.units import UnitConversionError
@@ -67,6 +69,34 @@ def build_detail(recipe: Recipe, match_ratio: float = 0.0) -> RecipeDetail:
             for link in recipe.equipment
         ],
     )
+
+
+@router.get("/recipes", response_model=list[RecipeOption])
+def list_recipes(db: Session = Depends(get_db)) -> list[RecipeOption]:
+    """Every dish Fuelo knows, for when the user names one themselves.
+
+    The scan screen needs this when the classifier is not confident: the model
+    knows twenty dishes, the database holds every recipe, and a user looking at
+    a wrong guess has to be able to say what the dish actually was. No pantry
+    filtering, because naming a dish you already ate has nothing to do with what
+    you can cook.
+
+    Declared before /recipes/{recipe_id} so the literal path wins the match.
+    """
+    recipes = db.scalars(select(Recipe).order_by(Recipe.name)).all()
+    options = []
+    for recipe in recipes:
+        _, per_serving = recipe_totals(recipe)
+        options.append(
+            RecipeOption(
+                id=recipe.id,
+                key=recipe.key,
+                name=recipe.name,
+                dietary_category=recipe.dietary_category.value,
+                per_serving=to_out(per_serving),
+            )
+        )
+    return options
 
 
 @router.get("/recipes/{recipe_id}", response_model=RecipeDetail)

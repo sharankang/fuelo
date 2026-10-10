@@ -295,6 +295,7 @@ class ClassifyResult {
     required this.recipeId,
     required this.recipeKey,
     required this.confidence,
+    required this.confident,
     required this.perServing,
     required this.estimate,
   });
@@ -306,6 +307,13 @@ class ClassifyResult {
   final int? recipeId;
   final String? recipeKey;
   final double confidence;
+
+  /// Whether the prediction is strong enough to name the dish.
+  ///
+  /// The backend owns the threshold, because it is a property of the model
+  /// rather than of any one screen. False means the photo may not be one of
+  /// the dishes the classifier knows, and the screen has to say so.
+  final bool confident;
   final NutritionValue perServing;
   final bool estimate;
 
@@ -314,8 +322,36 @@ class ClassifyResult {
         recipeId: json['recipe_id'] as int?,
         recipeKey: json['recipe_key'] as String?,
         confidence: (json['confidence'] as num).toDouble(),
+        // Tolerate the field being absent so an older backend still renders,
+        // erring towards unsure rather than towards a false identification.
+        confident: json['confident'] as bool? ?? false,
         perServing: NutritionValue.fromJson(json['per_serving'] as Map<String, dynamic>),
         estimate: json['estimate'] as bool? ?? true,
+      );
+}
+
+/// A dish the user can name themselves when the classifier is unsure.
+class RecipeOption {
+  const RecipeOption({
+    required this.id,
+    required this.key,
+    required this.name,
+    required this.dietaryCategory,
+    required this.perServing,
+  });
+
+  final int id;
+  final String key;
+  final String name;
+  final String dietaryCategory;
+  final NutritionValue perServing;
+
+  factory RecipeOption.fromJson(Map<String, dynamic> json) => RecipeOption(
+        id: json['id'] as int,
+        key: json['key'] as String,
+        name: json['name'] as String,
+        dietaryCategory: json['dietary_category'] as String,
+        perServing: NutritionValue.fromJson(json['per_serving'] as Map<String, dynamic>),
       );
 }
 

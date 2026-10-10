@@ -46,7 +46,10 @@ Recommendation{ dishes:[RecipeSummary], gap_filler:{ingredient_id:int, ingredien
 
 ## Nutrition
 - `POST /nutrition/estimate` body `{ingredients:[{ingredient_id,quantity,unit}], servings:int}` -> 200 `{per_serving:NutritionValue, total:NutritionValue}`. Aggregated from composition data. [FR-11]
-- `POST /classify` multipart `image` (file) -> 200 `{label:string, recipe_id:int|null, recipe_key:string|null, confidence:number, per_serving:NutritionValue, estimate:true}`. [FR-12]
+- `GET /recipes` -> 200 `[{id, key, name, dietary_category, per_serving}]`, sorted by name. Every dish in the database, for naming one by hand when `POST /classify` comes back unsure. Not pantry filtered: a dish already eaten has nothing to do with what the user can cook. [FR-12]
+- `POST /classify` multipart `image` (file) -> 200 `{label:string, recipe_id:int|null, recipe_key:string|null, confidence:number, confident:bool, per_serving:NutritionValue, estimate:true}`. [FR-12]
+  - `confident` is `confidence >= 0.75`. The threshold lives on the server because it is a property of the model, not of any one screen, and it was chosen from the validation set rather than by feel: above it the model is right 98.7% of the time, and it clears the 90th percentile of wrong predictions, which sits at 0.662. See `ml/threshold.py` and the comment on `LOW_CONFIDENCE_THRESHOLD`.
+  - When `confident` is false the client must not present the label as an identification. The model knows twenty dishes, but softmax always sums to one, so a photo of anything else still returns a confident-looking number.
   - `recipe_id` is the recipe the prediction resolved to. The backend already looks the recipe up to compute `per_serving`, so returning its id costs nothing and saves the client from resolving `recipe_key` itself. Without it a client that wants to log the scanned dish has no lookup available, since there is no key-based recipe endpoint.
 
 ## Saved meals

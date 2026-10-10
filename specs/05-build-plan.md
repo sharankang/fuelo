@@ -76,8 +76,11 @@ separate commit.
       Matching results show flat with their category, since keeping the
       collapsed categories would hide every match. No filter on equipment: that
       list is eight items and fits on one screen.
-- [ ] **F3 Honest low-confidence handling.** An explicit unsure state rather than
-      presenting a weak prediction as an identification.
+- [x] **F3 Honest low-confidence handling.** An explicit unsure state rather than
+      presenting a weak prediction as an identification. Threshold raised from
+      0.60 to 0.75, chosen from the validation set in `ml/threshold.py`, and
+      moved to the backend so the policy has one home. Adds `GET /recipes` and a
+      dish picker so the user can name the dish. A13.
 - [ ] **F4 Assumed ingredients on the scan result.** Show what the estimate was
       computed from.
 - [ ] **F5 Dietary preference applied to ingredients and dishes.**

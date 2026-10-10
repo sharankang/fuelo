@@ -168,3 +168,45 @@ classifier service is unreachable, so the photo path degrades instead of failing
 - **The training images are mostly staged food photography.** Real phone photos
   taken in poor kitchen light are harder than this validation set, so 84.91%
   should be read as an upper bound on real use, not a promise.
+
+## The confidence threshold, and why the model needs one
+
+The model has twenty output classes and no twenty-first for "something else".
+Softmax normalises over those twenty whatever the photo is, so an image of a
+dish it has never seen still produces a number that reads like confidence. A
+green salad came back as "Vegetable fried rice" at 0.68 and the app presented
+it as an identification, with calories attached.
+
+Nothing is wrong with the model here. It answered the only question it was
+asked, which was "which of these twenty is it most like". The fix belongs in how
+the answer is presented.
+
+`ml/threshold.py` scores the 941 validation images and reports, for each
+candidate cut-off, how often the predictions above it are right:
+
+| Threshold | Accuracy above it | Share sent to unsure |
+|---|---|---|
+| 0.60 | 96.9% | 28.9% |
+| 0.70 | 98.3% | 38.4% |
+| **0.75** | **98.7%** | **43.0%** |
+| 0.80 | 98.8% | 47.9% |
+| 0.90 | 99.4% | 64.3% |
+
+The wrong predictions cluster low: median confidence 0.367, 90th percentile
+0.662, so a cut-off at 0.75 sits above nearly all of them.
+
+0.75 is where the curve flattens. Going to 0.80 buys a tenth of a percentage
+point and sends another 5% of correct answers to the unsure path; going to 0.90
+makes the feature unsure about two photos in three. Below 0.70 the kept
+predictions start being wrong often enough to mislead.
+
+These numbers come from validation images, which are all dishes the model does
+know. Real photos skew further out of distribution, so the unsure rate in use
+will be higher than 43%. That is the intended direction: being told "I am not
+sure, which was it?" costs the user one tap, and being told the wrong dish costs
+them a wrong number in their log that they will probably never notice.
+
+The threshold lives in `backend/app/routers/classify.py` as
+`LOW_CONFIDENCE_THRESHOLD` and reaches the app as a `confident` boolean on the
+classify response. It is a property of the model rather than of any one screen,
+so the server decides and the app renders what it is told.

@@ -162,6 +162,14 @@ class ApiClient {
   Future<RecipeDetail> recipe(int id) async =>
       RecipeDetail.fromJson(await _get('/recipes/$id') as Map<String, dynamic>);
 
+  /// Every dish in the database, for naming one by hand when the classifier
+  /// is unsure. Not pantry filtered: a dish you already ate has nothing to do
+  /// with what you can cook right now.
+  Future<List<RecipeOption>> recipeOptions() async => (await _get('/recipes') as List)
+      .cast<Map<String, dynamic>>()
+      .map(RecipeOption.fromJson)
+      .toList();
+
   // ------------------------------ classify ------------------------------
 
   /// Upload an image for classification.

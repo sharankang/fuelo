@@ -41,6 +41,31 @@ _LABELS = json.loads(_LABELS_PATH.read_text())["labels"]
 CLASSIFY_TIMEOUT_SECONDS = 8.0
 MAX_IMAGE_BYTES = 10 * 1024 * 1024
 
+# Below this, the prediction is reported as unsure rather than as the dish.
+#
+# The model knows twenty dishes and nothing else, but softmax always sums to
+# one, so a photo of something it has never seen still comes back with a
+# confident-looking number. A salad scored 0.69 and was presented as an
+# identification. The threshold is what stops that.
+#
+# Chosen from the validation set, not picked by feel (ml/threshold.py):
+#
+#   threshold   accuracy of what it keeps   share sent to unsure
+#     0.60              96.9%                      28.9%
+#     0.70              98.3%                      38.4%
+#     0.75              98.7%                      43.0%
+#     0.80              98.8%                      47.9%
+#     0.90              99.4%                      64.3%
+#
+# 0.75 is the knee. Accuracy above it is 98.7%, and it sits clear of the 90th
+# percentile of wrong predictions, which is 0.662, so most mistakes fall below
+# it. Going higher buys almost no accuracy and sends far more honest
+# predictions to the unsure path, which would make the feature feel broken.
+#
+# This lives here rather than in the app so the policy has one home, and the
+# app renders what it is told.
+LOW_CONFIDENCE_THRESHOLD = 0.75
+
 
 class ClassifyOut(BaseModel):
     label: str
@@ -50,6 +75,10 @@ class ClassifyOut(BaseModel):
     recipe_id: int | None
     recipe_key: str | None
     confidence: float
+    # Whether the prediction is strong enough to show as an identification.
+    # False means "this may not be a dish Fuelo knows", and the app says so
+    # instead of naming the dish as if it were sure.
+    confident: bool
     per_serving: NutritionValueOut
     estimate: bool = True
 
@@ -110,6 +139,7 @@ async def classify(
         recipe_id=recipe.id,
         recipe_key=recipe.key,
         confidence=confidence,
+        confident=confidence >= LOW_CONFIDENCE_THRESHOLD,
         per_serving=to_out(per_serving),
         estimate=True,
     )

@@ -23,10 +23,6 @@ class ScanScreen extends ConsumerStatefulWidget {
   ConsumerState<ScanScreen> createState() => _ScanScreenState();
 }
 
-/// Confidence at or below this is worth calling out to the user. The stub always
-/// sits here, which is the honest presentation until a model replaces it.
-const _lowConfidence = 0.6;
-
 class _ScanScreenState extends ConsumerState<ScanScreen> {
   final _picker = ImagePicker();
 
@@ -36,10 +32,26 @@ class _ScanScreenState extends ConsumerState<ScanScreen> {
   Uint8List? _imageBytes;
   String _imageName = 'meal.jpg';
   ClassifyResult? _result;
+
+  /// The dish the user named themselves after an unsure prediction. When set it
+  /// replaces the guess entirely: the user knows what they ate and the model
+  /// does not.
+  RecipeOption? _manual;
   bool _busy = false;
   String? _error;
   bool _permissionDenied = false;
   bool _logging = false;
+
+  /// The dish currently on screen, named by the user if they corrected it.
+  String? get _dishName => _manual?.name ?? _result?.label;
+
+  int? get _dishRecipeId => _manual?.id ?? _result?.recipeId;
+
+  NutritionValue? get _dishPerServing => _manual?.perServing ?? _result?.perServing;
+
+  /// Whether to present this as an identification. A manual pick is certain by
+  /// definition; a prediction is only as good as the backend says it is.
+  bool get _isSure => _manual != null || (_result?.confident ?? false);
 
   Future<void> _pick(ImageSource source) async {
     setState(() {
@@ -74,6 +86,7 @@ class _ScanScreenState extends ConsumerState<ScanScreen> {
       _imageBytes = bytes;
       _imageName = picked!.name.isEmpty ? 'meal.jpg' : picked.name;
       _result = null;
+      _manual = null;
     });
     await _classifyCurrent();
   }
@@ -84,6 +97,7 @@ class _ScanScreenState extends ConsumerState<ScanScreen> {
     setState(() {
       _busy = true;
       _error = null;
+      _manual = null;
     });
     try {
       final result =
@@ -96,16 +110,26 @@ class _ScanScreenState extends ConsumerState<ScanScreen> {
     }
   }
 
+  /// Let the user name the dish when the classifier could not.
+  Future<void> _pickDish() async {
+    final chosen = await showModalBottomSheet<RecipeOption>(
+      context: context,
+      isScrollControlled: true,
+      builder: (_) => const DishPickerSheet(),
+    );
+    if (chosen != null && mounted) setState(() => _manual = chosen);
+  }
+
   Future<void> _log() async {
-    final result = _result;
-    if (result == null) return;
+    final name = _dishName;
+    final recipeId = _dishRecipeId;
+    if (name == null) return;
     final messenger = ScaffoldMessenger.of(context);
 
-    // Logging goes through the recipe the classifier matched, so the logged
-    // numbers are the same grounded figures shown on the recipe screen.
+    // Logging goes through the recipe, so the logged numbers are the same
+    // grounded figures shown on the recipe screen.
     setState(() => _logging = true);
     try {
-      final recipeId = result.recipeId;
       if (recipeId == null) {
         showErrorSnackVia(
           messenger,
@@ -116,7 +140,7 @@ class _ScanScreenState extends ConsumerState<ScanScreen> {
       await ref.read(apiClientProvider).logRecipe(recipeId);
       ref.invalidate(statsProvider);
       ref.invalidate(todayStatsProvider);
-      showInfoSnackVia(messenger, 'Logged ${result.label}');
+      showInfoSnackVia(messenger, 'Logged $name');
     } on ApiException catch (error) {
       showErrorSnackVia(messenger, error.message);
     } finally {
@@ -215,44 +239,69 @@ class _ScanScreenState extends ConsumerState<ScanScreen> {
           ],
           if (_result != null && !_busy) ...[
             const SizedBox(height: 24),
-            const EstimateBadge(),
-            const SizedBox(height: 16),
-            Text(_result!.label, style: theme.textTheme.headlineSmall),
-            const SizedBox(height: 4),
-            Text(
-              'Confidence ${(_result!.confidence * 100).toStringAsFixed(0)}%',
-              style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.outline),
-            ),
-            if (_result!.confidence <= _lowConfidence) ...[
-              const SizedBox(height: 8),
-              Text(
-                'This is a low-confidence guess. Check the dish name before you log it.',
-                style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.error),
+
+            // Two presentations, and the difference matters. A confident
+            // prediction names the dish. An unsure one says so first and asks
+            // the user, because a wrong name silently becomes a wrong calorie
+            // count in their log.
+            if (!_isSure) ...[
+              _UnsurePanel(
+                guess: _result!.label,
+                confidence: _result!.confidence,
+                onPick: _pickDish,
               ),
-            ],
-            const SizedBox(height: 20),
-            Text('Estimated per standard serving', style: theme.textTheme.titleMedium),
-            const SizedBox(height: 8),
-            Card(
-              child: Padding(
-                padding: const EdgeInsets.all(16),
-                child: MacroRow(
-                  calories: _result!.perServing.calories,
-                  proteinG: _result!.perServing.proteinG,
-                  carbsG: _result!.perServing.carbsG,
-                  fatG: _result!.perServing.fatG,
+              const SizedBox(height: 20),
+            ] else ...[
+              // The default copy says "the dish we think this is", which stops
+              // being true the moment the user names it themselves. Only the
+              // serving size is still an assumption then.
+              EstimateBadge(
+                detail: _manual == null
+                    ? null
+                    : 'Estimate only. These figures are for a standard serving '
+                        'of ${_manual!.name}, not a measurement of the food in '
+                        'your photo.',
+              ),
+              const SizedBox(height: 16),
+              Text(_dishName!, style: theme.textTheme.headlineSmall),
+              const SizedBox(height: 4),
+              Text(
+                _manual != null
+                    ? 'You named this dish'
+                    : 'Confidence ${(_result!.confidence * 100).toStringAsFixed(0)}%',
+                style:
+                    theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.outline),
+              ),
+              const SizedBox(height: 8),
+              TextButton.icon(
+                icon: const Icon(Icons.edit_outlined, size: 18),
+                label: const Text('Not this dish?'),
+                onPressed: _pickDish,
+              ),
+              const SizedBox(height: 12),
+              Text('Estimated per standard serving', style: theme.textTheme.titleMedium),
+              const SizedBox(height: 8),
+              Card(
+                child: Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: MacroRow(
+                    calories: _dishPerServing!.calories,
+                    proteinG: _dishPerServing!.proteinG,
+                    carbsG: _dishPerServing!.carbsG,
+                    fatG: _dishPerServing!.fatG,
+                  ),
                 ),
               ),
-            ),
-            const SizedBox(height: 20),
-            FilledButton.icon(
-              icon: _logging
-                  ? const SizedBox(
-                      height: 18, width: 18, child: CircularProgressIndicator(strokeWidth: 2))
-                  : const Icon(Icons.add_circle_outline),
-              label: Text(_logging ? 'Logging' : 'Log this estimate'),
-              onPressed: _logging ? null : _log,
-            ),
+              const SizedBox(height: 20),
+              FilledButton.icon(
+                icon: _logging
+                    ? const SizedBox(
+                        height: 18, width: 18, child: CircularProgressIndicator(strokeWidth: 2))
+                    : const Icon(Icons.add_circle_outline),
+                label: Text(_logging ? 'Logging' : 'Log this estimate'),
+                onPressed: _logging ? null : _log,
+              ),
+            ],
           ],
           if (_imageBytes == null && !_busy && _result == null && _error == null) ...[
             const SizedBox(height: 40),
@@ -260,14 +309,203 @@ class _ScanScreenState extends ConsumerState<ScanScreen> {
               icon: kIsWeb ? Icons.upload_file_outlined : Icons.photo_camera_outlined,
               title: 'No photo yet',
               message: kIsWeb
-                  ? 'Choose a photo of your meal. Fuelo will name the dish and '
-                      'estimate its nutrition.'
+                  ? 'Choose a photo of your meal. Fuelo recognises twenty common '
+                      'dishes, and will tell you when it is not sure.'
                   : 'Take a photo of your meal or choose one from your gallery. '
-                      'Fuelo will name the dish and estimate its nutrition.',
+                      'Fuelo recognises twenty common dishes, and will tell you '
+                      'when it is not sure.',
             ),
           ],
         ],
       ),
+      ),
+    );
+  }
+}
+
+/// What the screen shows when the model is not sure enough to name the dish.
+///
+/// The classifier knows twenty dishes. Softmax does not know that, so a photo
+/// of anything else still produces a number that reads like certainty: a salad
+/// came back at 69 percent and was presented as an identification. Saying "this
+/// might be X" and asking is the only honest option, because the alternative is
+/// a wrong dish quietly becoming a wrong calorie count in someone's log.
+class _UnsurePanel extends StatelessWidget {
+  const _UnsurePanel({
+    required this.guess,
+    required this.confidence,
+    required this.onPick,
+  });
+
+  final String guess;
+  final double confidence;
+  final VoidCallback onPick;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: theme.colorScheme.secondaryContainer,
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Icon(Icons.help_outline, color: theme.colorScheme.onSecondaryContainer),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  'Not confident',
+                  style: theme.textTheme.titleMedium
+                      ?.copyWith(color: theme.colorScheme.onSecondaryContainer),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 8),
+          Text(
+            'This may not be one of the dishes Fuelo recognises. It knows twenty '
+            'common dishes and nothing outside that list.',
+            style: theme.textTheme.bodyMedium
+                ?.copyWith(color: theme.colorScheme.onSecondaryContainer),
+          ),
+          const SizedBox(height: 12),
+          Text(
+            'Closest match: $guess, at ${(confidence * 100).toStringAsFixed(0)}% confidence.',
+            style: theme.textTheme.bodySmall
+                ?.copyWith(color: theme.colorScheme.onSecondaryContainer),
+          ),
+          const SizedBox(height: 16),
+          FilledButton.icon(
+            icon: const Icon(Icons.restaurant_menu),
+            label: const Text('Pick the dish yourself'),
+            onPressed: onPick,
+          ),
+          const SizedBox(height: 8),
+          Text(
+            'Nothing is logged until you name the dish, so a wrong guess cannot '
+            'end up in your numbers.',
+            style: theme.textTheme.bodySmall
+                ?.copyWith(color: theme.colorScheme.onSecondaryContainer),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Pick a dish by name when the classifier could not.
+///
+/// A fixed list with a filter, deliberately: the user is naming one of the
+/// dishes Fuelo has a recipe for, not typing free text that would then have to
+/// be matched to something (CLAUDE.md rule 5).
+class DishPickerSheet extends ConsumerStatefulWidget {
+  const DishPickerSheet({super.key});
+
+  @override
+  ConsumerState<DishPickerSheet> createState() => _DishPickerSheetState();
+}
+
+class _DishPickerSheetState extends ConsumerState<DishPickerSheet> {
+  final _search = TextEditingController();
+  String _query = '';
+
+  @override
+  void dispose() {
+    _search.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final options = ref.watch(recipeOptionsProvider);
+    final theme = Theme.of(context);
+
+    return SafeArea(
+      child: Padding(
+        padding: EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Text('Which dish was it?', style: theme.textTheme.titleLarge),
+                  ),
+                  IconButton(
+                    tooltip: 'Close',
+                    icon: const Icon(Icons.close),
+                    onPressed: () => Navigator.of(context).pop(),
+                  ),
+                ],
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+              child: TextField(
+                controller: _search,
+                autofocus: true,
+                onChanged: (value) => setState(() => _query = value),
+                decoration: const InputDecoration(
+                  isDense: true,
+                  hintText: 'Search dishes',
+                  prefixIcon: Icon(Icons.search),
+                  border: OutlineInputBorder(),
+                ),
+              ),
+            ),
+            Flexible(
+              child: options.when(
+                loading: () => const Padding(
+                  padding: EdgeInsets.all(32),
+                  child: LoadingView(message: 'Loading dishes'),
+                ),
+                error: (error, _) => Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: ErrorView(
+                    message: '$error',
+                    onRetry: () => ref.invalidate(recipeOptionsProvider),
+                  ),
+                ),
+                data: (all) {
+                  final query = _query.trim().toLowerCase();
+                  final matches = query.isEmpty
+                      ? all
+                      : all
+                          .where((o) => o.name.toLowerCase().contains(query))
+                          .toList();
+                  if (matches.isEmpty) {
+                    return EmptyView(
+                      icon: Icons.search_off,
+                      title: 'Nothing matches "${_query.trim()}"',
+                      message: 'Fuelo only has nutrition for the dishes in its '
+                          'recipe list, so if it is not here it cannot be logged.',
+                    );
+                  }
+                  return ListView.builder(
+                    shrinkWrap: true,
+                    itemCount: matches.length,
+                    itemBuilder: (context, index) {
+                      final option = matches[index];
+                      return ListTile(
+                        title: Text(option.name),
+                        subtitle: Text('${option.perServing.calories} kcal per serving'),
+                        onTap: () => Navigator.of(context).pop(option),
+                      );
+                    },
+                  );
+                },
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

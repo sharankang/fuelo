@@ -185,6 +185,12 @@ final recommendationsProvider = FutureProvider<Recommendations>(
   (ref) => ref.watch(apiClientProvider).recommendations(limit: 30),
 );
 
+/// Every dish, for the manual picker on the scan screen. Loaded on demand
+/// rather than at launch, since most scans never need it.
+final recipeOptionsProvider = FutureProvider<List<RecipeOption>>(
+  (ref) => ref.watch(apiClientProvider).recipeOptions(),
+);
+
 final ownMealsProvider = FutureProvider<List<SavedMeal>>(
   (ref) => ref.watch(apiClientProvider).meals(SavedMealKind.own),
 );

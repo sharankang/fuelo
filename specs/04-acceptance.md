@@ -52,3 +52,11 @@ verified by file upload, which FR-12 already lists as an equivalent entry point.
 
 ## A12 - Grounded, offline
 - Given no external network, when the user gets recommendations and views recipe nutrition, then both work from the local seeded database (only the photo classifier stub and any external data refresh may require the backend process, not the internet).
+
+## A13 - A weak prediction is shown as unsure, not as the dish
+- Given a photo of something outside the classifier's twenty classes (for example a green salad), when it is scanned, then the screen says it is not confident, names the closest match only as a closest match, offers no nutrition and no log action, and prompts the user to pick the dish themselves.
+- Given the user then picks a dish from the list, when the result redraws, then it shows that dish, its grounded per-serving nutrition and a log action, and says the user named it.
+- Verified in Chrome against the trained model: the salad scores 0.68 and is reported unsure; dal makhani scores 0.97 and is reported as the dish. The threshold is 0.75, chosen from validation data (specs/02-api.md).
+
+## A14 - The scan result says what the estimate assumed
+- Given a scan resolves to a dish, when the result is shown, then it lists that recipe's ingredients, labelled as the assumed ingredients of the predicted dish rather than as items detected in the photo.

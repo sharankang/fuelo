@@ -49,6 +49,21 @@ class RecipeSummary(BaseModel):
     per_serving: NutritionValueOut
 
 
+class RecipeOption(BaseModel):
+    """A dish the user can name for themselves.
+
+    Lighter than RecipeSummary, which carries a match_ratio that only means
+    something inside a recommendation. Picking a dish by hand has no pantry
+    context, so there is no ratio to report.
+    """
+
+    id: int
+    key: str
+    name: str
+    dietary_category: str
+    per_serving: NutritionValueOut
+
+
 class RecipeDetail(RecipeSummary):
     servings: int
     steps: str

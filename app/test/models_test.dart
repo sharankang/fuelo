@@ -62,6 +62,7 @@ void main() {
         'recipe_id': 64,
         'recipe_key': 'dal_makhani',
         'confidence': 0.9699,
+        'confident': true,
         'per_serving': {
           'calories': 311,
           'protein_g': 12.2,
@@ -72,6 +73,7 @@ void main() {
       });
 
       expect(result.recipeId, 64);
+      expect(result.confident, isTrue);
       expect(result.recipeKey, 'dal_makhani');
       expect(result.label, 'Dal makhani');
       expect(result.confidence, closeTo(0.97, 0.01));
@@ -89,6 +91,48 @@ void main() {
         'estimate': true,
       });
       expect(result.recipeId, isNull);
+    });
+
+    // A backend that predates the confident flag must not have its weak
+    // predictions rendered as identifications. Absent means unsure.
+    test('a missing confident flag reads as unsure, never as sure', () {
+      final result = ClassifyResult.fromJson({
+        'label': 'Samosa',
+        'recipe_id': 7,
+        'recipe_key': 'samosa',
+        'confidence': 0.69,
+        'per_serving': {'calories': 262, 'protein_g': 4.0, 'carbs_g': 30.0, 'fat_g': 14.0},
+        'estimate': true,
+      });
+      expect(result.confident, isFalse);
+    });
+
+    test('an unsure result carries its confidence through unchanged', () {
+      final result = ClassifyResult.fromJson({
+        'label': 'Samosa',
+        'recipe_id': 7,
+        'recipe_key': 'samosa',
+        'confidence': 0.69,
+        'confident': false,
+        'per_serving': {'calories': 262, 'protein_g': 4.0, 'carbs_g': 30.0, 'fat_g': 14.0},
+        'estimate': true,
+      });
+      expect(result.confident, isFalse);
+      expect(result.confidence, closeTo(0.69, 0.0001));
+    });
+  });
+
+  group('RecipeOption', () {
+    test('parses the fields the dish picker lists', () {
+      final option = RecipeOption.fromJson({
+        'id': 12,
+        'key': 'poha',
+        'name': 'Poha',
+        'dietary_category': 'vegetarian',
+        'per_serving': {'calories': 270, 'protein_g': 5.1, 'carbs_g': 44.0, 'fat_g': 8.2},
+      });
+      expect(option.name, 'Poha');
+      expect(option.perServing.calories, 270);
     });
   });
 

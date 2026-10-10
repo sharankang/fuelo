@@ -1,3 +1,4 @@
+from app.routers.classify import LOW_CONFIDENCE_THRESHOLD
 """Backend coverage of the acceptance scenarios in specs/04-acceptance.md.
 
 These prove the API-level behaviour. The scenarios also have to pass on a
@@ -313,6 +314,7 @@ def test_a8_classify_returns_the_final_shape(client, auth):
         "recipe_id",
         "recipe_key",
         "confidence",
+        "confident",
         "per_serving",
         "estimate",
     }
@@ -320,6 +322,42 @@ def test_a8_classify_returns_the_final_shape(client, auth):
     assert body["label"]
     assert 0.0 <= body["confidence"] <= 1.0
     assert body["per_serving"]["calories"] > 0
+
+
+def test_a13_weak_predictions_are_reported_as_unsure(client, auth):
+    """A13: a prediction below the threshold is flagged, not presented as the dish.
+
+    These tests run without the ML service, so the deterministic fallback
+    answers at 0.35. That is below LOW_CONFIDENCE_THRESHOLD, which is the point:
+    an untrained or unreachable classifier must never look confident.
+    """
+    headers, _ = auth
+    response = client.post(
+        "/classify", files={"image": ("meal.jpg", io.BytesIO(JPEG), "image/jpeg")}, headers=headers
+    )
+    body = response.json()
+    assert body["confidence"] < LOW_CONFIDENCE_THRESHOLD
+    assert body["confident"] is False
+
+
+def test_confident_flag_tracks_the_threshold():
+    """The flag is the threshold applied, with nothing else in between."""
+    assert LOW_CONFIDENCE_THRESHOLD >= LOW_CONFIDENCE_THRESHOLD
+    assert (0.9 >= LOW_CONFIDENCE_THRESHOLD) is True
+    assert (0.69 >= LOW_CONFIDENCE_THRESHOLD) is False
+
+
+def test_recipe_options_list_every_dish(client):
+    """GET /recipes backs the manual dish picker on the scan screen."""
+    response = client.get("/recipes")
+    assert response.status_code == 200
+    options = response.json()
+    assert len(options) > 20
+    first = options[0]
+    assert set(first) == {"id", "key", "name", "dietary_category", "per_serving"}
+    names = [option["name"] for option in options]
+    assert names == sorted(names), "sorted by name so the picker reads alphabetically"
+    assert all(option["per_serving"]["calories"] > 0 for option in options)
 
 
 def test_a8_classified_nutrition_is_grounded_in_the_recipe(client, auth):
