@@ -6,13 +6,14 @@ import '../../api/models.dart';
 import '../../state/providers.dart';
 import '../../widgets/states.dart';
 
-/// S7. Intake against targets over a week or a month, plus an adherence summary.
+/// S7. Intake against targets over a day, a week or a month, plus an adherence
+/// summary.
 class StatsScreen extends ConsumerWidget {
   const StatsScreen({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final period = ref.watch(statsPeriodProvider);
+    final view = ref.watch(statsPeriodProvider);
     final stats = ref.watch(statsProvider);
 
     return Scaffold(
@@ -20,17 +21,19 @@ class StatsScreen extends ConsumerWidget {
       body: Column(
         children: [
           Padding(
-            padding: const EdgeInsets.all(16),
+            padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
             child: SegmentedButton<String>(
               segments: const [
+                ButtonSegment(value: 'day', label: Text('Day')),
                 ButtonSegment(value: 'week', label: Text('Week')),
                 ButtonSegment(value: 'month', label: Text('Month')),
               ],
-              selected: {period},
+              selected: {view.period},
               onSelectionChanged: (selected) =>
                   ref.read(statsPeriodProvider.notifier).set(selected.first),
             ),
           ),
+          if (view.period == 'day') _DayPicker(day: view.day),
           Expanded(
             child: RefreshIndicator(
               onRefresh: () async => ref.invalidate(statsProvider),
@@ -46,13 +49,18 @@ class StatsScreen extends ConsumerWidget {
                   // Wrapped in a scrollable so pull to refresh still works here.
                   return ListView(
                     physics: const AlwaysScrollableScrollPhysics(),
-                    children: const [
-                      SizedBox(height: 80),
+                    children: [
+                      const SizedBox(height: 80),
                       EmptyView(
                         icon: Icons.show_chart,
-                        title: 'Nothing logged in this period',
-                        message: 'Log a meal from a recipe or from a scan and your '
-                            'progress will show up here.',
+                        title: view.period == 'day'
+                            ? 'Nothing logged on this day'
+                            : 'Nothing logged in this period',
+                        message: view.period == 'day'
+                            ? 'Nothing was logged here. Use the arrows to look at '
+                                'another day, or log a meal from a recipe or a scan.'
+                            : 'Log a meal from a recipe or from a scan and your '
+                                'progress will show up here.',
                       ),
                     ],
                   );
@@ -61,21 +69,92 @@ class StatsScreen extends ConsumerWidget {
                   physics: const AlwaysScrollableScrollPhysics(),
                   padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
                   children: [
-                    Text('Calories a day', style: Theme.of(context).textTheme.titleMedium),
+                    Text(
+                      view.period == 'day' ? 'Calories' : 'Calories a day',
+                      style: Theme.of(context).textTheme.titleMedium,
+                    ),
                     const SizedBox(height: 12),
                     SizedBox(height: 220, child: _CaloriesChart(stats: data)),
                     if (data.adherence != null) ...[
                       const SizedBox(height: 28),
-                      Text('Average against target',
-                          style: Theme.of(context).textTheme.titleMedium),
+                      Text(
+                        view.period == 'day' ? 'Against target' : 'Average against target',
+                        style: Theme.of(context).textTheme.titleMedium,
+                      ),
                       const SizedBox(height: 12),
-                      _AdherenceCard(adherence: data.adherence!),
+                      _AdherenceCard(
+                        adherence: data.adherence!,
+                        isSingleDay: view.period == 'day',
+                      ),
                     ],
                   ],
                 );
               },
             ),
             ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Which day the Day view is showing, and the controls to move between days.
+///
+/// Without this, Day would only ever mean today and would say nothing Home does
+/// not already say. Looking back at yesterday is the reason to have it.
+class _DayPicker extends ConsumerWidget {
+  const _DayPicker({required this.day});
+
+  final DateTime day;
+
+  static const _months = [
+    'January', 'February', 'March', 'April', 'May', 'June',
+    'July', 'August', 'September', 'October', 'November', 'December',
+  ];
+
+  String _label(DateTime value) {
+    final today = StatsPeriod.today();
+    final difference = today.difference(value).inDays;
+    if (difference == 0) return 'Today';
+    if (difference == 1) return 'Yesterday';
+    return '${value.day} ${_months[value.month - 1]} ${value.year}';
+  }
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final notifier = ref.read(statsPeriodProvider.notifier);
+    // Tomorrow has not happened, so there is nothing to show for it.
+    final atToday = !day.isBefore(StatsPeriod.today());
+
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          IconButton(
+            tooltip: 'Previous day',
+            icon: const Icon(Icons.chevron_left),
+            onPressed: () => notifier.shiftDay(-1),
+          ),
+          TextButton(
+            onPressed: () async {
+              final picked = await showDatePicker(
+                context: context,
+                initialDate: day,
+                // A year back is plenty for a project log and keeps the picker
+                // from scrolling forever.
+                firstDate: StatsPeriod.today().subtract(const Duration(days: 365)),
+                lastDate: StatsPeriod.today(),
+              );
+              if (picked != null) notifier.setDay(picked);
+            },
+            child: Text(_label(day)),
+          ),
+          IconButton(
+            tooltip: atToday ? 'Today is the latest day' : 'Next day',
+            icon: const Icon(Icons.chevron_right),
+            onPressed: atToday ? null : () => notifier.shiftDay(1),
           ),
         ],
       ),
@@ -197,9 +276,13 @@ class _CaloriesChart extends StatelessWidget {
 }
 
 class _AdherenceCard extends StatelessWidget {
-  const _AdherenceCard({required this.adherence});
+  const _AdherenceCard({required this.adherence, required this.isSingleDay});
 
   final Adherence adherence;
+
+  /// A single day is not an average of anything, so it does not get the
+  /// averaging caveat.
+  final bool isSingleDay;
 
   @override
   Widget build(BuildContext context) {
@@ -241,7 +324,9 @@ class _AdherenceCard extends StatelessWidget {
             row('Fat', adherence.fatPct),
             const SizedBox(height: 8),
             Text(
-              'Averaged over every day in the period, including days with no logs.',
+              isSingleDay
+                  ? 'This day against your daily targets.'
+                  : 'Averaged over every day in the period, including days with no logs.',
               style: Theme.of(context).textTheme.bodySmall?.copyWith(
                     color: Theme.of(context).colorScheme.outline,
                   ),

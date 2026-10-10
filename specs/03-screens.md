@@ -62,9 +62,12 @@ Bottom navigation with five tabs: Home, Pantry, Recommend, Meals, Stats. Scan is
 - States: empty states per section. [FR-13, FR-14]
 
 ## S7 - Stats
-- Period switch (week/month, optional longer). Charts of intake versus targets over the period, plus adherence summary.
-- Calls: `GET /me/stats?period=...`.
-- States: empty period shows a friendly empty state, not an error. [FR-16]
+- Period switch: day, week, month. Charts of intake versus targets over the period, plus adherence summary.
+- The day view carries its own date control: previous and next arrows, and the label itself opens a date picker. The label reads "Today" or "Yesterday" where that applies. Next is disabled on today, since tomorrow has not happened. The chosen day is remembered while week or month is selected, so switching back returns to where the user was rather than jumping to today.
+- Day reuses the existing custom range with both ends on the same date. No new endpoint and no second set of totals, so day, week and month cannot disagree about what was eaten.
+- Headings and the adherence footnote adapt: "Calories" not "Calories a day", "Against target" not "Average against target", and "This day against your daily targets" rather than the averaging caveat, which means nothing for a single day.
+- Calls: `GET /me/stats?period=week|month` and `GET /me/stats?period=custom&from=D&to=D`.
+- States: an empty period shows a friendly empty state, not an error. A day with nothing logged says so and points at the arrows, rather than reusing the generic period copy. [FR-16]
 
 ## S8 - Settings
 - Edit profile (reuses S1), manage crosses (view and remove persistent exclusions), sign out.

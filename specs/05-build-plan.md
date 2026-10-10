@@ -90,4 +90,6 @@ separate commit.
 - [x] **F6 Surface logged meals.** "Today's meals" on Home, with removal.
       `LogOut` now returns the `label` it already stored, and `DELETE /me/logs/{id}`
       is new. A16.
-- [ ] **F7 Daily period in Stats.**
+- [x] **F7 Daily period in Stats.** A Day segment with its own date control,
+      built on the existing custom single-day range so no new endpoint or
+      second set of totals exists. A17.

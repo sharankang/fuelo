@@ -70,3 +70,8 @@ verified by file upload, which FR-12 already lists as an equivalent entry point.
 - Given the user logs a meal from a recipe or a scan, when they return to Home, then that meal appears under "Today's meals" with its name, the time and its per-serving nutrition.
 - Given a mislogged meal, when the user removes it and confirms, then it disappears from the list and today's totals drop by exactly its contribution.
 - Given a log id belonging to another user, when deletion is attempted, then it returns 404 and the owner's entry is untouched.
+
+## A17 - Stats has a daily view
+- Given the Stats screen, when the user selects Day, then it shows the selected day's intake against the same daily targets, in the same chart and adherence style as week and month.
+- Given the day view, when the user moves back a day, then the chart and the adherence figures change to that day, and the forward control is disabled once the selection reaches today.
+- Given a day with nothing logged, when it is selected, then a friendly empty state says so rather than an error.

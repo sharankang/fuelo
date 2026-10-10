@@ -252,6 +252,19 @@ class ApiClient {
   Future<void> logSavedMeal(int savedMealId) =>
       _post('/me/logs', {'saved_meal_id': savedMealId});
 
-  Future<Stats> stats(String period) async =>
-      Stats.fromJson(await _get('/me/stats', {'period': period}) as Map<String, dynamic>);
+  /// Intake by day. A 'custom' period needs both ends; the dates are sent as
+  /// plain calendar days, since the backend treats them as whole days in UTC.
+  Future<Stats> stats(String period, {DateTime? from, DateTime? to}) async {
+    final query = {
+      'period': period,
+      if (from != null) 'from': _day(from),
+      if (to != null) 'to': _day(to),
+    };
+    return Stats.fromJson(await _get('/me/stats', query) as Map<String, dynamic>);
+  }
+
+  static String _day(DateTime value) =>
+      '${value.year.toString().padLeft(4, '0')}-'
+      '${value.month.toString().padLeft(2, '0')}-'
+      '${value.day.toString().padLeft(2, '0')}';
 }

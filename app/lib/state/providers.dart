@@ -207,18 +207,58 @@ final savedRecommendationsProvider = FutureProvider<List<SavedMeal>>(
   (ref) => ref.watch(apiClientProvider).meals(SavedMealKind.recommended),
 );
 
-final statsPeriodProvider = NotifierProvider<StatsPeriod, String>(StatsPeriod.new);
+/// What the Stats screen is showing: a span, and for a single day, which one.
+class StatsView {
+  const StatsView({required this.period, required this.day});
 
-class StatsPeriod extends Notifier<String> {
-  @override
-  String build() => 'week';
+  /// 'day', 'week' or 'month'.
+  final String period;
 
-  void set(String period) => state = period;
+  /// Only meaningful when period is 'day'. Kept even while week or month is
+  /// selected, so switching back returns to the day the user was looking at
+  /// rather than jumping to today.
+  final DateTime day;
+
+  StatsView copyWith({String? period, DateTime? day}) =>
+      StatsView(period: period ?? this.period, day: day ?? this.day);
 }
 
-final statsProvider = FutureProvider<Stats>(
-  (ref) => ref.watch(apiClientProvider).stats(ref.watch(statsPeriodProvider)),
-);
+class StatsPeriod extends Notifier<StatsView> {
+  static DateTime today() {
+    final now = DateTime.now();
+    return DateTime(now.year, now.month, now.day);
+  }
+
+  @override
+  StatsView build() => StatsView(period: 'week', day: today());
+
+  void set(String period) => state = state.copyWith(period: period);
+
+  /// Move the selected day. Refuses to go past today, which would only ever
+  /// show an empty chart for a day that has not happened.
+  void shiftDay(int days) {
+    final next = state.day.add(Duration(days: days));
+    if (next.isAfter(today())) return;
+    state = state.copyWith(day: next);
+  }
+
+  void setDay(DateTime day) =>
+      state = state.copyWith(day: DateTime(day.year, day.month, day.day));
+}
+
+final statsPeriodProvider =
+    NotifierProvider<StatsPeriod, StatsView>(StatsPeriod.new);
+
+final statsProvider = FutureProvider<Stats>((ref) {
+  final view = ref.watch(statsPeriodProvider);
+  final api = ref.watch(apiClientProvider);
+  // A single day is the existing custom range with both ends on the same date,
+  // so the endpoint, the totals and the adherence maths are all unchanged.
+  if (view.period == 'day') {
+    return api.stats('custom', from: view.day, to: view.day);
+  }
+  return api.stats(view.period);
+});
 
 /// Home reads the same weekly window as Stats and picks today out of it, so the
 /// two screens can never disagree about today's intake.

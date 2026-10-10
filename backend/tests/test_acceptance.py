@@ -8,6 +8,7 @@ phone run a confirmation rather than a hunt.
 
 import io
 import uuid
+from datetime import datetime, timedelta, timezone
 
 import pytest
 
@@ -600,3 +601,38 @@ def test_a16_one_user_cannot_delete_another_users_log(client, auth):
     assert client.delete(f"/me/logs/{logged['id']}", headers=other_headers).status_code == 404
     # And the owner's log is untouched.
     assert len(client.get("/me/logs", headers=headers).json()) == 1
+
+
+def test_a17_a_single_day_range_is_a_valid_stats_window(client, auth):
+    """A17: the Day view is the existing custom range with both ends the same.
+
+    No new endpoint and no new maths, which is the point: day, week and month
+    all come from one query, so they cannot disagree about what was eaten.
+    """
+    headers, _ = auth
+    client.put("/me/profile", json={
+        "age": 30, "sex": "male", "height_cm": 180, "weight_kg": 75,
+        "activity_level": "moderate", "goal": "maintain", "dietary_preference": "non_veg",
+    }, headers=headers)
+    _log_a_recipe(client, headers)
+
+    today = datetime.now(timezone.utc).date().isoformat()
+    response = client.get(
+        f"/me/stats?period=custom&from={today}&to={today}", headers=headers
+    )
+    assert response.status_code == 200
+    body = response.json()
+    assert len(body["days"]) == 1, "a single day window must return exactly one day"
+    assert body["days"][0]["date"] == today
+    assert body["days"][0]["intake"]["calories"] > 0
+    assert body["targets"] is not None
+    assert body["adherence"] is not None
+
+
+def test_a17_a_day_with_nothing_logged_is_empty_not_an_error(client, auth):
+    """An untouched day is a normal answer, so the screen can show its own copy."""
+    headers, _ = auth
+    old = (datetime.now(timezone.utc).date() - timedelta(days=200)).isoformat()
+    body = client.get(f"/me/stats?period=custom&from={old}&to={old}", headers=headers).json()
+    assert len(body["days"]) == 1
+    assert body["days"][0]["intake"]["calories"] == 0
