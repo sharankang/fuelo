@@ -103,3 +103,27 @@ ingredients with the same 8 documented proxies as before.
 The 17 recipes authored for the classifier classes use only catalog ingredients
 and follow the same rules as the rest: composition from USDA, equipment derived
 from the steps. See [ml-model.md](ml-model.md) for the class-to-recipe mapping.
+
+## Checking a figure from inside the app
+Every claim on this page is only worth as much as a reader's ability to test it,
+so the app exposes the arithmetic rather than just the result. `GET /recipes/{id}`
+returns a `breakdown`: one line per ingredient carrying the quantity, the grams
+it converts to, the `food_composition_ref` its composition was read from, that
+row's per-100g values, and the product. The lines sum to `total`, and
+`total / servings` is the per-serving figure the screen leads with.
+
+Two details matter for that to be honest rather than decorative:
+
+- **The sum is taken before rounding.** Lines are shown to one decimal place, so
+  adding the visible numbers by hand can land a fraction off the visible total.
+  The screen says so. Rounding each line first and summing those would make the
+  column add up perfectly and the total slightly wrong, which is the worse trade.
+- **Unit conversions are shown, not folded in.** A quantity in millilitres or
+  pieces reaches grams through a density or a per-piece weight, and that step is
+  where a plausible number can go wrong without looking wrong. The grams appear
+  on the line.
+
+Proxy substitutions appear on the line they affect. A borrowed figure is the one
+a reader most needs flagged, and expecting them to find it in this file instead
+would defeat the purpose.
+

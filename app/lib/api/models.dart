@@ -370,6 +370,84 @@ class RecipeIngredient {
       );
 }
 
+/// Nutrition at working precision. Calories here are a double, unlike
+/// NutritionValue, because a line of arithmetic rounded to whole calories stops
+/// adding up to its own total.
+class NutritionDetail {
+  const NutritionDetail({
+    required this.calories,
+    required this.proteinG,
+    required this.carbsG,
+    required this.fatG,
+  });
+
+  final double calories;
+  final double proteinG;
+  final double carbsG;
+  final double fatG;
+
+  factory NutritionDetail.fromJson(Map<String, dynamic> json) => NutritionDetail(
+        calories: (json['calories'] as num).toDouble(),
+        proteinG: (json['protein_g'] as num).toDouble(),
+        carbsG: (json['carbs_g'] as num).toDouble(),
+        fatG: (json['fat_g'] as num).toDouble(),
+      );
+}
+
+/// One line of the sum behind a recipe's nutrition.
+class IngredientBreakdown {
+  const IngredientBreakdown({
+    required this.id,
+    required this.name,
+    required this.quantity,
+    required this.unit,
+    required this.grams,
+    required this.foodCompositionRef,
+    required this.source,
+    required this.proxyNote,
+    required this.per100g,
+    required this.contribution,
+  });
+
+  final int id;
+  final String name;
+  final double quantity;
+  final String unit;
+  final double grams;
+
+  /// The source row this line's composition was read from, "USDA:168409".
+  final String? foodCompositionRef;
+  final String source;
+
+  /// Set only when this ingredient borrows another food's figures.
+  final String? proxyNote;
+
+  final NutritionDetail per100g;
+  final NutritionDetail contribution;
+
+  /// The USDA FoodData Central id on its own, for showing without the prefix.
+  String? get usdaId {
+    final ref = foodCompositionRef;
+    if (ref == null || !ref.startsWith('USDA:')) return null;
+    return ref.substring(5);
+  }
+
+  factory IngredientBreakdown.fromJson(Map<String, dynamic> json) =>
+      IngredientBreakdown(
+        id: json['id'] as int,
+        name: json['name'] as String,
+        quantity: (json['quantity'] as num).toDouble(),
+        unit: json['unit'] as String,
+        grams: (json['grams'] as num).toDouble(),
+        foodCompositionRef: json['food_composition_ref'] as String?,
+        source: json['source'] as String? ?? '',
+        proxyNote: json['proxy_note'] as String?,
+        per100g: NutritionDetail.fromJson(json['per_100g'] as Map<String, dynamic>),
+        contribution:
+            NutritionDetail.fromJson(json['contribution'] as Map<String, dynamic>),
+      );
+}
+
 class RecipeDetail {
   const RecipeDetail({
     required this.summary,
@@ -377,6 +455,8 @@ class RecipeDetail {
     required this.steps,
     required this.ingredients,
     required this.equipment,
+    required this.breakdown,
+    required this.total,
   });
 
   final RecipeSummary summary;
@@ -384,6 +464,12 @@ class RecipeDetail {
   final String steps;
   final List<RecipeIngredient> ingredients;
   final List<CatalogItem> equipment;
+
+  /// The arithmetic behind the per-serving figure, one line per ingredient.
+  final List<IngredientBreakdown> breakdown;
+
+  /// Sum of every contribution, before dividing by servings.
+  final NutritionDetail total;
 
   factory RecipeDetail.fromJson(Map<String, dynamic> json) => RecipeDetail(
         summary: RecipeSummary.fromJson(json),
@@ -397,6 +483,14 @@ class RecipeDetail {
             .cast<Map<String, dynamic>>()
             .map(CatalogItem.fromJson)
             .toList(),
+        breakdown: ((json['breakdown'] as List?) ?? const [])
+            .cast<Map<String, dynamic>>()
+            .map(IngredientBreakdown.fromJson)
+            .toList(),
+        total: json['total'] == null
+            ? NutritionDetail(
+                calories: 0, proteinG: 0, carbsG: 0, fatG: 0)
+            : NutritionDetail.fromJson(json['total'] as Map<String, dynamic>),
       );
 }
 

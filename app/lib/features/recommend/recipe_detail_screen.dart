@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../api/api_client.dart';
 import '../../api/models.dart';
 import '../../state/providers.dart';
+import '../../widgets/nutrition_breakdown.dart';
 import '../../widgets/states.dart';
 import 'recommend_screen.dart' show dietLabel;
 
@@ -82,6 +83,12 @@ class RecipeDetailBody extends ConsumerWidget {
         Text(
           'Calculated from this recipe\'s ingredients using USDA composition data.',
           style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.outline),
+        ),
+        NutritionBreakdown(
+          lines: detail.breakdown,
+          total: detail.total,
+          servings: detail.servings,
+          perServing: detail.summary.perServing,
         ),
         const SizedBox(height: 24),
         Text('Ingredients', style: theme.textTheme.titleMedium),

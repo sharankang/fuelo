@@ -18,7 +18,15 @@ NutritionValue{ calories:int, protein_g:number, carbs_g:number, fat_g:number }
 RecipeSummary { id:int, key:string, name:string, dietary_category:string, dish_type:string,
                 match_ratio:number, per_serving:NutritionValue }
 RecipeDetail  { ...RecipeSummary, servings:int, steps:string,
-                ingredients:[{id,name,quantity,unit}], equipment:[{id,name}] }
+                ingredients:[{id,name,quantity,unit}], equipment:[{id,name}],
+                total:NutritionDetail,
+                breakdown:[{id, name, quantity, unit, grams,
+                            food_composition_ref, source, proxy_note,
+                            per_100g:NutritionDetail,
+                            contribution:NutritionDetail}] }
+NutritionDetail{ calories:number, protein_g:number, carbs_g:number, fat_g:number }
+                 Working precision, one decimal. NutritionValue rounds calories
+                 to a whole number, which stops a column of lines adding up.
 Recommendation{ dishes:[RecipeSummary], gap_filler:{ingredient_id:int, ingredient_name:string, unlocks:int}|null }
 ```
 
@@ -44,7 +52,7 @@ Recommendation{ dishes:[RecipeSummary], gap_filler:{ingredient_id:int, ingredien
 ## Recommendations
 - `POST /recommendations` body optional `{limit?:int, dish_types?:[string]}`, limit default 20, maximum 500 (uses the caller's stored profile and pantry) -> 200 `Recommendation`. The maximum must stay above the size of the recipe catalogue, otherwise a caller asking for everything feasible gets a silently truncated list. Deterministic per docs/recommender-logic.md. `dish_types` narrows the ranked list to those courses, applied after ranking so the relative order is untouched; omitted or empty means all of them. An unrecognised course is rejected with "Choose a valid dish type." rather than silently matching nothing. The gap filler is computed from the whole feasible set and does not narrow with the filter. [FR-8, FR-9, FR-10, FR-21]
 - `POST /recommendations/surprise` body optional `{dish_types?:[string]}` -> 200 `{dish: RecipeDetail|null}`. A course filter narrows the draw, so a surprise on a filtered screen stays within what the user is looking at. One dish drawn uniformly at random from the same feasible set `POST /recommendations` ranks. `dish` is null when nothing is feasible, which is a normal answer and not an error, so the client renders its empty state rather than a failure. POST rather than GET because the result changes on every call. [FR-19]
-- `GET /recipes/{id}` -> 200 `RecipeDetail` including per-serving nutrition; 404 if unknown. [FR-11]
+- `GET /recipes/{id}` -> 200 `RecipeDetail` including per-serving nutrition and the `breakdown` behind it, one line per ingredient, each naming the source row its composition came from. The contributions sum to `total`, and `total / servings` is `per_serving`. 404 if unknown. [FR-11, FR-22]
 
 ## Nutrition
 - `POST /nutrition/estimate` body `{ingredients:[{ingredient_id,quantity,unit}], servings:int}` -> 200 `{per_serving:NutritionValue, total:NutritionValue}`. Aggregated from composition data. [FR-11]

@@ -144,3 +144,11 @@ verified by file upload, which FR-12 already lists as an equivalent entry point.
 - Given the Recommend screen, when a dish-type chip is selected, then only dishes of that course remain, the gap-filler banner is unchanged and still at the top, and no further request is made.
 - Given the Recommend screen, when "All" is selected, then every course is shown again. It is the state the screen opens in.
 
+## A27 - The calorie figure can be checked line by line
+- Given any recipe or scan result, when the nutrition breakdown is opened, then every ingredient has a line showing its quantity, the grams it converts to, the source row its composition came from, that row's per-100g values and its contribution.
+- Given the breakdown, when the contributions are summed, then they equal the stated total for every one of the 111 recipes, within one rounding step per line.
+- Given any line, when its per-100g figures are multiplied by its grams, then the result is the contribution shown. Every line is one multiplication and it is the multiplication on screen.
+- Given the total, when it is divided by the number of servings, then the result is the per-serving figure the screen leads with.
+- Given an ingredient whose figures come from a documented stand-in food, when its line is read, then the substitution is stated there rather than only in the project docs.
+- Given a quantity in millilitres or pieces, when its line is read, then the grams it converted to are shown, because that conversion is where a plausible figure can quietly go wrong.
+

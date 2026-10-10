@@ -67,6 +67,59 @@ def contribution(ingredient: Ingredient, quantity: float, unit: MeasurementUnit)
     )
 
 
+@dataclass(frozen=True)
+class Line:
+    """One ingredient's row of the arithmetic behind a total.
+
+    Carries everything needed to check the number by hand: how much went in,
+    what that is in grams, which source row the composition came from, that
+    row's per-100g figures, and the product. Nothing here is computed any
+    differently from how the total is computed; it is the same multiplication,
+    kept instead of discarded.
+    """
+
+    ingredient: Ingredient
+    quantity: float
+    unit: MeasurementUnit
+    grams: float
+    contribution: NutritionValue
+
+
+def breakdown(
+    items: Iterable[tuple[Ingredient, float, MeasurementUnit]]
+) -> tuple[list[Line], NutritionValue]:
+    """Every ingredient's contribution, and their sum.
+
+    The sum is taken over the unrounded contributions, which is what makes the
+    total correct rather than the total of what happens to be on screen.
+    Display rounding is the caller's problem and is one decimal place, so a
+    reader adding the visible lines lands within half a calorie of the visible
+    total.
+    """
+    lines: list[Line] = []
+    total = ZERO
+    for ingredient, quantity, unit in items:
+        value = contribution(ingredient, quantity, unit)
+        lines.append(
+            Line(
+                ingredient=ingredient,
+                quantity=quantity,
+                unit=unit,
+                grams=to_grams(ingredient, quantity, unit),
+                contribution=value,
+            )
+        )
+        total = total + value
+    return lines, total
+
+
+def recipe_breakdown(recipe: Recipe) -> tuple[list[Line], NutritionValue]:
+    """The arithmetic behind a recipe's total, in ingredient order."""
+    return breakdown(
+        (link.ingredient, link.quantity, link.unit) for link in recipe.ingredients
+    )
+
+
 def aggregate(
     db: Session, items: Iterable[tuple[int, float, MeasurementUnit]]
 ) -> NutritionValue:

@@ -1308,3 +1308,96 @@ def test_a26_surprise_on_a_course_with_nothing_feasible_is_empty_not_an_error(
     )
     assert response.status_code == 200
     assert response.json()["dish"] is None
+
+
+# --------------------------- A27, the nutrition breakdown ---------------------------
+
+def test_a27_every_recipe_exposes_the_arithmetic_behind_its_total(client):
+    """A27: the per-serving figure can be checked line by line, not just trusted."""
+    for option in client.get("/recipes").json():
+        detail = client.get(f"/recipes/{option['id']}").json()
+        assert detail["breakdown"], detail["key"]
+        assert len(detail["breakdown"]) == len(detail["ingredients"]), detail["key"]
+        for line in detail["breakdown"]:
+            assert line["food_composition_ref"].startswith("USDA:"), line
+            assert line["source"]
+            assert line["grams"] > 0, line
+            assert line["per_100g"]["calories"] >= 0
+
+
+def test_a27_the_lines_sum_to_the_stated_total(client):
+    """The sum on screen is the sum, for all 111 recipes.
+
+    Lines are reported to one decimal place, so the check allows half a
+    rounding step per line and no more. Anything larger would mean the total is
+    not actually the sum of what is shown.
+    """
+    for option in client.get("/recipes").json():
+        detail = client.get(f"/recipes/{option['id']}").json()
+        lines = detail["breakdown"]
+        tolerance = 0.05 * len(lines) + 0.05
+        for macro in ("calories", "protein_g", "carbs_g", "fat_g"):
+            summed = sum(line["contribution"][macro] for line in lines)
+            assert abs(summed - detail["total"][macro]) <= tolerance, (
+                f"{detail['key']} {macro}: lines sum to {summed}, "
+                f"total says {detail['total'][macro]}"
+            )
+
+
+def test_a27_each_contribution_is_its_per_100g_times_its_grams(client):
+    """Every line is one multiplication, and it is the multiplication shown."""
+    for option in client.get("/recipes").json()[:40]:
+        detail = client.get(f"/recipes/{option['id']}").json()
+        for line in detail["breakdown"]:
+            factor = line["grams"] / 100.0
+            for macro in ("calories", "protein_g", "carbs_g", "fat_g"):
+                expected = line["per_100g"][macro] * factor
+                assert abs(line["contribution"][macro] - expected) <= 0.06, (
+                    f"{detail['key']} {line['name']} {macro}"
+                )
+
+
+def test_a27_the_total_divided_by_servings_is_the_per_serving_figure(client):
+    """The last step of the sum is the one the headline number comes from."""
+    for option in client.get("/recipes").json():
+        detail = client.get(f"/recipes/{option['id']}").json()
+        servings = detail["servings"]
+        assert abs(detail["total"]["calories"] / servings - detail["per_serving"]["calories"]) <= 1.0
+        for macro in ("protein_g", "carbs_g", "fat_g"):
+            assert (
+                abs(detail["total"][macro] / servings - detail["per_serving"][macro]) <= 0.2
+            ), f"{detail['key']} {macro}"
+
+
+def test_a27_a_borrowed_figure_says_so_on_its_line(client):
+    """The proxy note travels with the number it explains.
+
+    A reader checking a figure that came from a stand-in food needs to see that
+    on the line, not in a document they would have to know to go and find.
+    """
+    seen_proxy = False
+    for option in client.get("/recipes").json():
+        detail = client.get(f"/recipes/{option['id']}").json()
+        for line in detail["breakdown"]:
+            if line["proxy_note"]:
+                seen_proxy = True
+                assert len(line["proxy_note"]) > 40, line["name"]
+    assert seen_proxy, "some recipe should use a documented proxy ingredient"
+
+
+def test_a27_unit_conversions_are_shown_not_hidden(client):
+    """A quantity in ml or pieces is where a number can quietly go wrong, so the
+    grams it became are on the line."""
+    checked = {"ml": 0, "piece": 0, "g": 0}
+    for option in client.get("/recipes").json():
+        detail = client.get(f"/recipes/{option['id']}").json()
+        for line in detail["breakdown"]:
+            unit = line["unit"]
+            if unit in checked:
+                checked[unit] += 1
+            if unit == "g":
+                assert line["grams"] == line["quantity"], line
+            else:
+                # A conversion happened, and it is visible.
+                assert line["grams"] > 0
+    assert all(count > 0 for count in checked.values()), checked

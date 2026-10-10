@@ -80,6 +80,11 @@ Each requirement has an ID and acceptance criteria (AC) in Given/When/Then form.
   - AC: Given a dish-type filter, when recommendations are generated, then only dishes of those types are returned, in the same relative order they had unfiltered.
   - AC: Given a dish-type filter, when the gap filler is computed, then it is unchanged, because it describes the pantry and not the current view.
 
+- **FR-22 Verifiable nutrition.** Any nutrition figure the app shows can be checked line by line inside the app.
+  - AC: Given a recipe or a scan result, when the breakdown is opened, then every ingredient shows its quantity, the grams it converts to, its source row identifier, that row's per-100g values and its contribution.
+  - AC: Given the breakdown, when the contributions are added, then they equal the stated total, and the total divided by the servings is the per-serving figure.
+  - AC: Given an ingredient whose figures are borrowed from a stand-in food, when its line is read, then the substitution is stated on that line.
+
 ## Statistics
 - **FR-16 Progress stats.** The system shows nutrition fulfilment over weekly and monthly windows.
   - AC: Given logged meals over a period, when stats are requested for that period, then aggregated intake versus targets is returned and charted.

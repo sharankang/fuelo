@@ -9,16 +9,33 @@ from app.models import Recipe
 from app.schemas.nutrition import (
     EstimateIn,
     EstimateOut,
+    IngredientBreakdown,
+    NutritionDetail,
     NutritionValueOut,
     RecipeDetail,
     RecipeEquipmentOut,
     RecipeIngredientOut,
     RecipeOption,
 )
-from app.services.nutrition import NutritionValue, aggregate, recipe_totals
+from app.services.nutrition import (
+    NutritionValue,
+    aggregate,
+    recipe_breakdown,
+    recipe_totals,
+)
 from app.services.units import UnitConversionError
 
 router = APIRouter(tags=["nutrition"])
+
+
+def to_detail(value: NutritionValue) -> NutritionDetail:
+    """Working precision: one decimal everywhere, so lines still sum to totals."""
+    return NutritionDetail(
+        calories=round(value.calories, 1),
+        protein_g=round(value.protein_g, 1),
+        carbs_g=round(value.carbs_g, 1),
+        fat_g=round(value.fat_g, 1),
+    )
 
 
 def to_out(value: NutritionValue) -> NutritionValueOut:
@@ -45,6 +62,7 @@ def estimate(body: EstimateIn, db: Session = Depends(get_db)) -> EstimateOut:
 
 
 def build_detail(recipe: Recipe, match_ratio: float = 0.0) -> RecipeDetail:
+    lines, total = recipe_breakdown(recipe)
     _, per_serving = recipe_totals(recipe)
     return RecipeDetail(
         id=recipe.id,
@@ -69,6 +87,27 @@ def build_detail(recipe: Recipe, match_ratio: float = 0.0) -> RecipeDetail:
             RecipeEquipmentOut(id=link.equipment_id, name=link.equipment_item.name)
             for link in recipe.equipment
         ],
+        breakdown=[
+            IngredientBreakdown(
+                id=line.ingredient.id,
+                name=line.ingredient.name,
+                quantity=line.quantity,
+                unit=line.unit,
+                grams=round(line.grams, 1),
+                food_composition_ref=line.ingredient.food_composition_ref,
+                source=line.ingredient.nutrition.source,
+                proxy_note=line.ingredient.proxy_note,
+                per_100g=NutritionDetail(
+                    calories=line.ingredient.nutrition.calories,
+                    protein_g=line.ingredient.nutrition.protein_g,
+                    carbs_g=line.ingredient.nutrition.carbs_g,
+                    fat_g=line.ingredient.nutrition.fat_g,
+                ),
+                contribution=to_detail(line.contribution),
+            )
+            for line in lines
+        ],
+        total=to_detail(total),
     )
 
 

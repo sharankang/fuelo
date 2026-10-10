@@ -668,4 +668,137 @@ void main() {
       expect(summary.dishType, isNotEmpty);
     });
   });
+
+  group('IngredientBreakdown, the verifiable sum', () {
+    Map<String, dynamic> line(
+      String name,
+      double grams,
+      double per100,
+      double contribution, {
+      String ref = 'USDA:168409',
+      String? proxy,
+    }) =>
+        {
+          'id': name.hashCode,
+          'name': name,
+          'quantity': grams,
+          'unit': 'g',
+          'grams': grams,
+          'food_composition_ref': ref,
+          'source': 'USDA SR Legacy 2018-04',
+          'proxy_note': proxy,
+          'per_100g': {
+            'calories': per100,
+            'protein_g': 1.0,
+            'carbs_g': 2.0,
+            'fat_g': 0.5,
+          },
+          'contribution': {
+            'calories': contribution,
+            'protein_g': 1.0,
+            'carbs_g': 2.0,
+            'fat_g': 0.5,
+          },
+        };
+
+    test('a line carries its source row and its arithmetic', () {
+      final parsed = IngredientBreakdown.fromJson(line('Cucumber', 200, 15, 30));
+      expect(parsed.name, 'Cucumber');
+      expect(parsed.grams, 200);
+      expect(parsed.per100g.calories, 15);
+      expect(parsed.contribution.calories, 30);
+      expect(parsed.foodCompositionRef, 'USDA:168409');
+    });
+
+    test('the USDA id is offered without its prefix, for showing', () {
+      final parsed = IngredientBreakdown.fromJson(line('Cucumber', 200, 15, 30));
+      expect(parsed.usdaId, '168409');
+    });
+
+    test('a reference that is not a USDA row yields no id rather than a wrong one', () {
+      final parsed = IngredientBreakdown.fromJson(
+          line('Something', 100, 10, 10, ref: 'IFCT:A001'));
+      expect(parsed.usdaId, isNull);
+    });
+
+    test('a borrowed figure keeps its explanation on the line', () {
+      final parsed = IngredientBreakdown.fromJson(
+          line('Paneer', 150, 174, 261, proxy: 'Paneer has no USDA entry.'));
+      expect(parsed.proxyNote, isNotNull);
+    });
+
+    test('an ordinary line carries no note', () {
+      expect(IngredientBreakdown.fromJson(line('Cucumber', 200, 15, 30)).proxyNote,
+          isNull);
+    });
+
+    test('a detail parses its lines and its total, and they agree', () {
+      final detail = RecipeDetail.fromJson({
+        'id': 1,
+        'key': 'x',
+        'name': 'X',
+        'dietary_category': 'vegan',
+        'dish_type': 'salad',
+        'match_ratio': 1.0,
+        // 48 kcal over 2 servings is 24. The fixture has to obey the same
+        // arithmetic the assertion checks, or it proves nothing.
+        'per_serving': {
+          'calories': 24,
+          'protein_g': 1.0,
+          'carbs_g': 2.0,
+          'fat_g': 0.5,
+        },
+        'servings': 2,
+        'steps': '1. Mix.\n2. Serve.',
+        'ingredients': [
+          {'id': 1, 'name': 'Cucumber', 'quantity': 200, 'unit': 'g'},
+          {'id': 2, 'name': 'Tomato', 'quantity': 100, 'unit': 'g'},
+        ],
+        'equipment': [
+          {'id': 10, 'name': 'no_cook'}
+        ],
+        'breakdown': [
+          line('Cucumber', 200, 15, 30),
+          line('Tomato', 100, 18, 18),
+        ],
+        'total': {
+          'calories': 48.0,
+          'protein_g': 2.0,
+          'carbs_g': 4.0,
+          'fat_g': 1.0,
+        },
+      });
+
+      expect(detail.breakdown.length, 2);
+      final summed =
+          detail.breakdown.fold<double>(0, (a, l) => a + l.contribution.calories);
+      expect(summed, detail.total.calories);
+      // And the headline figure is that total over the servings.
+      expect(detail.total.calories / detail.servings,
+          closeTo(detail.summary.perServing.calories.toDouble(), 0.5));
+    });
+
+    test('a response without a breakdown still parses, it does not crash', () {
+      final detail = RecipeDetail.fromJson({
+        'id': 1,
+        'key': 'x',
+        'name': 'X',
+        'dietary_category': 'vegan',
+        'dish_type': 'salad',
+        'match_ratio': 1.0,
+        'per_serving': {
+          'calories': 40,
+          'protein_g': 1.0,
+          'carbs_g': 2.0,
+          'fat_g': 0.5,
+        },
+        'servings': 2,
+        'steps': '1. Mix.',
+        'ingredients': const [],
+        'equipment': const [],
+      });
+      expect(detail.breakdown, isEmpty);
+      expect(detail.total.calories, 0);
+    });
+  });
 }

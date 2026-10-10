@@ -159,4 +159,9 @@ separate commit.
       chips defaulting to "All". Grouping and filtering are client side over the
       one ranked response; Surprise me passes the active courses to the server,
       which is the only place the draw can happen. A26 extended.
+- [x] **I1 Verifiable nutrition breakdown.** `GET /recipes/{id}` returns the
+      arithmetic behind its total, line by line, with the USDA id, the per-100g
+      row and the grams each quantity converted to. Shown collapsed on recipe
+      detail and on the scan result. Tested to reconcile across all 111
+      recipes. A27, FR-22.
 

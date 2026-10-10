@@ -8,6 +8,7 @@ import 'package:image_picker/image_picker.dart';
 import '../../api/api_client.dart';
 import '../../api/models.dart';
 import '../../state/providers.dart';
+import '../../widgets/nutrition_breakdown.dart';
 import '../../widgets/states.dart';
 
 /// S5. Capture or upload a photo, then show the dish and its per-serving
@@ -408,6 +409,15 @@ class _AssumedIngredients extends ConsumerWidget {
             'Makes ${recipe.servings} ${recipe.servings == 1 ? "serving" : "servings"}. '
             'If what you ate was bigger or smaller, so are the numbers.',
             style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.outline),
+          ),
+          // The estimate on a scan is the figure most worth being able to
+          // check, since the dish itself was a prediction. Same breakdown the
+          // recipe screen shows, from the same response.
+          NutritionBreakdown(
+            lines: recipe.breakdown,
+            total: recipe.total,
+            servings: recipe.servings,
+            perServing: recipe.summary.perServing,
           ),
         ],
       ),
