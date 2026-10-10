@@ -114,3 +114,10 @@ verified by file upload, which FR-12 already lists as an equivalent entry point.
 - Given any period, when the chart is drawn, then the most recent bar always carries a label.
 - Given any period, when the chart is drawn, then the number of labels stays readable rather than one per bar.
 
+## A24 - The pantry shows what is currently selected
+- Given a pantry with ticks and crosses, when the Ingredients tab is opened, then a panel above the catalog lists both, in separate groups labelled with what each means, without the user opening any category.
+- Given the panel, when an item is removed from it, then that item returns to unset, the panel updates at once, and the catalog row below reflects the same state. The write is the same one the catalog row performs.
+- Given a new session starts, when the pantry is read, then the ticked group is empty and the excluded group is unchanged. The panel displays that rule; it does not alter it.
+- Given nothing is selected, when the Ingredients tab is opened, then no panel is shown.
+- Given an item ticked before the dietary preference changed, when the panel is read, then it still appears under the ticked group and can be cleared there.
+

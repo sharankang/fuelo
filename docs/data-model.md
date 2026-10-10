@@ -130,3 +130,17 @@ Ticks on now-excluded ingredients are left alone for the same reason. They are
 harmless, because no dish a vegetarian can be recommended contains chicken, so
 a stale chicken tick can never affect a match ratio. If the user switches back,
 their pantry is as they left it.
+
+## The pantry summary is a view, not a third state
+The Pantry screen lists the user's current ticks and crosses in a panel above
+the catalog. It is worth being explicit that this adds no state: it reads the
+same pantry rows the catalog rows read, and removing an item from it issues the
+same write as tapping that item's control in the list, namely setting it to
+unset.
+
+So the rules above are untouched. Ticks still clear when a new session starts
+and crosses still persist until the user removes them. The panel makes those
+two behaviours visible, by labelling the groups "Clears next session" and
+"Stays until you remove it", which is the part of this screen users most often
+get wrong.
+

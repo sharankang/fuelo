@@ -121,6 +121,160 @@ class _DietNote extends StatelessWidget {
   }
 }
 
+/// What the user has currently selected, above the catalog.
+///
+/// The catalog is 242 items behind eleven collapsed categories. Once a pantry
+/// is filled in there was no way to see what had been chosen without opening
+/// every category and reading the controls one row at a time, which made it
+/// easy to re-tick something already ticked or to forget a cross set weeks ago.
+///
+/// Strictly a view of existing state. It writes through the same notifier the
+/// rows write through, with the same two outcomes, so the tick and cross rules
+/// are untouched: clearing a tick here is the same action as tapping its tick
+/// again in the list, and ticks still clear on a new session while crosses
+/// still persist until the user removes them.
+///
+/// The two groups are kept apart on purpose. They do not mean opposite things:
+/// a tick is a transient "I have this", a cross is a durable "never suggest
+/// this", usually an allergy. Listing them together would flatten exactly the
+/// distinction this screen exists to teach.
+class _SelectionSummary extends StatelessWidget {
+  const _SelectionSummary({
+    required this.ticked,
+    required this.crossed,
+    required this.onClear,
+    this.excludedByDiet = const {},
+  });
+
+  final List<CatalogItem> ticked;
+  final List<CatalogItem> crossed;
+  final ValueChanged<CatalogItem> onClear;
+
+  /// Ids ruled out by the dietary preference. A ticked item can end up here by
+  /// the user changing their preference after ticking it, in which case the
+  /// catalog row loses its controls. Showing it struck through but still
+  /// clearable is the only place left to undo it.
+  final Set<int> excludedByDiet;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    if (ticked.isEmpty && crossed.isEmpty) {
+      return const SizedBox.shrink();
+    }
+
+    final parts = [
+      if (ticked.isNotEmpty) '${ticked.length} you have',
+      if (crossed.isNotEmpty) '${crossed.length} excluded',
+    ];
+
+    return Theme(
+      // The default divider on an ExpansionTile draws a line that reads as the
+      // start of the list below it.
+      data: theme.copyWith(dividerColor: Colors.transparent),
+      child: ExpansionTile(
+        initiallyExpanded: true,
+        tilePadding: const EdgeInsets.symmetric(horizontal: 16),
+        title: Text('Your selections', style: theme.textTheme.titleSmall),
+        subtitle: Text(parts.join(', '), style: theme.textTheme.bodySmall),
+        children: [
+          ConstrainedBox(
+            // Capped so a full pantry cannot push the catalog off the screen.
+            constraints: const BoxConstraints(maxHeight: 210),
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  if (ticked.isNotEmpty)
+                    _group(
+                      context,
+                      heading: 'You have',
+                      hint: 'Clears next session',
+                      icon: Icons.check_circle,
+                      colour: theme.colorScheme.primary,
+                      items: ticked,
+                    ),
+                  if (ticked.isNotEmpty && crossed.isNotEmpty)
+                    const SizedBox(height: 14),
+                  if (crossed.isNotEmpty)
+                    _group(
+                      context,
+                      heading: 'Excluded',
+                      hint: 'Stays until you remove it',
+                      icon: Icons.cancel,
+                      colour: theme.colorScheme.error,
+                      items: crossed,
+                    ),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _group(
+    BuildContext context, {
+    required String heading,
+    required String hint,
+    required IconData icon,
+    required Color colour,
+    required List<CatalogItem> items,
+  }) {
+    final theme = Theme.of(context);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          children: [
+            Icon(icon, size: 16, color: colour),
+            const SizedBox(width: 6),
+            Text('$heading (${items.length})',
+                style: theme.textTheme.labelLarge?.copyWith(color: colour)),
+            const SizedBox(width: 8),
+            Expanded(
+              child: Text(
+                hint,
+                style: theme.textTheme.bodySmall
+                    ?.copyWith(color: theme.colorScheme.outline),
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 6),
+        Wrap(
+          spacing: 6,
+          runSpacing: 2,
+          children: [
+            for (final item in items)
+              // Chip, not InputChip. An InputChip with no onSelected reports
+              // itself to a screen reader as a disabled checkbox, which is
+              // both wrong and discouraging: the chip is a label and the X
+              // beside it is the only control.
+              Chip(
+                label: Text(
+                  item.name,
+                  style: excludedByDiet.contains(item.id)
+                      ? TextStyle(
+                          decoration: TextDecoration.lineThrough,
+                          color: theme.colorScheme.outline,
+                        )
+                      : null,
+                ),
+                visualDensity: VisualDensity.compact,
+                onDeleted: () => onClear(item),
+                deleteIcon: const Icon(Icons.close, size: 16),
+                deleteButtonTooltipMessage: 'Remove $heading: ${item.name}',
+              ),
+          ],
+        ),
+      ],
+    );
+  }
+}
+
 /// One row with the three-state control. Tapping tick or cross again clears it.
 class _PantryRow extends StatelessWidget {
   const _PantryRow({
@@ -321,13 +475,30 @@ class _IngredientsTabState extends ConsumerState<_IngredientsTab> {
             : items
                 .where((item) => item.name.toLowerCase().contains(query))
                 .toList();
-        final excludedCount =
-            items.where((item) => !dietAllows(preference, item.dietaryCategory)).length;
+        final excluded = items
+            .where((item) => !dietAllows(preference, item.dietaryCategory))
+            .map((item) => item.id)
+            .toSet();
+        // Derived from the pantry map on every build, so the panel follows a
+        // tick or a cross made anywhere on the screen without its own state.
+        final selection = splitBySelection(items, current.ingredients);
 
         return Column(
           children: [
             const _Legend(),
-            if (excludedCount > 0) _DietNote(preference: preference!, count: excludedCount),
+            if (excluded.isNotEmpty)
+              _DietNote(preference: preference!, count: excluded.length),
+            _SelectionSummary(
+              ticked: selection.ticked,
+              crossed: selection.crossed,
+              excludedByDiet: excluded,
+              onClear: (item) => _write(
+                context,
+                () => ref
+                    .read(pantryProvider.notifier)
+                    .setIngredient(item.id, PantryState.unset),
+              ),
+            ),
             _SearchField(
               controller: _search,
               onChanged: (value) => setState(() => _query = value),

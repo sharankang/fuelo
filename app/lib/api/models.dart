@@ -49,6 +49,38 @@ class Targets {
       );
 }
 
+/// The catalog items the user has ticked and crossed, split and sorted.
+///
+/// A view of pantry state, nothing more. It reads the same map the rows read
+/// and writes nothing, so the tick and cross rules, including that ticks clear
+/// on a new session and crosses do not, are untouched by it.
+///
+/// Items the user has not touched are absent from both lists, which is what
+/// makes this a summary rather than a second copy of the catalog.
+({List<CatalogItem> ticked, List<CatalogItem> crossed}) splitBySelection(
+  List<CatalogItem> catalog,
+  Map<int, PantryState> states,
+) {
+  final ticked = <CatalogItem>[];
+  final crossed = <CatalogItem>[];
+  for (final item in catalog) {
+    switch (states[item.id]) {
+      case PantryState.tick:
+        ticked.add(item);
+      case PantryState.cross:
+        crossed.add(item);
+      case PantryState.unset:
+      case null:
+        break;
+    }
+  }
+  // Alphabetical, because the catalog order is by category and a summary read
+  // on its own has no category headings to anchor that order to.
+  ticked.sort((a, b) => a.name.compareTo(b.name));
+  crossed.sort((a, b) => a.name.compareTo(b.name));
+  return (ticked: ticked, crossed: crossed);
+}
+
 /// Which nutrient the progress chart is plotting.
 ///
 /// The chart only ever showed calories, which is the least informative of the

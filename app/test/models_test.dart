@@ -423,4 +423,72 @@ void main() {
       expect(niceAxisStep(0), greaterThan(0));
     });
   });
+
+  group('splitBySelection, the pantry summary', () {
+    const catalog = [
+      CatalogItem(id: 1, name: 'Onion'),
+      CatalogItem(id: 2, name: 'Peanuts'),
+      CatalogItem(id: 3, name: 'Apple'),
+      CatalogItem(id: 4, name: 'Tomato'),
+      CatalogItem(id: 5, name: 'Garlic'),
+    ];
+
+    test('ticked and crossed are separated, never merged', () {
+      final split = splitBySelection(catalog, {
+        1: PantryState.tick,
+        4: PantryState.tick,
+        2: PantryState.cross,
+      });
+      expect(split.ticked.map((i) => i.name), ['Onion', 'Tomato']);
+      expect(split.crossed.map((i) => i.name), ['Peanuts']);
+    });
+
+    test('untouched items appear in neither list', () {
+      final split = splitBySelection(catalog, {1: PantryState.tick});
+      final named = [...split.ticked, ...split.crossed].map((i) => i.name);
+      expect(named, isNot(contains('Apple')));
+      expect(named, isNot(contains('Garlic')));
+      expect(named.length, 1);
+    });
+
+    test('an explicit unset counts as untouched, same as an absent key', () {
+      final split = splitBySelection(catalog, {
+        1: PantryState.unset,
+        2: PantryState.tick,
+      });
+      expect(split.ticked.map((i) => i.name), ['Peanuts']);
+      expect(split.crossed, isEmpty);
+    });
+
+    test('each group is alphabetical, since the summary has no category headings', () {
+      final split = splitBySelection(catalog, {
+        4: PantryState.tick,
+        1: PantryState.tick,
+        3: PantryState.tick,
+        5: PantryState.cross,
+        2: PantryState.cross,
+      });
+      expect(split.ticked.map((i) => i.name), ['Apple', 'Onion', 'Tomato']);
+      expect(split.crossed.map((i) => i.name), ['Garlic', 'Peanuts']);
+    });
+
+    test('an empty pantry gives two empty groups, not an error', () {
+      final split = splitBySelection(catalog, const {});
+      expect(split.ticked, isEmpty);
+      expect(split.crossed, isEmpty);
+    });
+
+    test('it is a view: the pantry state it reads is not modified', () {
+      final states = {1: PantryState.tick, 2: PantryState.cross};
+      final before = Map<int, PantryState>.from(states);
+      splitBySelection(catalog, states);
+      expect(states, before);
+    });
+
+    test('an empty catalog is handled, not assumed away', () {
+      final split = splitBySelection(const [], {1: PantryState.tick});
+      expect(split.ticked, isEmpty);
+      expect(split.crossed, isEmpty);
+    });
+  });
 }

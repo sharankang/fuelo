@@ -138,4 +138,9 @@ separate commit.
       scores out of ten. All three periods now use the same written-date helper,
       and ticks are counted back from the most recent bar so today is always
       labelled. A23, A21 retitled.
+- [x] **H2 Pantry selection summary.** A collapsible "Your selections" panel
+      above the ingredient catalog, listing ticked and crossed items in separate
+      labelled groups, each removable in place, derived from pantry state on
+      every build. No new state and no change to tick/cross or session rules.
+      Equipment deliberately excluded: six rows, all visible already. A24.
 
