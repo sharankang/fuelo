@@ -3,6 +3,7 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
 import '../api/api_client.dart';
 import '../api/models.dart';
+import 'session_marker.dart';
 
 final apiClientProvider = Provider<ApiClient>((ref) => ApiClient());
 
@@ -21,7 +22,7 @@ class AuthState {
 }
 
 /// Owns the token, decides which shell the app shows, and calls
-/// POST /me/session/start exactly once per launch.
+/// POST /me/session/start exactly once per run of the app.
 class AuthController extends Notifier<AuthState> {
   static const _tokenKey = 'fuelo_token';
 
@@ -46,15 +47,28 @@ class AuthController extends Notifier<AuthState> {
       return;
     }
     _api.setToken(token);
-    await _afterAuthenticated();
+    // Restoring a stored token is not an authentication. Whether it also starts
+    // a session depends on whether this run already has one, which is what the
+    // marker answers.
+    await _afterAuthenticated(isNewLogin: false);
   }
 
-  /// A launch is a new session, so ticks are cleared here and crosses survive.
-  /// Deliberately not called on resume: coming back from the background is the
-  /// same session and must keep its ticks (docs/data-model.md).
-  Future<void> _afterAuthenticated() async {
+  /// Clears ticks and keeps crosses when, and only when, a new session begins
+  /// (FR-7, A3, A4, docs/data-model.md).
+  ///
+  /// A new login always begins one. A run that has not started a session yet
+  /// does too, which covers a cold start. Everything else, and that includes
+  /// switching tabs, pulling to refresh, a provider rebuilding and a page
+  /// reload on web, leaves the ticks alone.
+  Future<void> _startSessionIfNeeded({required bool isNewLogin}) async {
+    if (!isNewLogin && SessionMarker.hasStarted()) return;
+    await _api.startSession();
+    SessionMarker.markStarted();
+  }
+
+  Future<void> _afterAuthenticated({required bool isNewLogin}) async {
     try {
-      await _api.startSession();
+      await _startSessionIfNeeded(isNewLogin: isNewLogin);
       final envelope = await _api.profile();
       ref.invalidate(pantryProvider);
       state = AuthState(
@@ -73,7 +87,7 @@ class AuthController extends Notifier<AuthState> {
     final token = await call();
     await _storage.write(key: _tokenKey, value: token);
     _api.setToken(token);
-    await _afterAuthenticated();
+    await _afterAuthenticated(isNewLogin: true);
   }
 
   Future<void> signUp(String email, String password) =>
@@ -88,6 +102,9 @@ class AuthController extends Notifier<AuthState> {
   Future<void> signOut() async {
     await _storage.delete(key: _tokenKey);
     _api.setToken(null);
+    // The next login is a new session by definition, and clearing the marker
+    // means a cold start after signing out is one too.
+    SessionMarker.clear();
     ref.invalidate(profileProvider);
     ref.invalidate(pantryProvider);
     ref.invalidate(recommendationsProvider);

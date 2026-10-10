@@ -63,3 +63,20 @@ Build in this order. Each task lists the specs it satisfies and its definition o
 ## Deferred (post-MVP, do not start without owner say-so)
 - iOS/Xcode build. Docker/AWS deploy. Conversational assistant.
 - (Training the real classifier was moved out of Deferred and completed, see T3.2.)
+
+## F - Fixes from user testing (web)
+
+Found by the owner testing the web app, not by the build plan. Each one is a
+separate commit.
+
+- [x] **F1 Session-scoped pantry ticks.** `POST /me/session/start` fired on every
+      browser reload, so refreshing the page emptied the pantry. It now fires
+      once per run of the app, and always on a new login. A4 restated.
+- [ ] **F2 Ingredient search.** Filter box over the loaded ingredient catalog.
+- [ ] **F3 Honest low-confidence handling.** An explicit unsure state rather than
+      presenting a weak prediction as an identification.
+- [ ] **F4 Assumed ingredients on the scan result.** Show what the estimate was
+      computed from.
+- [ ] **F5 Dietary preference applied to ingredients and dishes.**
+- [ ] **F6 Surface logged meals.** A visible list of the day's entries.
+- [ ] **F7 Daily period in Stats.**

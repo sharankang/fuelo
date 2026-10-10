@@ -37,7 +37,7 @@ Aggregate `meal_logs` vs the profile's targets over weekly / monthly / custom wi
 
 `specs/02-api.md` allows either an inferred session boundary or an explicit
 endpoint, and requires the choice to be documented. Fuelo uses the **explicit
-`POST /me/session/start`**, which the app calls once on launch.
+`POST /me/session/start`**, which the app calls once per run.
 
 Why explicit rather than inferred:
 - A server cannot reliably observe an app relaunch. The token outlives the
@@ -52,8 +52,36 @@ Behaviour: delete this user's `user_pantry` and `user_equipment` rows whose stat
 is `tick`; leave every `cross` row untouched. The response reports how many rows
 of each kind were cleared, which is what makes the effect assertable in a test.
 
-The app must call it on launch and not on resume, since a backgrounded app coming
-back to the foreground is the same session and should keep its ticks.
+### What counts as a new session (revised after web testing)
+
+The endpoint is the trigger. The remaining question is when the app calls it,
+and the first answer, "on launch", turned out to be wrong on web.
+
+A browser reload is a launch. Every refresh re-ran the whole startup path, so a
+user who ticked twenty-five ingredients and then refreshed lost all of them, and
+opening the app in a second tab wiped the first tab's pantry. That is not a
+session boundary in any sense the user would recognise, and it made the pantry
+feel like it was losing data at random.
+
+The rule now is that a session belongs to a **run of the app**, and the app asks
+one question before clearing: has this run already started a session?
+
+| Event | New session? | Why |
+|---|---|---|
+| Log in or sign up | Yes, always | A new sitting, possibly a different user. |
+| Cold start: first load of a tab, or an app process launch | Yes | Nothing is carried over from before. |
+| Page reload in the same tab | No | Same run, same sitting. |
+| Switching tabs, pulling to refresh, a provider rebuilding | No | Not a launch at all. |
+| Returning from the background | No | A backgrounded app is the same session. |
+
+`SessionMarker` (`app/lib/state/session_marker.dart`) answers the question. It
+is scoped to the run on both platforms: `sessionStorage` on web, which survives
+a reload of the tab and dies with it, and a static field on mobile, where a
+process launch is already a clean slate. Signing out clears it, so the next
+login is unambiguously a new session.
+
+A login clears ticks whether or not the marker is set, which is what keeps A4
+true no matter how the user got to the login screen.
 
 ### Why "unset" is not a stored state
 The wire vocabulary has three values (`tick`, `cross`, `unset`) but the database

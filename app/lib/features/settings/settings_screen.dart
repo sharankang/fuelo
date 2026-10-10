@@ -46,6 +46,7 @@ class SettingsScreen extends ConsumerWidget {
             leading: const Icon(Icons.logout),
             title: const Text('Sign out'),
             onTap: () async {
+              final navigator = Navigator.of(context);
               final confirmed = await confirmAction(
                 context,
                 title: 'Sign out?',
@@ -53,7 +54,12 @@ class SettingsScreen extends ConsumerWidget {
                     'will be here when you log back in.',
                 confirmLabel: 'Sign out',
               );
-              if (confirmed) ref.read(authProvider.notifier).signOut();
+              if (!confirmed) return;
+              // Settings is a pushed route, so swapping the root to the auth
+              // screen leaves it sitting on top and still tappable. Pop back to
+              // the root first, then sign out.
+              navigator.popUntil((route) => route.isFirst);
+              await ref.read(authProvider.notifier).signOut();
             },
           ),
           const Divider(height: 1),

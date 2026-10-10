@@ -24,8 +24,10 @@ verified by file upload, which FR-12 already lists as an equivalent entry point.
 ## A3 - Allergy exclusion persists
 - Given the user crosses an ingredient (for example peanuts), when recommendations are generated, then no dish containing peanuts appears; and when the app is reopened in a new session, then peanuts remain crossed.
 
-## A4 - Tick resets
-- Given the user ticked several ingredients, when a new session starts, then those ticks are cleared while crosses remain.
+## A4 - Ticks clear on a new login, not on navigation
+- Given the user ticked several ingredients, when they log in again, then those ticks are cleared while crosses remain.
+- Given the user ticked several ingredients, when they switch tabs, refresh a screen or reload the page in the same browser tab, then every tick is still there.
+- See docs/data-model.md for what counts as a new session and why a browser reload does not.
 
 ## A5 - Gap-filler
 - Given the pantry is one ingredient short of several dishes, when recommendations are generated, then a gap-filler banner names one ingredient to buy and how many dishes it unlocks.
