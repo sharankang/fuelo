@@ -154,5 +154,9 @@ separate commit.
       recipe's ingredients and method rather than its name. NOT NULL with no
       default; the seed raises on an untyped recipe. Exposed on every recipe
       summary, with an optional course filter on the recommendation list and on
-      Surprise me. Ranking, feasibility and the gap filler are untouched. A26.
+      Surprise me. Ranking, feasibility and the gap filler are untouched. A26.- [x] **H5 Grouped and filterable Recommend screen.** Dish-type headers over the
+      ranked list, with the gap-filler banner above the grouping, and filter
+      chips defaulting to "All". Grouping and filtering are client side over the
+      one ranked response; Surprise me passes the active courses to the server,
+      which is the only place the draw can happen. A26 extended.
 

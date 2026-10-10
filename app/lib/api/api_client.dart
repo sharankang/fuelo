@@ -167,8 +167,11 @@ class ApiClient {
   /// Null means nothing is feasible, which is an ordinary answer rather than an
   /// error, so the caller shows the same empty state the recommendation list
   /// shows instead of an error.
-  Future<RecipeDetail?> surpriseMe() async => surpriseDishFromJson(
-        await _post('/recommendations/surprise') as Map<String, dynamic>,
+  Future<RecipeDetail?> surpriseMe({Set<String> dishTypes = const {}}) async =>
+      surpriseDishFromJson(
+        await _post('/recommendations/surprise', {
+          if (dishTypes.isNotEmpty) 'dish_types': dishTypes.toList(),
+        }) as Map<String, dynamic>,
       );
 
   /// Every dish in the database, for naming one by hand when the classifier

@@ -181,8 +181,14 @@ class PantryController extends AsyncNotifier<Pantry> {
 final pantryProvider =
     AsyncNotifierProvider<PantryController, Pantry>(PantryController.new);
 
+/// The whole feasible set, not a page of it.
+///
+/// The screen groups by course and filters by course on the client, which the
+/// dish_type on every summary is there to allow. Both need every feasible dish
+/// in hand: at a limit of 30 the quieter courses would be cut off the end and a
+/// filter would show an empty group for a course the user can actually cook.
 final recommendationsProvider = FutureProvider<Recommendations>(
-  (ref) => ref.watch(apiClientProvider).recommendations(limit: 30),
+  (ref) => ref.watch(apiClientProvider).recommendations(limit: 500),
 );
 
 /// One recipe in full, including its ingredient list.
@@ -245,6 +251,28 @@ class StatsPeriod extends Notifier<StatsView> {
   void setDay(DateTime day) =>
       state = state.copyWith(day: DateTime(day.year, day.month, day.day));
 }
+
+/// Courses the user has narrowed the Recommend list to. Empty means "All",
+/// which is the default the screen opens on.
+///
+/// Filtering happens on the client, over the list already fetched, so a chip
+/// tap is instant and costs no request. The server takes the same filter, but
+/// only Surprise me needs it there, because the draw happens on the server.
+class SelectedDishTypes extends Notifier<Set<String>> {
+  @override
+  Set<String> build() => const {};
+
+  void toggle(String dishType) {
+    final next = {...state};
+    next.contains(dishType) ? next.remove(dishType) : next.add(dishType);
+    state = next;
+  }
+
+  void clear() => state = const {};
+}
+
+final selectedDishTypesProvider =
+    NotifierProvider<SelectedDishTypes, Set<String>>(SelectedDishTypes.new);
 
 final statsPeriodProvider =
     NotifierProvider<StatsPeriod, StatsView>(StatsPeriod.new);

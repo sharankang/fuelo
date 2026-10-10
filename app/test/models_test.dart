@@ -553,4 +553,119 @@ void main() {
           PantryState.unset);
     });
   });
+
+  group('groupByDishType, the Recommend screen grouping', () {
+    RecipeSummary dish(String key, String type, {double ratio = 1.0}) =>
+        RecipeSummary(
+          id: key.hashCode,
+          key: key,
+          name: key,
+          dietaryCategory: 'vegan',
+          dishType: type,
+          matchRatio: ratio,
+          perServing: NutritionValue.zero,
+        );
+
+    test('dishes keep their ranked order inside a group', () {
+      final groups = groupByDishType([
+        dish('curry', 'main_course'),
+        dish('dal', 'main_course'),
+        dish('pulao', 'main_course'),
+      ]);
+      expect(groups.single.dishes.map((d) => d.key), ['curry', 'dal', 'pulao']);
+    });
+
+    test('groups come in the order their best dish appeared', () {
+      // The top recommendation is a snack, so snacks head the screen even
+      // though mains are the bigger group.
+      final groups = groupByDishType([
+        dish('pakode', 'snack'),
+        dish('curry', 'main_course'),
+        dish('chai', 'beverage'),
+        dish('dal', 'main_course'),
+      ]);
+      expect(groups.map((g) => g.dishType), ['snack', 'main_course', 'beverage']);
+      expect(groups[1].dishes.map((d) => d.key), ['curry', 'dal']);
+    });
+
+    test('every dish lands in exactly one group, none dropped', () {
+      final dishes = [
+        dish('a', 'main_course'),
+        dish('b', 'salad'),
+        dish('c', 'main_course'),
+        dish('d', 'dessert'),
+      ];
+      final groups = groupByDishType(dishes);
+      final flattened = groups.expand((g) => g.dishes).map((d) => d.key).toList();
+      expect(flattened.length, dishes.length);
+      expect(flattened.toSet(), dishes.map((d) => d.key).toSet());
+    });
+
+    test('an empty list gives no groups rather than one empty one', () {
+      expect(groupByDishType(const []), isEmpty);
+    });
+
+    test('a course the app does not know still gets its own group', () {
+      final groups = groupByDishType([dish('x', 'amuse_bouche')]);
+      expect(groups.single.dishType, 'amuse_bouche');
+    });
+  });
+
+  group('dishTypeLabel', () {
+    test('every stored course reads as words', () {
+      const expected = {
+        'main_course': 'Main course',
+        'breakfast': 'Breakfast',
+        'salad': 'Salad',
+        'soup': 'Soup',
+        'snack': 'Snack or starter',
+        'side': 'Bread and sides',
+        'dessert': 'Dessert',
+        'beverage': 'Beverage',
+      };
+      expected.forEach((wire, label) => expect(dishTypeLabel(wire), label));
+    });
+
+    test('an unknown course degrades to readable text, never to a raw key', () {
+      expect(dishTypeLabel('amuse_bouche'), 'Amuse bouche');
+      expect(dishTypeLabel('amuse_bouche').contains('_'), isFalse);
+    });
+  });
+
+  group('RecipeSummary dish type', () {
+    test('the course is parsed from the recommendation response', () {
+      final summary = RecipeSummary.fromJson({
+        'id': 1,
+        'key': 'kulfi',
+        'name': 'Kulfi',
+        'dietary_category': 'veg',
+        'dish_type': 'dessert',
+        'match_ratio': 0.8,
+        'per_serving': {
+          'calories': 210,
+          'protein_g': 5.0,
+          'carbs_g': 28.0,
+          'fat_g': 9.0,
+        },
+      });
+      expect(summary.dishType, 'dessert');
+    });
+
+    test('a response without the field still parses, it does not crash', () {
+      final summary = RecipeSummary.fromJson({
+        'id': 1,
+        'key': 'x',
+        'name': 'X',
+        'dietary_category': 'vegan',
+        'match_ratio': 1.0,
+        'per_serving': {
+          'calories': 1,
+          'protein_g': 0.0,
+          'carbs_g': 0.0,
+          'fat_g': 0.0,
+        },
+      });
+      expect(summary.dishType, isNotEmpty);
+    });
+  });
 }

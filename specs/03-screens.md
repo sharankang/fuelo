@@ -49,7 +49,11 @@ Bottom navigation with five tabs: Home, Pantry, Recommend, Meals, Stats. Scan is
 - Ingredients outside the user's dietary preference are drawn struck through, labelled "Not in your diet" and have no tick or cross controls, with a banner above saying how many and where to change the setting. They are not written as crosses: the exclusion is derived from the profile, so changing the preference in Settings updates the list at once and leaves no stored state behind.
 
 ## S4 - Recommendations
-- List of ranked dishes (name, dietary tag, match ratio, per-serving calories). A gap-filler banner at top when present ("Buy X to unlock N more dishes").
+- List of ranked dishes (name, dietary tag, match ratio, per-serving calories), grouped under dish-type headers with a count. A gap-filler banner at top when present ("Buy X to unlock N more dishes"), above the grouping and never inside it, because it describes the pantry rather than any one course.
+- Ranking is preserved twice: dishes keep the recommender's order inside a group, and the groups come in the order their best dish appeared, so the screen still opens on the top recommendation rather than on whichever course sorts first.
+- Filter chips below the banner narrow the list to one or more courses. "All" is the default and clears the rest. Only courses actually present in the feasible set get a chip, so no chip leads to an empty screen, and the row is hidden entirely when only one course is feasible.
+- Filtering and grouping happen on the client, over the single ranked response, which is what `dish_type` on every summary is for. A chip tap costs no request.
+- Surprise me passes the active courses to the server, so a draw taken from a filtered screen stays within what the user is looking at. When that course has nothing feasible it says so specifically, rather than implying the whole pantry is empty.
 - Tapping a dish opens Recipe Detail: ingredients, steps, required equipment, per-serving nutrition, and a "Save to Saved Recommendations" action. Steps render as a numbered list, one step per line, because that is the only form a recipe is read in while actually cooking.
 - A "Surprise me" action in the app bar opens a screen that asks the server for one dish chosen at random from the feasible set and shows its full recipe, with a control to draw again. It renders the same recipe body the detail screen does, so the two cannot drift apart.
 - Calls: `POST /recommendations`, `POST /recommendations/surprise`, `GET /recipes/{id}`, `POST /me/meals {kind:recommended}`.

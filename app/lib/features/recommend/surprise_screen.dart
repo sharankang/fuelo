@@ -27,7 +27,15 @@ class _SurpriseScreenState extends ConsumerState<SurpriseScreen> {
     _pick = _draw();
   }
 
-  Future<RecipeDetail?> _draw() => ref.read(apiClientProvider).surpriseMe();
+  /// The courses the Recommend screen is currently narrowed to, if any.
+  ///
+  /// Read at draw time rather than stored, so a surprise taken from a screen
+  /// filtered to desserts is a dessert. Ignoring the filter the user is looking
+  /// at would read as the button being broken.
+  Set<String> get _courses => ref.read(selectedDishTypesProvider);
+
+  Future<RecipeDetail?> _draw() =>
+      ref.read(apiClientProvider).surpriseMe(dishTypes: _courses);
 
   void _again() => setState(() => _pick = _draw());
 
@@ -48,12 +56,27 @@ class _SurpriseScreenState extends ConsumerState<SurpriseScreen> {
             final dish = snapshot.data;
             if (dish == null) {
               // Nothing feasible is not an error, so this is the same empty
-              // state Recommend shows rather than a failure message.
+              // state Recommend shows rather than a failure message. When a
+              // course filter is the reason, say so: the pantry may be fine and
+              // it is only this course that has nothing in it.
+              if (_courses.isNotEmpty) {
+                return EmptyView(
+                  icon: Icons.no_meals_outlined,
+                  title: 'Nothing in that course yet',
+                  message: 'You can cook plenty, just nothing filed under '
+                      '${_courses.map(dishTypeLabel).join(' or ')}. '
+                      'Clear the filter on Recommended to draw from everything.',
+                );
+              }
               return const NothingFeasibleView();
             }
             return RecipeDetailBody(
               detail: dish,
-              header: _AgainCard(name: dish.summary.name, onAgain: _again),
+              header: _AgainCard(
+                name: dish.summary.name,
+                courses: _courses,
+                onAgain: _again,
+              ),
             );
           },
         ),
@@ -63,9 +86,14 @@ class _SurpriseScreenState extends ConsumerState<SurpriseScreen> {
 }
 
 class _AgainCard extends StatelessWidget {
-  const _AgainCard({required this.name, required this.onAgain});
+  const _AgainCard({
+    required this.name,
+    required this.courses,
+    required this.onAgain,
+  });
 
   final String name;
+  final Set<String> courses;
   final VoidCallback onAgain;
 
   @override
@@ -91,7 +119,13 @@ class _AgainCard extends StatelessWidget {
                       ?.copyWith(color: theme.colorScheme.onPrimaryContainer),
                 ),
                 Text(
-                  'Picked at random from what you can cook right now.',
+                  // Phrased so it reads for every label. "from the Dessert you
+                  // can cook" is awkward and "from the Bread and sides you can
+                  // cook" is worse; naming the filter first avoids both.
+                  courses.isEmpty
+                      ? 'Picked at random from what you can cook right now.'
+                      : 'Filtered to ${courses.map(dishTypeLabel).join(' and ')}, '
+                          'picked at random from what you can cook.',
                   style: theme.textTheme.bodySmall
                       ?.copyWith(color: theme.colorScheme.onPrimaryContainer),
                 ),

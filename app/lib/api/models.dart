@@ -320,6 +320,7 @@ class RecipeSummary {
     required this.key,
     required this.name,
     required this.dietaryCategory,
+    required this.dishType,
     required this.matchRatio,
     required this.perServing,
   });
@@ -328,6 +329,12 @@ class RecipeSummary {
   final String key;
   final String name;
   final String dietaryCategory;
+
+  /// The course this dish belongs to, as the wire value. Kept as a string
+  /// rather than an enum so a course added on the server later groups under its
+  /// own heading instead of crashing the screen or vanishing from the list.
+  final String dishType;
+
   final double matchRatio;
   final NutritionValue perServing;
 
@@ -336,6 +343,7 @@ class RecipeSummary {
         key: json['key'] as String,
         name: json['name'] as String,
         dietaryCategory: json['dietary_category'] as String,
+        dishType: json['dish_type'] as String? ?? 'main_course',
         matchRatio: (json['match_ratio'] as num).toDouble(),
         perServing: NutritionValue.fromJson(json['per_serving'] as Map<String, dynamic>),
       );
@@ -401,6 +409,46 @@ RecipeDetail? surpriseDishFromJson(Map<String, dynamic> json) {
   final dish = json['dish'];
   if (dish == null) return null;
   return RecipeDetail.fromJson(dish as Map<String, dynamic>);
+}
+
+/// How a course is written on screen.
+///
+/// Falls back to a prettified version of the wire value, so a course added on
+/// the server before the app knows about it still reads as words.
+String dishTypeLabel(String wire) => switch (wire) {
+      'main_course' => 'Main course',
+      'breakfast' => 'Breakfast',
+      'salad' => 'Salad',
+      'soup' => 'Soup',
+      'snack' => 'Snack or starter',
+      'side' => 'Bread and sides',
+      'dessert' => 'Dessert',
+      'beverage' => 'Beverage',
+      _ => wire.replaceAll('_', ' ').replaceRange(0, 1, wire[0].toUpperCase()),
+    };
+
+/// The ranked list, split into one group per course.
+///
+/// Order is preserved twice over, which is the whole point. Within a group the
+/// dishes keep the order the recommender ranked them in, and the groups
+/// themselves come in the order their best dish appeared, so the screen still
+/// opens on the top recommendation rather than on whichever course happens to
+/// sort first alphabetically.
+List<({String dishType, List<RecipeSummary> dishes})> groupByDishType(
+  List<RecipeSummary> dishes,
+) {
+  final order = <String>[];
+  final grouped = <String, List<RecipeSummary>>{};
+  for (final dish in dishes) {
+    final group = grouped.putIfAbsent(dish.dishType, () {
+      order.add(dish.dishType);
+      return [];
+    });
+    group.add(dish);
+  }
+  return [
+    for (final type in order) (dishType: type, dishes: grouped[type]!),
+  ];
 }
 
 class GapFiller {

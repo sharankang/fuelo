@@ -139,5 +139,8 @@ verified by file upload, which FR-12 already lists as an equivalent entry point.
 - Given a crossed ingredient, when a dish-type filter is also applied, then feasibility still wins and no dish using that ingredient is returned.
 - Given an unrecognised dish type, when it is sent, then the request is rejected with a readable sentence naming the field, not a list index.
 - Given a dish type is active, when the user asks to be surprised, then the pick is of that type and still drawn from the feasible set. With no type active it draws from every course.
-- Given a dish type with nothing feasible, when the user asks to be surprised, then the answer is a 200 with a null dish, the same contract as the unfiltered empty case.
+- Given a dish type with nothing feasible, when the user asks to be surprised, then the answer is a 200 with a null dish, the same contract as the unfiltered empty case, and the screen says it is the course that is empty rather than the pantry.
+- Given the Recommend screen, when results are shown, then they appear under dish-type headers, with the recommender's order kept inside each group and the group holding the top-ranked dish first.
+- Given the Recommend screen, when a dish-type chip is selected, then only dishes of that course remain, the gap-filler banner is unchanged and still at the top, and no further request is made.
+- Given the Recommend screen, when "All" is selected, then every course is shown again. It is the state the screen opens in.
 
