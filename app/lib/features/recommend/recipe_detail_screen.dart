@@ -104,7 +104,7 @@ class RecipeDetailBody extends ConsumerWidget {
         const SizedBox(height: 24),
         Text('Steps', style: theme.textTheme.titleMedium),
         const SizedBox(height: 8),
-        Text(detail.steps, style: theme.textTheme.bodyLarge),
+        RecipeSteps(steps: detail.steps),
         const SizedBox(height: 28),
         FilledButton.icon(
           icon: const Icon(Icons.bookmark_add_outlined),
@@ -153,3 +153,42 @@ String equipmentLabel(String name) => switch (name) {
       'induction' => 'Stovetop',
       _ => '${name[0].toUpperCase()}${name.substring(1)}',
     };
+
+/// Renders the instructions as the numbered sequence they are.
+///
+/// The steps arrive as one string with a numbered line per step. Dropping that
+/// into a single Text widget technically shows it, but every step runs into the
+/// next and the numbering stops doing its job. Splitting on the line break and
+/// giving each step its own row is what makes a long recipe followable while
+/// cooking, which is the only situation it is ever read in.
+class RecipeSteps extends StatelessWidget {
+  const RecipeSteps({super.key, required this.steps});
+
+  final String steps;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final lines = steps
+        .split('\n')
+        .map((line) => line.trim())
+        .where((line) => line.isNotEmpty)
+        .toList();
+
+    // A recipe that is not in the numbered format still has to render.
+    if (lines.length < 2) {
+      return Text(steps, style: theme.textTheme.bodyLarge);
+    }
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        for (final line in lines)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 12),
+            child: Text(line, style: theme.textTheme.bodyLarge),
+          ),
+      ],
+    );
+  }
+}

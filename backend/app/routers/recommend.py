@@ -16,7 +16,11 @@ router = APIRouter(tags=["recommendations"])
 
 
 class RecommendIn(BaseModel):
-    limit: int = Field(default=DEFAULT_LIMIT, ge=1, le=100)
+    # The ceiling has to stay above the size of the recipe catalog. At 100 it
+    # sat below it, so a caller asking for "everything feasible" silently got a
+    # truncated list and could not tell the difference between a dish being
+    # excluded and a dish being cut off the end.
+    limit: int = Field(default=DEFAULT_LIMIT, ge=1, le=500)
 
 
 class GapFillerOut(BaseModel):

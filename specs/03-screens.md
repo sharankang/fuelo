@@ -43,7 +43,7 @@ Bottom navigation with five tabs: Home, Pantry, Recommend, Meals, Stats. Scan is
 
 ## S4 - Recommendations
 - List of ranked dishes (name, dietary tag, match ratio, per-serving calories). A gap-filler banner at top when present ("Buy X to unlock N more dishes").
-- Tapping a dish opens Recipe Detail: ingredients, steps, required equipment, per-serving nutrition, and a "Save to Saved Recommendations" action.
+- Tapping a dish opens Recipe Detail: ingredients, steps, required equipment, per-serving nutrition, and a "Save to Saved Recommendations" action. Steps render as a numbered list, one step per line, because that is the only form a recipe is read in while actually cooking.
 - A "Surprise me" action in the app bar opens a screen that asks the server for one dish chosen at random from the feasible set and shows its full recipe, with a control to draw again. It renders the same recipe body the detail screen does, so the two cannot drift apart.
 - Calls: `POST /recommendations`, `POST /recommendations/surprise`, `GET /recipes/{id}`, `POST /me/meals {kind:recommended}`.
 - States: empty ("nothing feasible yet, tick some ingredients"); loading; error. Surprise me shares that same empty state rather than defining its own, because it is answering the same question. [FR-8, FR-9, FR-10, FR-11, FR-14, FR-19]

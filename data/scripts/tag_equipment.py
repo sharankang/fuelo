@@ -8,6 +8,11 @@ Most specific match wins: air-fryer phrases are matched and then masked out of t
 text before the stovetop rules run, so "air fry" does not also tag induction.
 
 A recipe with no heat verb at all is tagged no_cook.
+
+Ingredient names that happen to contain a cooking verb are masked out before any
+rule runs. "Baking soda" is an ingredient, not an instruction to use an oven,
+and tagging dhokla as oven-baked because its batter calls for soda would have
+made the recipe unreachable for anyone without an oven ticked.
 """
 
 import re
@@ -25,12 +30,18 @@ RULES: list[tuple[str, list[str]]] = [
     ]),
 ]
 
+# Ingredient names containing a word that a rule below would otherwise fire on.
+# Masked out of the text first, so they can never be read as an instruction.
+INGREDIENT_PHRASES = [r"baking soda", r"baking powder"]
+
 NO_COOK = "no_cook"
 
 
 def tag(steps: str) -> list[str]:
     """Return the sorted list of equipment names a recipe's steps imply."""
     text = steps.lower()
+    for phrase in INGREDIENT_PHRASES:
+        text = re.sub(phrase, " ", text)
     found: list[str] = []
     for name, patterns in RULES:
         matched = False

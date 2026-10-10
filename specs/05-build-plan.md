@@ -110,4 +110,10 @@ separate commit.
       than proxied (fresh methi, dry pinto) because no close stand-in exists.
       `ingredients.proxy_note` added by migration so a borrowed figure is
       traceable from the database. A19.
+- [x] **G3 Recipes expanded and rewritten, 80 -> 111.** All 80 existing recipes
+      rewritten from one-paragraph summaries into numbered multi-step
+      instructions, with equipment tags verified unchanged for every one. 31 new
+      dishes drawing on the expanded ingredient catalogue. Five recipes whose
+      declared diet was more permissive than their ingredients allow corrected.
+      A20.
 

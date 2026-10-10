@@ -4,7 +4,7 @@
     "name": "Cucumber and tomato salad",
     "dietary_category": "vegan",
     "servings": 2,
-    "steps": "Chop the cucumber, tomato and onion. Toss with lemon juice, salt and black pepper. Assemble in a bowl and serve chilled.",
+    "steps": "1. Dice the cucumber and tomato into roughly 1 cm pieces and put them in a mixing bowl.\n2. Slice the onion as thinly as you can and add it. Thin slices lose their raw bite in the dressing; thick ones do not.\n3. Squeeze the lemon over the vegetables and add the olive oil, salt and black pepper.\n4. Toss until everything is coated, then taste and adjust the salt and lemon.\n5. Rest the salad in the fridge for 10 minutes so the flavours come together, then toss once more and serve chilled.",
     "ingredients": [
       {
         "name": "Cucumber",
@@ -48,7 +48,7 @@
     "name": "Yogurt bowl with fruit and nuts",
     "dietary_category": "veg",
     "servings": 1,
-    "steps": "Spoon the yogurt into a bowl. Slice the banana over it. Mix in honey, then scatter almonds and chia seeds on top. No cooking needed.",
+    "steps": "1. Spoon the yogurt into a bowl and level the surface with the back of the spoon.\n2. Peel the banana and slice it into coins, laying them over the yogurt.\n3. Drizzle the honey over the fruit, then fold it gently through the top third of the yogurt so it is not all in one place.\n4. Roughly chop the almonds and scatter them over with the chia seeds.\n5. Serve at once, while the almonds are still crisp.",
     "ingredients": [
       {
         "name": "Yogurt",
@@ -82,7 +82,7 @@
     "name": "Mung bean sprout salad",
     "dietary_category": "vegan",
     "servings": 2,
-    "steps": "Toss the sprouted mung beans with chopped onion, tomato, green chilli and coriander leaves. Mix in lemon juice and salt. Assemble and serve.",
+    "steps": "1. Rinse the sprouted mung beans under cold water and drain them thoroughly in a sieve.\n2. Finely chop the onion and tomato, deseed and mince the green chilli, and chop the coriander leaves.\n3. Combine the sprouts with the chopped vegetables in a bowl.\n4. Squeeze in the lemon, add the salt, and toss well.\n5. Taste and adjust, then serve within the hour, before the lemon softens the sprouts.",
     "ingredients": [
       {
         "name": "Mung beans",
@@ -126,7 +126,7 @@
     "name": "Peanut chaat",
     "dietary_category": "vegan",
     "servings": 2,
-    "steps": "Toss the peanuts with chopped onion, tomato, green chilli and coriander leaves. Mix in lemon juice, salt and red chilli powder. Assemble and serve at once.",
+    "steps": "1. Tip the peanuts into a mixing bowl and check for any loose skins.\n2. Finely chop the onion, tomato and coriander leaves, and mince the green chilli.\n3. Add the chopped ingredients to the peanuts with the salt and red chilli powder.\n4. Squeeze the lemon over and toss thoroughly so the spices coat the nuts rather than sitting at the bottom.\n5. Serve straight away. The peanuts soften once the lemon has been on them a while.",
     "ingredients": [
       {
         "name": "Peanuts",
@@ -175,7 +175,7 @@
     "name": "Chickpea salad bowl",
     "dietary_category": "vegan",
     "servings": 2,
-    "steps": "Toss the cooked chickpeas with cucumber, tomato, bell pepper and spring onion. Mix in olive oil, lemon juice, salt and black pepper. Assemble in bowls.",
+    "steps": "1. Drain the cooked chickpeas well and pat them dry so the dressing clings.\n2. Dice the cucumber, tomato and bell pepper to a similar size and slice the spring onion.\n3. Combine everything in a large bowl.\n4. Whisk the olive oil, lemon juice, salt and black pepper together in a cup until they emulsify, then pour over.\n5. Toss, rest for 5 minutes, then divide between two bowls.",
     "ingredients": [
       {
         "name": "Chickpeas (dried)",
@@ -229,7 +229,7 @@
     "name": "Mixed fruit salad",
     "dietary_category": "vegan",
     "servings": 2,
-    "steps": "Dice the apple, banana, mango and orange. Toss together with lemon juice. Assemble in a bowl and chill before serving.",
+    "steps": "1. Peel and dice the apple, banana and mango into even pieces.\n2. Segment the orange over the bowl so the juice is caught rather than lost.\n3. Combine all the fruit gently. Stir too hard and the banana breaks up.\n4. Squeeze the lemon over and fold through. The acid keeps the apple and banana from browning.\n5. Chill for 20 minutes before serving.",
     "ingredients": [
       {
         "name": "Apple",
@@ -263,7 +263,7 @@
     "name": "Paneer and vegetable salad",
     "dietary_category": "veg",
     "servings": 2,
-    "steps": "Cube the paneer. Toss with lettuce, cucumber, tomato and bell pepper. Mix in olive oil, lemon juice, salt and black pepper. Assemble on plates.",
+    "steps": "1. Cut the paneer into 2 cm cubes and set aside.\n2. Tear the lettuce into bite-sized pieces and dice the cucumber, tomato and bell pepper.\n3. Arrange the leaves and vegetables on two plates and lay the paneer cubes over the top.\n4. Whisk the olive oil, lemon juice, salt and black pepper into a dressing.\n5. Spoon the dressing over just before serving, so the leaves stay crisp.",
     "ingredients": [
       {
         "name": "Paneer",
@@ -315,9 +315,9 @@
   {
     "key": "peanut_butter_banana_sandwich",
     "name": "Peanut butter and banana sandwich",
-    "dietary_category": "vegan",
+    "dietary_category": "veg",
     "servings": 1,
-    "steps": "Spread peanut butter on the bread slices. Slice the banana over one slice, drizzle honey, and assemble the sandwich. No cooking needed.",
+    "steps": "1. Lay the two slices of bread out and spread peanut butter edge to edge on both. Covering both slices stops the banana sliding out.\n2. Peel the banana and cut it into thin coins.\n3. Arrange the banana over one slice in a single layer.\n4. Drizzle the honey over the banana.\n5. Close the sandwich, press down gently, and cut it in half.",
     "ingredients": [
       {
         "name": "Whole wheat bread",
@@ -346,7 +346,7 @@
     "name": "Beetroot and carrot slaw",
     "dietary_category": "vegan",
     "servings": 2,
-    "steps": "Grate the beetroot, carrot and cabbage. Toss with lemon juice, salt and sesame seeds. Assemble in a bowl.",
+    "steps": "1. Peel the beetroot and carrot, then grate both coarsely into a large bowl.\n2. Shred the cabbage finely and add it.\n3. Squeeze the lemon over and add the salt. Toss and leave for 10 minutes, so the salt draws some water out of the vegetables.\n4. Drain off any liquid that has collected, or the slaw will be watery.\n5. Scatter the sesame seeds over and toss once more before serving.",
     "ingredients": [
       {
         "name": "Beetroot",
@@ -385,7 +385,7 @@
     "name": "Overnight oats with fruit",
     "dietary_category": "veg",
     "servings": 1,
-    "steps": "Mix the oats with milk and yogurt in a jar. Stir in honey and chia seeds. Assemble the fruit on top and leave in the fridge overnight. No cooking needed.",
+    "steps": "1. Tip the oats into a jar or lidded container.\n2. Pour in the milk and spoon in the yogurt, then stir until no dry oats remain at the bottom.\n3. Stir in the honey and the chia seeds. The chia is what thickens the mixture overnight, so distribute it evenly.\n4. Hull and slice the strawberries and lay them over the surface.\n5. Cover and leave in the fridge overnight, at least 6 hours. Stir once before eating.",
     "ingredients": [
       {
         "name": "Rolled oats",
@@ -424,7 +424,7 @@
     "name": "Cucumber raita",
     "dietary_category": "veg",
     "servings": 2,
-    "steps": "Whisk the yogurt smooth. Mix in grated cucumber, salt, cumin seeds and coriander leaves. Assemble in a bowl and chill.",
+    "steps": "1. Whisk the yogurt in a bowl until it is completely smooth and pourable.\n2. Grate the cucumber coarsely, then squeeze it in your hands over the sink to remove the excess water. Skipping this makes a thin, watery raita.\n3. Fold the drained cucumber into the yogurt.\n4. Crush the cumin seeds lightly between your fingers and stir them in with the salt.\n5. Chop the coriander leaves, scatter over, and chill for 15 minutes before serving.",
     "ingredients": [
       {
         "name": "Yogurt",
@@ -458,7 +458,7 @@
     "name": "Tofu lettuce wraps",
     "dietary_category": "vegan",
     "servings": 2,
-    "steps": "Crumble the tofu and toss it with soy sauce, spring onion and sesame seeds. Assemble spoonfuls into lettuce leaves and serve as wraps.",
+    "steps": "1. Press the tofu between two plates for 10 minutes to drive out water, then crumble it coarsely into a bowl.\n2. Pour the soy sauce over and toss, leaving it to absorb for 5 minutes.\n3. Slice the spring onion finely, keeping the green tops back for the end.\n4. Fold the white of the spring onion and the sesame seeds through the tofu.\n5. Separate the lettuce into whole cup-shaped leaves, spoon the filling into each, and finish with the reserved green tops.",
     "ingredients": [
       {
         "name": "Tofu",
@@ -492,7 +492,7 @@
     "name": "Masala chai",
     "dietary_category": "veg",
     "servings": 2,
-    "steps": "Boil water in a kettle with cardamom and cinnamon. Steep the mixture, then add milk and sugar and steep again before straining.",
+    "steps": "1. Lightly crush the cardamom pods and the cinnamon, and bruise the ginger with the flat of a knife. Crushing matters: whole spices give up very little in a short infusion.\n2. Boil water in a kettle and pour 200 ml over the crushed spices in a heatproof jug.\n3. Let the spices steep for 4 minutes, covered, so the aromatics do not escape with the vapour.\n4. Stir in the milk and the sugar, and steep for 2 minutes more so the spice carries into the milk.\n5. Strain into two cups and serve hot.",
     "ingredients": [
       {
         "name": "Milk",
@@ -526,7 +526,7 @@
     "name": "Kettle oats with raisins",
     "dietary_category": "veg",
     "servings": 1,
-    "steps": "Boil water in a kettle. Pour it over the oats in a mug and let them steep for three minutes. Stir in milk, honey and raisins.",
+    "steps": "1. Tip the oats into a large mug, leaving room for them to swell to about twice their volume.\n2. Boil water in a kettle and pour just enough over the oats to cover them by a finger's width.\n3. Cover the mug with a saucer and let it steep for 3 minutes. The saucer holds the heat in, which is what cooks the oats.\n4. Stir well, breaking up any dry pockets at the bottom.\n5. Stir in the milk to loosen the porridge, then the honey.\n6. Scatter the raisins over and leave for 1 minute to plump before eating.",
     "ingredients": [
       {
         "name": "Rolled oats",
@@ -553,9 +553,9 @@
   {
     "key": "lemon_honey_water",
     "name": "Lemon and honey water",
-    "dietary_category": "vegan",
+    "dietary_category": "veg",
     "servings": 1,
-    "steps": "Boil water in a kettle and let it cool a little. Steep the lemon slices in it, then stir in honey.",
+    "steps": "1. Slice the lemon thinly, discarding the end pieces.\n2. Boil water in a kettle and let it stand for 2 minutes off the boil. Honey loses its aroma in water that is too hot.\n3. Put the lemon slices in a mug and pour the water over.\n4. Let it steep for 3 minutes, pressing the slices once with a spoon.\n5. Stir in the honey until it dissolves completely, then drink warm.",
     "ingredients": [
       {
         "name": "Lemon",
@@ -574,7 +574,7 @@
     "name": "Kettle semolina porridge",
     "dietary_category": "veg",
     "servings": 1,
-    "steps": "Boil water in a kettle. Pour it over the semolina and let it steep covered for five minutes. Stir in milk, sugar and almonds.",
+    "steps": "1. Put the semolina in a heatproof bowl and shake it level.\n2. Boil water in a kettle and pour 150 ml over the semolina in a steady stream, stirring as you pour so it does not clump.\n3. Cover the bowl tightly and let it steep for 5 minutes, undisturbed.\n4. Uncover and fluff the grains with a fork to separate them.\n5. Stir in the milk and the sugar until the porridge is smooth.\n6. Chop the almonds, scatter them over, and serve warm.",
     "ingredients": [
       {
         "name": "Semolina",
@@ -601,9 +601,9 @@
   {
     "key": "green_tea_mint",
     "name": "Mint infusion",
-    "dietary_category": "vegan",
+    "dietary_category": "veg",
     "servings": 1,
-    "steps": "Boil water in a kettle. Steep the mint leaves and a slice of lemon for four minutes, then strain.",
+    "steps": "1. Rinse the mint leaves and bruise them lightly between your palms to release the oils.\n2. Slice the lemon and set one slice aside for serving.\n3. Boil water in a kettle and pour it over the mint and the remaining lemon in a mug.\n4. Steep for 4 minutes, covered.\n5. Strain out the leaves, stir in the honey, and finish with the reserved lemon slice.",
     "ingredients": [
       {
         "name": "Mint leaves",
@@ -627,7 +627,7 @@
     "name": "Microwave mug eggs",
     "dietary_category": "egg",
     "servings": 1,
-    "steps": "Beat the eggs with milk, salt and black pepper in a mug. Microwave for ninety seconds, stirring once halfway. Scatter coriander leaves on top.",
+    "steps": "1. Grease a large mug lightly so the egg lifts out cleanly.\n2. Crack the eggs into the mug, add the milk, salt and black pepper, and beat with a fork until the yolks and whites are fully combined.\n3. Microwave on full power for 45 seconds.\n4. Stir thoroughly, bringing the set edges in towards the middle. This is the step that decides whether you get curds or a rubbery puck.\n5. Microwave for a further 30 to 45 seconds, until just set but still glossy. It firms up for a few seconds after it comes out.\n6. Chop the coriander leaves, scatter over, and eat straight from the mug.",
     "ingredients": [
       {
         "name": "Egg",
@@ -661,7 +661,7 @@
     "name": "Microwave steamed broccoli",
     "dietary_category": "vegan",
     "servings": 2,
-    "steps": "Put the broccoli in a covered dish with a splash of water. Microwave for four minutes. Toss with olive oil, salt, garlic and lemon juice.",
+    "steps": "1. Cut the broccoli into even florets, roughly 3 cm across, so they soften at the same rate.\n2. Put the florets in a microwave-safe dish with 2 tablespoons of water and cover with a lid or plate.\n3. Microwave on full power for 4 minutes. The trapped steam is what cooks it, so keep it covered throughout.\n4. Check a stalk with a knife tip. It should meet slight resistance; give it another minute if it does not.\n5. Drain off the remaining water, which will otherwise dilute the dressing.\n6. Mince the garlic, add it with the olive oil, salt and lemon juice, and toss while the broccoli is still hot.",
     "ingredients": [
       {
         "name": "Broccoli",
@@ -695,7 +695,7 @@
     "name": "Microwave jacket potato",
     "dietary_category": "veg",
     "servings": 1,
-    "steps": "Prick the potato all over. Microwave it for seven minutes until soft. Split it open and mix in butter, salt and black pepper.",
+    "steps": "1. Scrub the potato and prick it 8 to 10 times all over with a fork. An unpricked potato can burst.\n2. Microwave on full power for 4 minutes.\n3. Turn it over and microwave for a further 3 minutes.\n4. Squeeze it in a cloth. It should give easily; if it is still firm, give it 1 minute more at a time.\n5. Split it lengthways and fluff the inside with a fork.\n6. Work in the butter, salt and black pepper while it is hot enough to melt them.",
     "ingredients": [
       {
         "name": "Potato",
@@ -724,7 +724,7 @@
     "name": "Microwave mug cake",
     "dietary_category": "veg",
     "servings": 1,
-    "steps": "Mix the flour, sugar, milk and butter in a mug. Microwave for ninety seconds until risen and set.",
+    "steps": "1. Melt the butter in a large mug in the microwave, about 20 seconds.\n2. Add the milk and the sugar to the melted butter and stir until the sugar has largely dissolved.\n3. Add the flour and beat with a fork until the batter is smooth. Stop as soon as it comes together; beating on toughens it.\n4. Scrape down the sides so no dry flour is stranded above the batter line.\n5. Microwave on full power for 70 seconds, then check. The top should be set and springy.\n6. Give it 10 to 20 seconds more if it is still wet, then let it stand for a minute before eating.",
     "ingredients": [
       {
         "name": "All-purpose flour",
@@ -753,7 +753,7 @@
     "name": "Microwave paneer bhurji",
     "dietary_category": "veg",
     "servings": 2,
-    "steps": "Crumble the paneer into a dish with chopped onion, tomato, turmeric, red chilli powder and salt. Microwave for five minutes, stirring once. Mix in coriander leaves.",
+    "steps": "1. Crumble the paneer coarsely into a microwave-safe dish. Leave some pieces larger than others for texture.\n2. Finely chop the onion and tomato and add them with the turmeric, red chilli powder and salt.\n3. Stir until the paneer is evenly coloured by the turmeric.\n4. Cover and microwave on full power for 3 minutes.\n5. Stir through, bringing the drier edges into the middle, then microwave for a further 2 minutes.\n6. Chop the coriander leaves and fold them through just before serving.",
     "ingredients": [
       {
         "name": "Paneer",
@@ -797,7 +797,7 @@
     "name": "Red lentil dal",
     "dietary_category": "vegan",
     "servings": 4,
-    "steps": "Simmer the lentils with turmeric and salt until soft. In a separate pan saute cumin seeds, garlic, onion and green chilli in oil, then stir the tempering through the dal. Finish with coriander leaves.",
+    "steps": "1. Rinse the red lentils in several changes of water until it runs clear, which stops the dal turning gluey.\n2. Put them in a pan with 600 ml water, the turmeric and the salt and bring to a gentle simmer.\n3. Skim off the foam that rises in the first few minutes.\n4. Simmer uncovered for 20 minutes, until the lentils collapse and the dal thickens. Add hot water if it tightens too far.\n5. Chop the tomato and stir it in for the last 5 minutes.\n6. For the tempering, heat the oil in a small pan and saute the cumin seeds until they crackle, about 20 seconds.\n7. Add the sliced garlic and green chilli and saute until the garlic is pale gold. Take it past this and it turns bitter.\n8. Pour the tempering over the dal, stir once, and finish with chopped coriander leaves.",
     "ingredients": [
       {
         "name": "Red lentils",
@@ -856,7 +856,7 @@
     "name": "Pigeon pea dal tadka",
     "dietary_category": "vegan",
     "servings": 4,
-    "steps": "Simmer the pigeon peas with turmeric and salt until they break down. Saute mustard seeds, cumin seeds, garlic and asafoetida in ghee in a small pan and stir the tempering into the dal.",
+    "steps": "1. Rinse the pigeon peas until the water runs clear, then soak them for 30 minutes to shorten the cooking.\n2. Drain and simmer them in a pan with 700 ml water, the turmeric and the salt.\n3. Skim the foam, then simmer covered for 35 to 40 minutes until the peas break down when pressed.\n4. Whisk the dal briefly to a coarse puree and stir in the chopped tomato.\n5. Simmer for 5 minutes more so the tomato softens into it.\n6. Heat the oil in a small pan and saute the mustard seeds until they pop.\n7. Add the cumin seeds, then the sliced garlic, and saute until golden.\n8. Take the pan off the heat, stir in the asafoetida so it does not scorch, and pour the tempering over the dal.\n9. Finish with chopped coriander leaves.",
     "ingredients": [
       {
         "name": "Pigeon peas",
@@ -915,7 +915,7 @@
     "name": "Kidney bean curry",
     "dietary_category": "vegan",
     "servings": 4,
-    "steps": "Saute onion, garlic and ginger in oil until golden. Add tomato, turmeric, coriander powder, red chilli powder and garam masala and cook down. Add the kidney beans and simmer until thick.",
+    "steps": "1. Soak the kidney beans overnight in plenty of cold water, then drain.\n2. Simmer them in fresh water for 50 to 60 minutes until a bean crushes easily between your fingers. Undercooked kidney beans are unpleasant and hard to rescue later.\n3. Heat the oil in a heavy pan and saute the finely chopped onion until deep golden, about 12 minutes. This browning is where most of the colour of the finished dish comes from.\n4. Add the minced garlic and ginger and saute for 1 minute.\n5. Stir in the chopped tomato with the turmeric, coriander powder and red chilli powder.\n6. Cook down until the oil separates at the edges of the masala.\n7. Add the drained beans with 300 ml of their cooking liquid and the salt.\n8. Simmer for 20 minutes, mashing a few beans against the side of the pan to thicken the gravy.\n9. Stir in the garam masala and simmer for 2 minutes more.",
     "ingredients": [
       {
         "name": "Kidney beans",
@@ -979,7 +979,7 @@
     "name": "Chickpea curry",
     "dietary_category": "vegan",
     "servings": 4,
-    "steps": "Saute onion, garlic and ginger in oil. Stir in tomato and the ground spices and cook until the oil separates. Add the chickpeas and simmer until the sauce thickens.",
+    "steps": "1. Soak the chickpeas overnight, then simmer them in fresh water for 45 minutes until tender but not falling apart.\n2. Heat the oil in a pan and saute the chopped onion until well browned.\n3. Add the minced garlic and ginger and saute for a minute.\n4. Add the chopped tomato with the turmeric, coriander powder and red chilli powder and the salt.\n5. Cook on a medium flame until the mixture darkens and the oil pools at the edges. This takes about 10 minutes and is the step most often cut short.\n6. Add the drained chickpeas with 250 ml of their liquid.\n7. Simmer for 15 minutes, crushing a spoonful of chickpeas into the sauce to thicken it.\n8. Stir in the garam masala and rest off the heat for 5 minutes before serving.",
     "ingredients": [
       {
         "name": "Chickpeas (dried)",
@@ -1043,7 +1043,7 @@
     "name": "Flattened rice poha",
     "dietary_category": "vegan",
     "servings": 2,
-    "steps": "Rinse the flattened rice and drain. Saute mustard seeds, curry leaves, onion, green chilli and turmeric in oil in a pan. Fold in the flattened rice and cook on a low flame for four minutes. Finish with lemon juice, peanuts and coriander leaves.",
+    "steps": "1. Rinse the flattened rice in a sieve under running water for about 15 seconds, then leave it to drain. It should be damp, never soaking.\n2. Dice the potato small and set it aside.\n3. Heat the oil in a wide pan and saute the mustard seeds until they pop.\n4. Add the curry leaves and sliced green chilli, standing back as they spit.\n5. Add the chopped onion and saute until translucent.\n6. Add the potato with the turmeric and salt, cover, and cook on a low flame for 7 minutes until tender.\n7. Fold in the drained flattened rice gently, lifting rather than stirring so the flakes stay whole.\n8. Cover and cook on a low flame for 3 minutes.\n9. Take off the heat and finish with lemon juice, peanuts and chopped coriander leaves.",
     "ingredients": [
       {
         "name": "Flattened rice",
@@ -1112,7 +1112,7 @@
     "name": "Semolina upma",
     "dietary_category": "vegan",
     "servings": 2,
-    "steps": "Dry toast the semolina in a pan and set it aside. Saute mustard seeds, curry leaves, onion, green chilli and ginger in oil. Add hot water and simmer, then stir in the semolina until it thickens.",
+    "steps": "1. Dry toast the semolina in a pan over a medium flame for 5 minutes, stirring constantly, until it smells nutty and turns a shade darker. Untoasted semolina makes a pasty upma.\n2. Tip it out onto a plate so it stops cooking.\n3. Heat the oil in the same pan and saute the mustard seeds until they pop.\n4. Add the curry leaves, chopped green chilli and grated ginger.\n5. Add the chopped onion and saute until soft.\n6. Add the diced carrot and green peas and cook for 3 minutes.\n7. Pour in 450 ml hot water with the salt and bring it to a rolling simmer.\n8. Lower the flame and rain the semolina in with one hand while stirring with the other, which is what prevents lumps.\n9. Stir until it thickens and pulls from the sides, about 3 minutes, then cover and rest off the heat for 5 minutes.",
     "ingredients": [
       {
         "name": "Semolina",
@@ -1171,7 +1171,7 @@
     "name": "Vegetable pulao",
     "dietary_category": "vegan",
     "servings": 3,
-    "steps": "Saute bay leaf, cinnamon, cardamom and onion in oil in a deep pan. Add the vegetables and rice, pour in water, and simmer covered until the rice is tender.",
+    "steps": "1. Rinse the rice until the water runs clear, then soak it for 20 minutes and drain.\n2. Heat the oil in a deep pan and saute the bay leaf, cinnamon and cardamom for 30 seconds until fragrant.\n3. Add the sliced onion and saute until golden at the edges.\n4. Add the diced carrot, green beans and green peas and cook for 3 minutes.\n5. Add the drained rice and turn it through the oil for 2 minutes, which keeps the grains separate.\n6. Pour in 400 ml water, add the salt, and bring to the boil.\n7. Cover, drop to the lowest flame, and cook for 12 minutes without lifting the lid.\n8. Rest off the heat, still covered, for 10 minutes, then fork through gently.",
     "ingredients": [
       {
         "name": "Rice (white)",
@@ -1228,9 +1228,9 @@
   {
     "key": "khichdi",
     "name": "Rice and mung bean khichdi",
-    "dietary_category": "vegan",
+    "dietary_category": "veg",
     "servings": 3,
-    "steps": "Saute cumin seeds, turmeric and ginger in ghee in a deep pan. Add the rice and mung beans with water and simmer until soft and porridge-like.",
+    "steps": "1. Rinse the rice and mung beans together until the water runs clear.\n2. Heat the ghee in a deep pan and saute the cumin seeds until they crackle.\n3. Add the grated ginger and the turmeric and saute for 30 seconds.\n4. Add the diced carrot and turn it through.\n5. Add the drained rice and mung beans and stir for a minute to coat them.\n6. Pour in 750 ml water with the salt and bring to a simmer.\n7. Cover and cook on a low flame for 25 minutes, stirring once or twice, until everything is soft and the texture is porridge-like.\n8. Add a splash of hot water if it stiffens, and serve loose rather than solid.",
     "ingredients": [
       {
         "name": "Rice (white)",
@@ -1279,7 +1279,7 @@
     "name": "Spinach and paneer curry",
     "dietary_category": "veg",
     "servings": 3,
-    "steps": "Blanch and puree the spinach. Saute onion, garlic and ginger in a pan, add the puree and spices, then simmer. Fold in the cubed paneer and cream.",
+    "steps": "1. Bring a pan of water to the boil and blanch the spinach for 60 seconds, no longer, or the colour dulls.\n2. Lift it straight into iced water, then drain and squeeze it dry.\n3. Blend the spinach to a coarse puree, keeping some texture.\n4. Cube the paneer. If it is firm, soak the cubes in hot salted water for 10 minutes to soften them.\n5. Heat the oil in a pan and saute the chopped onion until translucent.\n6. Add the minced garlic and ginger and saute for a minute.\n7. Add the spinach puree with the garam masala and salt and simmer for 5 minutes. Keep the flame low; long cooking turns spinach grey.\n8. Fold in the drained paneer and simmer for 3 minutes.\n9. Stir in the cream off the heat.",
     "ingredients": [
       {
         "name": "Spinach",
@@ -1333,7 +1333,7 @@
     "name": "Potato and cauliflower stir fry",
     "dietary_category": "vegan",
     "servings": 3,
-    "steps": "Saute cumin seeds and onion in oil. Add the potato and cauliflower with turmeric, coriander powder and salt. Cook on a low flame covered until tender, stirring now and then.",
+    "steps": "1. Cut the potato into 2 cm cubes and the cauliflower into similar florets.\n2. Heat the oil in a wide pan and saute the cumin seeds until they crackle.\n3. Add the sliced onion and saute until soft.\n4. Add the potato first and cook for 5 minutes, since it takes longer than the cauliflower.\n5. Add the cauliflower with the turmeric, coriander powder and salt and turn everything through the spices.\n6. Cover and cook on a low flame for 15 minutes, stirring every few minutes so it colours without sticking.\n7. Uncover and cook for a final 5 minutes to drive off moisture and let the edges catch.\n8. Finish with chopped coriander leaves.",
     "ingredients": [
       {
         "name": "Potato",
@@ -1387,7 +1387,7 @@
     "name": "Okra stir fry",
     "dietary_category": "vegan",
     "servings": 3,
-    "steps": "Slice the okra. Saute onion in oil in a wide pan, add the okra with turmeric, coriander powder and red chilli powder, and fry uncovered until it is no longer sticky.",
+    "steps": "1. Wash the okra and dry every piece completely, then leave it out for 20 minutes. Any water left on it is what makes okra slimy.\n2. Top, tail and slice it into 1 cm rounds.\n3. Heat the oil in a wide pan and saute the sliced onion until golden.\n4. Add the okra and spread it in a single layer.\n5. Fry uncovered on a medium flame for 10 minutes without stirring much. Stirring early releases the mucilage.\n6. Once the pieces have browned at the edges, add the turmeric, coriander powder, red chilli powder and salt.\n7. Fry for a further 5 minutes, uncovered throughout, until the okra is dry and no longer sticky.",
     "ingredients": [
       {
         "name": "Okra",
@@ -1431,7 +1431,7 @@
     "name": "Eggplant mash",
     "dietary_category": "vegan",
     "servings": 3,
-    "steps": "Char the eggplant in a pan until the skin blisters, then peel and mash it. Saute onion, garlic and tomato in oil, stir the mashed eggplant through, and simmer with the spices.",
+    "steps": "1. Rub the eggplant with a little oil and pierce it twice.\n2. Char it directly over a flame, turning every couple of minutes, for about 12 minutes until the skin blackens and blisters all over and the eggplant collapses.\n3. Let it cool, then peel away the burnt skin and discard it. Do not rinse the flesh; the smoke is the whole point of the dish.\n4. Mash the flesh coarsely with a fork.\n5. Heat the oil in a pan and saute the chopped onion until golden.\n6. Add the minced garlic and chopped green chilli and saute for a minute.\n7. Add the chopped tomato with the turmeric and salt and cook until it breaks down.\n8. Stir the mashed eggplant through and simmer for 8 minutes, so the flavours settle.\n9. Finish with chopped coriander leaves.",
     "ingredients": [
       {
         "name": "Eggplant",
@@ -1485,7 +1485,7 @@
     "name": "Bottle gourd curry",
     "dietary_category": "vegan",
     "servings": 3,
-    "steps": "Saute cumin seeds and asafoetida in oil. Add the diced bottle gourd and tomato with turmeric and salt, then simmer covered until soft.",
+    "steps": "1. Peel the bottle gourd, halve it, scrape out any seedy core, and dice the flesh into 2 cm pieces.\n2. Heat the oil in a pan and saute the cumin seeds until they crackle.\n3. Take the pan off the heat for a moment and stir in the asafoetida, which burns in seconds on a hot flame.\n4. Return to the heat, add the chopped tomato and the turmeric, and cook until the tomato softens.\n5. Add the bottle gourd and the salt and turn it through.\n6. Cover and simmer on a low flame for 15 minutes. The gourd releases a lot of water, so no extra is needed.\n7. Uncover and cook for 3 minutes more if it looks watery.",
     "ingredients": [
       {
         "name": "Bottle gourd",
@@ -1529,7 +1529,7 @@
     "name": "Sweet and sour pumpkin",
     "dietary_category": "vegan",
     "servings": 3,
-    "steps": "Saute fenugreek seeds and mustard seeds in oil. Add the pumpkin with turmeric, salt and jaggery, then simmer covered until it collapses. Finish with tamarind.",
+    "steps": "1. Peel the pumpkin and cut it into 3 cm chunks.\n2. Heat the mustard oil in a pan until it just begins to smoke, then let it cool slightly. This takes the raw edge off it.\n3. Saute the fenugreek seeds and mustard seeds until the mustard pops and the fenugreek darkens. Fenugreek turns bitter quickly, so watch it.\n4. Add the pumpkin with the turmeric and salt and turn it through the oil.\n5. Cover and simmer on a low flame for 15 minutes, until the pieces give under a spoon.\n6. Stir in the jaggery and let it dissolve.\n7. Add the tamarind pulp and simmer uncovered for 5 minutes, mashing some of the pumpkin so it thickens.\n8. Taste and balance the sweet and the sour before serving.",
     "ingredients": [
       {
         "name": "Pumpkin",
@@ -1578,7 +1578,7 @@
     "name": "Soya chunk curry",
     "dietary_category": "vegan",
     "servings": 3,
-    "steps": "Soak the soya chunks in hot water and squeeze them dry. Saute onion, garlic and ginger in oil, add tomato and spices, then simmer the chunks in the sauce until they soak it up.",
+    "steps": "1. Simmer the soya chunks in plenty of water for 5 minutes until they swell.\n2. Drain, rinse under cold water, and squeeze each handful dry. Squeezing matters: a waterlogged chunk absorbs no gravy.\n3. Heat the oil in a pan and saute the chopped onion until browned.\n4. Add the minced garlic and ginger and saute for a minute.\n5. Add the chopped tomato with the turmeric, red chilli powder and salt and cook until the oil separates.\n6. Add the squeezed chunks and turn them through the masala for 2 minutes.\n7. Pour in 300 ml hot water and simmer for 15 minutes, until the chunks are soft and have taken up the sauce.\n8. Stir in the garam masala and rest for 5 minutes off the heat.",
     "ingredients": [
       {
         "name": "Soya chunks",
@@ -1637,7 +1637,7 @@
     "name": "Tofu and vegetable stir fry",
     "dietary_category": "vegan",
     "servings": 2,
-    "steps": "Fry the cubed tofu in a hot pan until golden and set it aside. Saute garlic, bell pepper, carrot and cabbage on a high flame, then return the tofu with soy sauce and sesame seeds.",
+    "steps": "1. Press the tofu between two plates under a weight for 20 minutes, then cube it and pat dry.\n2. Heat half the oil in a wide pan until it shimmers and fry the tofu in a single layer, undisturbed, for 3 minutes a side until golden. Moving it early tears the crust.\n3. Lift the tofu out and set it aside.\n4. Add the remaining oil and saute the sliced garlic for 20 seconds.\n5. Add the carrot first, then after a minute the bell pepper and cabbage, keeping the flame high throughout.\n6. Stir fry for 3 minutes. The vegetables should stay crisp and brightly coloured.\n7. Return the tofu, pour the soy sauce down the side of the pan so it sizzles, and toss everything together.\n8. Finish with the sesame seeds off the heat.",
     "ingredients": [
       {
         "name": "Tofu",
@@ -1686,7 +1686,7 @@
     "name": "Vegetable fried rice",
     "dietary_category": "vegan",
     "servings": 3,
-    "steps": "Saute garlic, spring onion, carrot, bell pepper and green peas in a hot pan. Add the cooked rice and soy sauce and stir fry on a high flame until heated through.",
+    "steps": "1. Use rice cooked and cooled at least a few hours ahead. Fresh warm rice steams and clumps.\n2. Separate the grains with wet fingers before you start.\n3. Dice the carrot and bell pepper small and slice the spring onion, keeping the green tops aside.\n4. Heat the oil in a wide pan until it shimmers.\n5. Saute the minced garlic and the white of the spring onion for 20 seconds.\n6. Add the carrot, cook for a minute, then the bell pepper and green peas.\n7. Stir fry on a high flame for 2 minutes, keeping everything moving.\n8. Add the rice and toss, pressing out any lumps against the side of the pan.\n9. Pour the soy sauce around the edge rather than into the middle, add the salt, and toss for 2 minutes more.\n10. Finish with the reserved spring onion greens.",
     "ingredients": [
       {
         "name": "Rice (white)",
@@ -1740,7 +1740,7 @@
     "name": "Tomato pasta",
     "dietary_category": "vegan",
     "servings": 2,
-    "steps": "Bring a pan of salted water to the boil and cook the pasta until tender. Meanwhile saute garlic and onion in olive oil, add the tomato and simmer into a sauce. Toss the drained pasta through it.",
+    "steps": "1. Bring a large pan of well salted water to the boil.\n2. Meanwhile heat the olive oil in a second pan and saute the sliced garlic gently until it is pale gold.\n3. Add the chopped onion and saute until soft and sweet, about 6 minutes.\n4. Add the chopped tomato with the salt and simmer for 15 minutes, crushing the pieces as they soften, until the sauce thickens.\n5. Cook the pasta in the boiling water until just short of tender, a minute less than the packet says.\n6. Reserve a cup of the starchy cooking water, then drain.\n7. Toss the pasta through the sauce with a splash of that water, which is what makes the sauce cling.\n8. Finish with the black pepper.",
     "ingredients": [
       {
         "name": "Pasta (dry)",
@@ -1784,7 +1784,7 @@
     "name": "Creamy mushroom pasta",
     "dietary_category": "veg",
     "servings": 2,
-    "steps": "Cook the pasta in a pan of salted water. Saute the sliced mushrooms and garlic in butter until browned, pour in the cream and simmer. Toss the drained pasta through the sauce.",
+    "steps": "1. Bring a large pan of salted water to the boil.\n2. Wipe the mushrooms clean rather than washing them, and slice them thickly.\n3. Melt the butter in a wide pan and add the mushrooms in a single layer.\n4. Fry them undisturbed for 4 minutes so they brown rather than stew, then stir and cook for 3 minutes more.\n5. Add the minced garlic and saute for 1 minute.\n6. Pour in the cream, add the salt, and simmer gently until it coats the back of a spoon.\n7. Cook the pasta until just tender, reserving a cup of the water before draining.\n8. Toss the pasta through the sauce, loosening with the reserved water as needed.\n9. Finish with plenty of black pepper.",
     "ingredients": [
       {
         "name": "Pasta (dry)",
@@ -1828,7 +1828,7 @@
     "name": "Masala omelette",
     "dietary_category": "egg",
     "servings": 1,
-    "steps": "Beat the eggs with onion, tomato, green chilli, coriander leaves and salt. Pour into an oiled pan and fry on a low flame until set, then fold it over.",
+    "steps": "1. Finely chop the onion, tomato, green chilli and coriander leaves. Chop them small; large pieces tear the omelette when you fold it.\n2. Beat the eggs with the salt until the yolks and whites are fully combined and a little frothy.\n3. Stir the chopped vegetables through the eggs.\n4. Heat the oil in a non-stick pan on a medium flame and swirl it to coat.\n5. Pour in the egg mixture and tilt the pan so it spreads evenly.\n6. Cook on a low flame for 3 minutes, drawing the set edges in and letting the raw egg run underneath.\n7. When the top is almost set, fold the omelette in half and cook for 30 seconds a side.",
     "ingredients": [
       {
         "name": "Egg",
@@ -1872,7 +1872,7 @@
     "name": "Egg bhurji",
     "dietary_category": "egg",
     "servings": 2,
-    "steps": "Saute onion, tomato, green chilli and turmeric in oil. Pour in the beaten eggs and scramble them on a low flame until just set. Finish with coriander leaves.",
+    "steps": "1. Beat the eggs with the salt and set them aside.\n2. Finely chop the onion, tomato and green chilli.\n3. Heat the oil in a pan and saute the onion until soft and translucent.\n4. Add the green chilli and the turmeric and saute for 30 seconds.\n5. Add the tomato and cook until it collapses and the mixture is dry. Wet masala makes watery bhurji.\n6. Lower the flame and pour in the eggs.\n7. Wait 20 seconds, then scramble slowly, pushing the curds around, until just set. Take it off while it still looks slightly underdone.\n8. Fold through chopped coriander leaves and serve at once.",
     "ingredients": [
       {
         "name": "Egg",
@@ -1921,7 +1921,7 @@
     "name": "Egg curry",
     "dietary_category": "egg",
     "servings": 3,
-    "steps": "Hard boil the eggs in a pan of water and peel them. Saute onion, garlic and ginger in oil, add tomato and the spices, then simmer into a sauce and slip the eggs in.",
+    "steps": "1. Put the eggs in a pan of cold water, bring to the boil, and hard boil for 9 minutes.\n2. Cool them under running water and peel. Starting from cold water makes them easier to peel.\n3. Prick each peeled egg a few times with a fork so the gravy can get in.\n4. Heat the oil in a pan and saute the chopped onion until deep golden.\n5. Add the minced garlic and ginger and saute for a minute.\n6. Add the chopped tomato with the turmeric, red chilli powder and salt and cook until the oil separates.\n7. Pour in 350 ml hot water and simmer for 10 minutes.\n8. Slip the eggs in and simmer gently for 5 minutes, spooning gravy over them.\n9. Stir in the garam masala off the heat.",
     "ingredients": [
       {
         "name": "Egg",
@@ -1980,7 +1980,7 @@
     "name": "Chicken curry",
     "dietary_category": "non_veg",
     "servings": 4,
-    "steps": "Saute onion, garlic and ginger in oil until golden. Add tomato with turmeric, coriander powder, red chilli powder and garam masala. Add the chicken and simmer covered until cooked through.",
+    "steps": "1. Cut the chicken into 4 cm pieces.\n2. Heat the oil in a heavy pan and saute the sliced onion until deep golden, about 12 minutes. Rushing this is the single most common reason a curry tastes thin.\n3. Add the minced garlic and ginger and saute for 1 minute.\n4. Add the turmeric, coriander powder and red chilli powder and stir for 20 seconds.\n5. Add the chopped tomato and the salt and cook until the masala darkens and the oil separates.\n6. Add the chicken and turn it through the masala on a high flame for 5 minutes to seal it.\n7. Pour in 300 ml hot water, cover, and simmer on a low flame for 20 minutes.\n8. Uncover and simmer for 5 minutes to thicken.\n9. Stir in the garam masala and rest off the heat for 5 minutes.",
     "ingredients": [
       {
         "name": "Chicken breast",
@@ -2044,7 +2044,7 @@
     "name": "Chicken and pepper stir fry",
     "dietary_category": "non_veg",
     "servings": 2,
-    "steps": "Slice the chicken thin. Fry it in a hot pan until browned, then add bell pepper, spring onion and garlic. Stir in soy sauce and black pepper and cook on a high flame for two more minutes.",
+    "steps": "1. Slice the chicken across the grain into thin strips, no thicker than 5 mm.\n2. Toss the strips with half the soy sauce and the black pepper and leave for 10 minutes.\n3. Slice the bell pepper and spring onion, keeping the green tops back.\n4. Heat the oil in a wide pan until it is close to smoking.\n5. Fry the chicken in a single layer, undisturbed for 2 minutes, then toss until opaque. Crowding the pan steams it, so work in two batches if you must.\n6. Lift the chicken out.\n7. Saute the minced garlic and the white of the spring onion for 20 seconds, then add the bell pepper.\n8. Stir fry on a high flame for 2 minutes, keeping the pepper crisp.\n9. Return the chicken with the remaining soy sauce, toss for 1 minute, and finish with the spring onion greens.",
     "ingredients": [
       {
         "name": "Chicken breast",
@@ -2088,7 +2088,7 @@
     "name": "Fish curry",
     "dietary_category": "non_veg",
     "servings": 3,
-    "steps": "Saute mustard seeds, curry leaves, onion and garlic in mustard oil. Add tomato, turmeric and red chilli powder and simmer. Slip the fish in and cook gently until it flakes.",
+    "steps": "1. Pat the fish dry, cut it into large pieces, and rub them with a little salt and turmeric. Leave for 10 minutes.\n2. Soak the tamarind in 100 ml warm water, then squeeze and strain out the pulp.\n3. Heat the mustard oil in a pan until it just smokes, then let it settle.\n4. Saute the mustard seeds until they pop, then add the curry leaves.\n5. Add the sliced onion and saute until soft and golden.\n6. Add the minced garlic, then the chopped tomato with the turmeric, red chilli powder and salt.\n7. Cook until the tomato breaks down and the oil separates.\n8. Pour in the tamarind water and 200 ml more water and simmer for 8 minutes.\n9. Slip the fish in in a single layer and simmer gently for 7 minutes without stirring. Shake the pan instead; stirring breaks the fish up.\n10. The curry is ready when the fish flakes at the thickest point.",
     "ingredients": [
       {
         "name": "Fish fillet",
@@ -2152,7 +2152,7 @@
     "name": "Prawn masala",
     "dietary_category": "non_veg",
     "servings": 3,
-    "steps": "Saute onion, garlic and ginger in oil. Add tomato and the spices and cook down. Add the prawns and fry on a high flame for four minutes until they turn opaque.",
+    "steps": "1. Shell and devein the prawns, then pat them completely dry.\n2. Heat the oil in a wide pan and saute the chopped onion until golden.\n3. Add the minced garlic and ginger and saute for a minute.\n4. Add the chopped tomato with the turmeric, red chilli powder and salt and cook down until thick and the oil separates.\n5. Raise the flame and add the prawns.\n6. Fry for 4 minutes only, turning once, until they curl and turn opaque. Prawns toughen the moment they are overdone, so take them off early rather than late.\n7. Stir in the garam masala off the heat and serve immediately.",
     "ingredients": [
       {
         "name": "Prawns",
@@ -2211,7 +2211,7 @@
     "name": "Lamb keema",
     "dietary_category": "non_veg",
     "servings": 4,
-    "steps": "Saute onion, garlic and ginger in oil. Add the minced lamb and fry until browned. Stir in tomato, green peas and the spices, then simmer until the liquid cooks off.",
+    "steps": "1. Heat the oil in a heavy pan and saute the chopped onion until deep golden.\n2. Add the minced garlic and ginger and saute for a minute.\n3. Raise the flame, add the minced lamb, and break it up with the back of a spoon.\n4. Fry for 10 minutes until the liquid has driven off and the meat has browned properly. Grey, steamed mince is the usual failure here, and it cannot be fixed later.\n5. Add the turmeric and red chilli powder and stir for 30 seconds.\n6. Add the chopped tomato and the salt and cook until it collapses.\n7. Add the green peas and 150 ml water, cover, and simmer on a low flame for 20 minutes.\n8. Uncover and cook off any remaining liquid until the keema is moist but not wet.\n9. Stir in the garam masala and rest for 5 minutes.",
     "ingredients": [
       {
         "name": "Lamb",
@@ -2275,7 +2275,7 @@
     "name": "Vermicelli upma",
     "dietary_category": "vegan",
     "servings": 2,
-    "steps": "Dry toast the vermicelli in a pan until golden. Saute mustard seeds, curry leaves, onion and carrot in oil, add water and simmer, then stir in the vermicelli until it absorbs the liquid.",
+    "steps": "1. Dry toast the vermicelli in a pan over a medium flame for 4 minutes, stirring, until evenly golden. This keeps the strands separate later.\n2. Tip it out and set it aside.\n3. Heat the oil in the same pan and saute the mustard seeds until they pop.\n4. Add the curry leaves, then the chopped onion, and saute until soft.\n5. Add the diced carrot and green peas and cook for 3 minutes.\n6. Pour in 350 ml hot water with the salt and bring to a simmer.\n7. Stir in the toasted vermicelli, cover, and cook on a low flame for 6 minutes until the water is absorbed.\n8. Rest off the heat for 5 minutes, then fork through to separate.",
     "ingredients": [
       {
         "name": "Vermicelli",
@@ -2324,7 +2324,7 @@
     "name": "Mixed vegetable soup",
     "dietary_category": "vegan",
     "servings": 3,
-    "steps": "Saute onion, garlic and carrot in olive oil in a deep pan. Add cabbage, tomato and water, then simmer for twenty minutes. Season with salt and black pepper.",
+    "steps": "1. Dice the carrot, cabbage, tomato and onion to a roughly even size so they finish together.\n2. Heat the olive oil in a deep pan and saute the chopped onion until translucent.\n3. Add the minced garlic and saute for 1 minute.\n4. Add the carrot and cook for 4 minutes to start it softening before any liquid goes in.\n5. Add the cabbage and tomato and cook for 3 minutes.\n6. Pour in 900 ml water, add the salt, and bring to a simmer.\n7. Simmer gently for 20 minutes, partly covered.\n8. Crush a few pieces against the side of the pan to thicken the broth slightly.\n9. Season with the black pepper and adjust the salt before serving.",
     "ingredients": [
       {
         "name": "Carrot",
@@ -2373,7 +2373,7 @@
     "name": "Quinoa pilaf",
     "dietary_category": "vegan",
     "servings": 2,
-    "steps": "Saute onion, garlic and bell pepper in olive oil. Add the rinsed quinoa with water and simmer covered until the grains open. Fork through sweet corn and coriander leaves.",
+    "steps": "1. Rinse the quinoa thoroughly in a fine sieve for 30 seconds. The coating is bitter and rinsing is the only way to remove it.\n2. Heat the olive oil in a pan and saute the chopped onion until translucent.\n3. Add the minced garlic and saute for 1 minute.\n4. Add the diced bell pepper and cook for 2 minutes.\n5. Add the drained quinoa and turn it through the oil for 1 minute until it smells toasty.\n6. Pour in 300 ml water, add the salt, and bring to the boil.\n7. Cover, lower the flame, and cook for 15 minutes until the grains have uncoiled and the water is gone.\n8. Rest off the heat for 5 minutes, then fork through the sweet corn and chopped coriander leaves.",
     "ingredients": [
       {
         "name": "Quinoa",
@@ -2422,7 +2422,7 @@
     "name": "Sweet potato mash",
     "dietary_category": "veg",
     "servings": 3,
-    "steps": "Simmer the diced sweet potato in a pan of water until soft, then drain. Mash with butter, milk, salt and black pepper.",
+    "steps": "1. Peel the sweet potato and cut it into even 3 cm chunks, so they cook at the same rate.\n2. Put them in a pan, cover with cold salted water, and bring to the boil.\n3. Simmer for 15 minutes until a knife meets no resistance.\n4. Drain thoroughly and return them to the dry pan for a minute on a low flame to steam off the surface water.\n5. Warm the milk and butter together.\n6. Mash the sweet potato, then beat in the warm milk and butter. Warm liquid is absorbed; cold liquid makes the mash gluey.\n7. Season with the salt and black pepper and serve hot.",
     "ingredients": [
       {
         "name": "Sweet potato",
@@ -2456,7 +2456,7 @@
     "name": "Oven roasted vegetables",
     "dietary_category": "vegan",
     "servings": 3,
-    "steps": "Preheat the oven to 200C. Toss the potato, carrot, zucchini and bell pepper with olive oil, salt and black pepper. Roast for thirty five minutes, turning once.",
+    "steps": "1. Preheat the oven to 200C.\n2. Cut the potato and carrot into 3 cm chunks, and the zucchini and bell pepper slightly larger. The denser roots need the head start that smaller pieces give them.\n3. Toss everything with the olive oil, salt and black pepper until glossy.\n4. Spread the vegetables over a large tray in a single layer. Crowding them traps steam and they will never colour.\n5. Roast for 20 minutes.\n6. Turn the vegetables with a spatula and roast for a further 15 minutes, until the edges are browned and a knife slides into the potato without resistance.",
     "ingredients": [
       {
         "name": "Potato",
@@ -2500,7 +2500,7 @@
     "name": "Oven baked chicken breast",
     "dietary_category": "non_veg",
     "servings": 3,
-    "steps": "Preheat the oven to 190C. Rub the chicken with olive oil, garlic, salt, black pepper and red chilli powder. Bake for twenty five minutes until cooked through.",
+    "steps": "1. Preheat the oven to 190C.\n2. Pat the chicken breasts dry and, if any are much thicker at one end, flatten them to an even depth.\n3. Mince the garlic and combine it with the olive oil, salt, black pepper and red chilli powder.\n4. Rub the mixture over both sides of each breast and leave for 15 minutes at room temperature.\n5. Lay them on a lined tray with space between them and bake for 25 minutes.\n6. Check the thickest part is opaque with clear juices, then rest for 5 minutes before slicing. Cutting straight away loses the juices.",
     "ingredients": [
       {
         "name": "Chicken breast",
@@ -2539,7 +2539,7 @@
     "name": "Oven baked paneer tikka",
     "dietary_category": "veg",
     "servings": 3,
-    "steps": "Marinate the paneer and bell pepper in yogurt with garam masala, turmeric, red chilli powder, ginger and salt. Preheat the oven to 210C and bake on a tray for eighteen minutes.",
+    "steps": "1. Cut the paneer into 3 cm cubes and the bell pepper and onion into similar squares.\n2. Whisk the yogurt with the garam masala, turmeric, red chilli powder, grated ginger and salt until smooth.\n3. Fold the paneer and vegetables through the marinade and leave for at least 30 minutes.\n4. Preheat the oven to 210C.\n5. Thread or spread the pieces over a lined tray, keeping them apart so they colour rather than stew.\n6. Bake for 18 minutes, turning once at 10 minutes, until the marinade has set and caught at the edges.",
     "ingredients": [
       {
         "name": "Paneer",
@@ -2593,7 +2593,7 @@
     "name": "Oven baked fish with lemon",
     "dietary_category": "non_veg",
     "servings": 2,
-    "steps": "Preheat the oven to 200C. Lay the fish on a tray, drizzle with olive oil and lemon juice, and season with garlic, salt and black pepper. Bake for sixteen minutes.",
+    "steps": "1. Preheat the oven to 200C.\n2. Pat the fish fillets dry and lay them on a lined tray, skin side down if they have skin.\n3. Mince the garlic and scatter it over, then drizzle with the olive oil and half the lemon juice.\n4. Season with the salt and black pepper.\n5. Bake for 16 minutes. Thin fillets may need as little as 12, so check at that point.\n6. The fish is done when it flakes under light pressure. Finish with the remaining lemon juice.",
     "ingredients": [
       {
         "name": "Fish fillet",
@@ -2632,7 +2632,7 @@
     "name": "Oven baked stuffed potatoes",
     "dietary_category": "veg",
     "servings": 2,
-    "steps": "Preheat the oven to 200C and bake the potatoes for fifty minutes. Split them, mix the flesh with cheddar cheese, butter and spring onion, refill the skins and bake for ten minutes more.",
+    "steps": "1. Preheat the oven to 200C.\n2. Scrub the potatoes, prick each several times, and bake directly on the shelf for 50 minutes until the skins are crisp and the insides give.\n3. Halve them lengthways and scoop the flesh into a bowl, leaving a 5 mm shell so the skins hold their shape.\n4. Grate the cheddar and slice the spring onion.\n5. Mash the flesh with the butter, most of the cheese, the spring onion, salt and black pepper.\n6. Pile the mixture back into the skins, top with the remaining cheese, and bake for 10 minutes more until the top is browned.",
     "ingredients": [
       {
         "name": "Potato",
@@ -2671,7 +2671,7 @@
     "name": "Oven baked oat granola",
     "dietary_category": "veg",
     "servings": 4,
-    "steps": "Preheat the oven to 160C. Mix the oats, almonds, sunflower seeds and desiccated coconut with honey and coconut oil. Bake on a tray for twenty minutes, stirring once, then mix in raisins.",
+    "steps": "1. Preheat the oven to 160C. A low oven is the point here: granola browns long before it dries out, and higher heat burns the honey.\n2. Roughly chop the almonds and combine them in a large bowl with the oats, sunflower seeds and desiccated coconut.\n3. Warm the honey and coconut oil together until pourable and stir them into a single liquid.\n4. Pour over the dry mixture and fold until every oat is coated.\n5. Spread it over a lined tray in an even layer and bake for 20 minutes, stirring once at the halfway point.\n6. Take it out while it still feels slightly soft. It crisps as it cools.\n7. Stir the raisins through once cool, and store airtight.",
     "ingredients": [
       {
         "name": "Rolled oats",
@@ -2715,7 +2715,7 @@
     "name": "Air fryer potato wedges",
     "dietary_category": "vegan",
     "servings": 2,
-    "steps": "Cut the potato into wedges and toss with olive oil, salt, black pepper and red chilli powder. Air fry at 200C for eighteen minutes, shaking the basket halfway.",
+    "steps": "1. Scrub the potatoes and cut them into wedges about 2 cm thick at the spine.\n2. Soak the wedges in cold water for 10 minutes to wash off surface starch, then dry them thoroughly. Wet wedges steam instead of crisping.\n3. Toss them with the olive oil, salt, black pepper and red chilli powder until evenly coated.\n4. Heat the air fryer to 200C.\n5. Arrange the wedges in a single layer with space between them, working in two batches if needed.\n6. Air fry for 18 minutes, shaking the basket at the halfway mark, until deep gold and crisp at the edges.",
     "ingredients": [
       {
         "name": "Potato",
@@ -2749,7 +2749,7 @@
     "name": "Air fryer paneer cubes",
     "dietary_category": "veg",
     "servings": 2,
-    "steps": "Toss the paneer cubes with yogurt, garam masala, turmeric and salt. Air fry at 190C for twelve minutes until the edges colour.",
+    "steps": "1. Cut the paneer into 2.5 cm cubes and pat them dry.\n2. Whisk the yogurt with the garam masala, turmeric and salt into a smooth marinade.\n3. Fold the cubes through gently so each is coated, then leave for 15 minutes.\n4. Heat the air fryer to 190C.\n5. Lay the cubes in the basket in one layer, not touching.\n6. Air fry for 12 minutes, turning once at 7 minutes, until the edges have coloured and the marinade has set.",
     "ingredients": [
       {
         "name": "Paneer",
@@ -2783,7 +2783,7 @@
     "name": "Air fryer chicken bites",
     "dietary_category": "non_veg",
     "servings": 2,
-    "steps": "Cube the chicken and coat it with olive oil, garlic, black pepper, red chilli powder and salt. Air fry at 200C for fourteen minutes, shaking once.",
+    "steps": "1. Cut the chicken into even 3 cm pieces so they finish together.\n2. Mince the garlic and mix it with the olive oil, black pepper, red chilli powder and salt.\n3. Rub the mixture into the chicken and leave it for 15 minutes.\n4. Heat the air fryer to 200C.\n5. Arrange the pieces in a single layer with gaps between them.\n6. Air fry for 14 minutes, shaking the basket once at 7 minutes.\n7. Check the largest piece is opaque to the centre before serving.",
     "ingredients": [
       {
         "name": "Chicken breast",
@@ -2822,7 +2822,7 @@
     "name": "Air fryer crisp chickpeas",
     "dietary_category": "vegan",
     "servings": 2,
-    "steps": "Pat the cooked chickpeas dry and toss with olive oil, salt, turmeric and red chilli powder. Air fry at 190C for sixteen minutes until crisp.",
+    "steps": "1. Drain the cooked chickpeas and roll them in a clean towel until thoroughly dry. Any surface moisture stops them crisping.\n2. Rub off any loose skins that come away, which otherwise burn.\n3. Toss the chickpeas with the olive oil, salt, turmeric and red chilli powder.\n4. Heat the air fryer to 190C.\n5. Tip them into the basket in a single layer.\n6. Air fry for 16 minutes, shaking every 5 minutes, until they rattle and are crisp through.\n7. Let them cool for 5 minutes, which is when they reach their final crunch.",
     "ingredients": [
       {
         "name": "Chickpeas (dried)",
@@ -2856,7 +2856,7 @@
     "name": "Samosa",
     "dietary_category": "vegan",
     "servings": 4,
-    "steps": "Simmer the potato in a pan of water until soft, then mash it with green peas, cumin seeds, coriander powder, turmeric and salt. Knead the flour with oil and water into a stiff dough, roll it, fill it and seal into cones. Deep fry in hot oil on a medium flame until golden.",
+    "steps": "1. Rub the oil into the flour with the salt until the mixture holds its shape when squeezed. This short, rich dough is what makes the shell blister rather than go soft.\n2. Add water a spoonful at a time to make a stiff dough. Knead it only briefly, then rest it covered for 30 minutes.\n3. Simmer the diced potato in salted water for 12 minutes until soft, then drain well.\n4. Saute the cumin seeds in a little oil, add the chopped green chilli, then the potato and green peas.\n5. Mash coarsely with the coriander powder, turmeric and salt, leaving some lumps. Cool the filling completely before using it.\n6. Divide the dough into six balls and roll each into an oval, then cut it in half.\n7. Form each half into a cone, brushing the straight edge with water to seal it.\n8. Fill the cone two thirds full, press the top edges together, and seal firmly. Any gap lets oil in.\n9. Heat the oil to a medium temperature. A scrap of dough should rise slowly, not sizzle hard.\n10. Fry the samosas on a low to medium flame for 12 minutes, turning, until pale gold and blistered. High heat browns the outside while the inside stays raw.\n11. Drain on paper and finish with chopped coriander leaves.",
     "ingredients": [
       {
         "name": "All-purpose flour",
@@ -2915,7 +2915,7 @@
     "name": "Idli",
     "dietary_category": "vegan",
     "servings": 4,
-    "steps": "Soak the rice and black gram separately, grind them to a batter and leave it to ferment overnight. Pour into greased moulds and steam in a covered pan over a low flame for twelve minutes until set.",
+    "steps": "1. Rinse the rice and the black gram separately and soak them in plenty of water for 5 hours.\n2. Grind the black gram first with a little of its soaking water into a light, fluffy batter.\n3. Grind the rice to a slightly grainy paste.\n4. Combine the two with the salt, mixing with your hand for a couple of minutes. The warmth helps the fermentation start.\n5. Cover and leave somewhere warm for 10 to 12 hours, until the batter has risen and smells faintly sour. Do not stir it down afterwards; the air in it is what makes the idli light.\n6. Grease the idli moulds with the oil.\n7. Spoon the batter in, filling each mould about three quarters.\n8. Steam in a covered pan over a low flame for 12 minutes.\n9. Test with a skewer, which should come out clean, then rest for 5 minutes before unmoulding.",
     "ingredients": [
       {
         "name": "Rice (white)",
@@ -2944,7 +2944,7 @@
     "name": "Masala dosa",
     "dietary_category": "vegan",
     "servings": 3,
-    "steps": "Ferment a batter of ground rice and black gram overnight. Saute mustard seeds, curry leaves, onion and turmeric in oil, then fold in the boiled potato to make the filling. Spread the batter thin and cook on a hot pan until crisp, then fill and fold.",
+    "steps": "1. Soak the rice and black gram separately for 5 hours, then grind each and combine with the salt.\n2. Ferment the batter somewhere warm for 10 to 12 hours until risen and pleasantly sour.\n3. Thin it with water to the consistency of pouring cream, which is what lets it spread thin.\n4. For the filling, simmer the diced potato until soft and drain.\n5. Heat the oil in a pan and saute the mustard seeds until they pop, then add the curry leaves and chopped green chilli.\n6. Add the sliced onion and saute until soft, then the turmeric.\n7. Fold in the potato with a little salt, mashing lightly. Keep it slightly chunky.\n8. Heat a flat pan until a drop of water skitters across it, then wipe it with a little oil.\n9. Pour a ladle of batter in the centre and spread it outwards in a spiral, quickly and without pressing.\n10. Drizzle oil around the edge and cook on a medium flame for 2 minutes, until the underside is crisp and lifts cleanly.\n11. Spoon the filling along the middle, fold, and serve at once.",
     "ingredients": [
       {
         "name": "Rice (white)",
@@ -3003,7 +3003,7 @@
     "name": "Chapati",
     "dietary_category": "vegan",
     "servings": 4,
-    "steps": "Knead the flour with salt, oil and water into a soft dough and rest it. Divide, roll each ball thin, and cook on a hot dry pan on a medium flame, turning until brown spots appear and it puffs.",
+    "steps": "1. Combine the flour and salt, then add water a little at a time, bringing the dough together with your fingers.\n2. Knead for 8 minutes until soft and smooth. The dough should be noticeably softer than a bread dough.\n3. Work in the oil, then cover and rest for 30 minutes. Resting is what makes the chapati pliable rather than tough.\n4. Divide into eight balls and keep them covered.\n5. Roll each into a thin round, dusting lightly with flour and turning it a quarter turn between passes to keep it circular.\n6. Heat a dry flat pan on a medium flame until hot.\n7. Cook the chapati for 30 seconds, until small bubbles appear, then turn it.\n8. Cook the second side for 45 seconds, until brown spots form.\n9. Turn it back and press the edges gently with a cloth, which traps steam and makes it puff.\n10. Stack the finished chapatis in a covered container so they stay soft.",
     "ingredients": [
       {
         "name": "Whole wheat flour",
@@ -3027,7 +3027,7 @@
     "name": "Butter naan",
     "dietary_category": "veg",
     "servings": 4,
-    "steps": "Knead the flour with yogurt, milk, sugar and salt into a soft dough and leave it to rise. Preheat the oven to its highest setting. Roll each piece into a teardrop, bake on a hot tray for six minutes, then brush with butter.",
+    "steps": "1. Combine the flour, sugar and salt in a bowl, then work in the yogurt and the milk to make a soft, slightly sticky dough.\n2. Knead for 8 minutes until smooth and elastic.\n3. Cover and leave somewhere warm for 1 hour, until roughly doubled.\n4. Knock the dough back, divide it into four, and roll each piece into a teardrop about 5 mm thick.\n5. Preheat the oven to its highest setting with a heavy tray inside. The naan needs to meet an already scorching surface to blister properly.\n6. Bake on the hot tray for 6 minutes, until puffed and spotted brown.\n7. Brush with melted butter the moment they come out.",
     "ingredients": [
       {
         "name": "All-purpose flour",
@@ -3066,7 +3066,7 @@
     "name": "Dal makhani",
     "dietary_category": "veg",
     "servings": 4,
-    "steps": "Soak the black gram and kidney beans overnight, then simmer them until completely soft. Saute ginger, garlic and tomato in butter with garam masala and red chilli powder, stir into the dal, and simmer on a low flame for an hour. Finish with cream.",
+    "steps": "1. Soak the black gram and kidney beans together overnight in plenty of cold water.\n2. Drain, then simmer them in fresh water for 1 hour until completely soft and the black gram crushes to a paste between your fingers. Anything less and the dal will never turn creamy.\n3. Mash some of the beans against the side of the pan to thicken the liquid.\n4. Melt the butter in a wide pan and saute the minced ginger and garlic for a minute.\n5. Add the chopped tomato with the red chilli powder and salt and cook down until the butter separates.\n6. Stir the cooked dal in with its liquid.\n7. Simmer uncovered on the lowest flame for 1 hour, stirring every 10 minutes and scraping the base so it does not catch. This long, slow cooking is the whole dish.\n8. Add hot water whenever it tightens too much.\n9. Stir in the garam masala, then the cream, and simmer for 5 minutes more.",
     "ingredients": [
       {
         "name": "Black gram",
@@ -3125,7 +3125,7 @@
     "name": "Dhokla",
     "dietary_category": "veg",
     "servings": 4,
-    "steps": "Whisk the gram flour with yogurt, water, turmeric and salt into a smooth batter and rest it. Pour into a greased tin and steam in a covered pan over a low flame for eighteen minutes. Saute mustard seeds, curry leaves and green chilli in oil and pour the tempering over the top.",
+    "steps": "1. Whisk the gram flour with the yogurt and about 150 ml water into a smooth, lump-free batter the thickness of pancake batter.\n2. Stir in the turmeric, sugar and salt and rest the batter for 20 minutes.\n3. Grease a shallow tin and have the steamer ready before the next step, because the batter must go in immediately once aerated.\n4. Stir in the baking soda, whisking in one direction for 30 seconds until the batter turns visibly frothy.\n5. Pour it straight into the tin and level the top.\n6. Steam in a covered pan over a low flame for 18 minutes.\n7. Test with a skewer; it should come out clean. Cool for 10 minutes, then cut into squares.\n8. For the tempering, heat the oil in a small pan and saute the mustard seeds until they pop.\n9. Add the curry leaves and slit green chilli, then take it off the heat.\n10. Pour the tempering evenly over the dhokla and finish with chopped coriander leaves.",
     "ingredients": [
       {
         "name": "Gram flour",
@@ -3176,6 +3176,11 @@
         "name": "Coriander leaves",
         "quantity": 8,
         "unit": "g"
+      },
+      {
+        "name": "Baking soda",
+        "quantity": 3,
+        "unit": "g"
       }
     ]
   },
@@ -3184,7 +3189,7 @@
     "name": "Jalebi",
     "dietary_category": "veg",
     "servings": 4,
-    "steps": "Whisk the flour with yogurt and water into a batter and leave it to ferment. Simmer sugar and water into a syrup with cardamom. Pipe spirals of batter into hot ghee and fry on a medium flame until crisp, then soak them in the warm syrup.",
+    "steps": "1. Whisk the flour with the yogurt and enough water to make a thick, smooth batter that ribbons off the whisk.\n2. Cover and leave it to ferment somewhere warm for 8 hours, until it smells tangy and has small bubbles through it.\n3. For the syrup, simmer the sugar with 150 ml water and the crushed cardamom until it reaches a one-thread consistency, about 8 minutes.\n4. Add a squeeze of lemon to stop it crystallising, and keep the syrup warm.\n5. Whisk the batter briefly and pour it into a piping bag or a squeeze bottle.\n6. Heat the ghee in a wide shallow pan on a medium flame.\n7. Pipe spirals directly into the ghee, starting at the centre and working outward.\n8. Fry for about 90 seconds a side, until crisp and evenly coloured but still pale.\n9. Lift them out, drain for a second, and drop them into the warm syrup.\n10. Soak for 60 seconds only, then lift them out. Longer and they go soggy instead of staying crisp.",
     "ingredients": [
       {
         "name": "All-purpose flour",
@@ -3223,7 +3228,7 @@
     "name": "Chicken kaathi roll",
     "dietary_category": "non_veg",
     "servings": 3,
-    "steps": "Knead the flour into a dough and cook the rolls on a hot pan. Fry the chicken with ginger, garlic, turmeric, red chilli powder and garam masala until browned. Saute onion and bell pepper on a high flame, pile everything onto a roll with lemon juice and wrap.",
+    "steps": "1. Knead the flour with a little salt and water into a soft dough and rest it for 20 minutes.\n2. Cut the chicken into thin strips and rub them with the grated ginger, minced garlic, turmeric, red chilli powder and salt. Leave for 20 minutes.\n3. Divide the dough into three and roll each into a thin round.\n4. Cook each on a hot dry pan for about a minute a side, until spotted, then set aside covered.\n5. Heat the oil in a wide pan and fry the chicken on a high flame for 6 minutes, until browned at the edges and cooked through.\n6. Lift the chicken out and add the sliced onion and bell pepper to the same pan.\n7. Saute on a high flame for 2 minutes so they keep their crunch.\n8. Return the chicken, add the garam masala, and toss together.\n9. Lay the filling along the centre of each roll, squeeze lemon over, and wrap tightly, folding one end up to hold it together.",
     "ingredients": [
       {
         "name": "Whole wheat flour",
@@ -3292,7 +3297,7 @@
     "name": "Kadai paneer",
     "dietary_category": "veg",
     "servings": 3,
-    "steps": "Dry toast the coriander powder and red chilli powder in a pan and set aside. Saute onion, garlic and ginger in oil, add tomato and simmer into a thick sauce. Add bell pepper and the cubed paneer, stir in the toasted spices and cook on a high flame for four minutes.",
+    "steps": "1. Dry toast the coriander powder and red chilli powder in a pan over a low flame for 1 minute until fragrant, then set aside. This toasted blend is what distinguishes a kadai from any other paneer curry.\n2. Cut the paneer and bell pepper into 3 cm pieces.\n3. Heat the oil in a wide pan and saute the sliced onion until golden at the edges.\n4. Add the minced garlic and ginger and saute for a minute.\n5. Add the chopped tomato with the salt and cook on a medium flame until it breaks down and the oil separates.\n6. Raise the flame, add the bell pepper, and stir fry for 2 minutes so it stays crisp.\n7. Add the paneer and turn it through gently.\n8. Scatter the toasted spice blend over and toss for 2 minutes.\n9. Stir in the garam masala, finish with chopped coriander leaves, and serve hot.",
     "ingredients": [
       {
         "name": "Paneer",
@@ -3361,7 +3366,7 @@
     "name": "Kulfi",
     "dietary_category": "veg",
     "servings": 4,
-    "steps": "Simmer the milk in a wide pan on a low flame until it reduces by half, stirring so it does not catch. Stir in sugar, cardamom and chopped cashews, cool the mixture, then pour into moulds and freeze until solid.",
+    "steps": "1. Pour the milk into a wide heavy pan. A wide pan reduces faster, which is the whole technique here.\n2. Bring it to a simmer, then lower the flame.\n3. Simmer for 45 to 55 minutes, stirring every few minutes and scraping the base and sides, until the milk has reduced by half and turned faintly creamy in colour.\n4. Chop the cashews and almonds finely.\n5. Stir in the sugar and the crushed cardamom and simmer for 5 minutes more until the sugar has dissolved.\n6. Stir in most of the nuts, keeping some back.\n7. Cool the mixture to room temperature, then chill it thoroughly. Pouring it warm into moulds makes ice crystals.\n8. Pour into kulfi moulds, top with the reserved nuts, and freeze for at least 6 hours until solid.\n9. Dip a mould briefly in warm water to unmould.",
     "ingredients": [
       {
         "name": "Milk",
@@ -3395,7 +3400,7 @@
     "name": "Vegetable momos",
     "dietary_category": "vegan",
     "servings": 3,
-    "steps": "Knead the flour and water into a dough and rest it. Saute cabbage, carrot, onion and garlic on a high flame with soy sauce and black pepper. Roll thin wrappers, fill and pleat them, then steam in a covered pan over a low flame for ten minutes.",
+    "steps": "1. Knead the flour with a little salt and water into a firm dough and rest it, covered, for 30 minutes.\n2. Shred the cabbage and carrot finely and chop the onion small. A coarse filling tears the wrappers.\n3. Heat the oil in a wide pan and saute the minced garlic for 20 seconds.\n4. Add the onion, then the carrot and cabbage, and stir fry on a high flame for 3 minutes so they stay crisp and do not weep.\n5. Add the soy sauce, black pepper and salt, then spread the filling out to cool completely.\n6. Divide the dough into small balls and roll each into a thin round, thinner at the edges than the centre.\n7. Place a spoon of filling in the middle and pleat the edges upward, pinching them closed at the top.\n8. Grease the steamer plate so they do not stick.\n9. Steam in a covered pan over a low flame for 10 minutes, until the wrappers turn translucent.",
     "ingredients": [
       {
         "name": "All-purpose flour",
@@ -3449,7 +3454,7 @@
     "name": "Paani puri",
     "dietary_category": "vegan",
     "servings": 4,
-    "steps": "Simmer the potato and chickpeas in a pan until soft, then mash them with cumin seeds, red chilli powder and salt. Blend mint leaves, coriander leaves, green chilli and tamarind with cold water to make the spiced water. Fill the crisp semolina puris with the potato mixture and dip them in the water just before eating.",
+    "steps": "1. Simmer the potato and the soaked chickpeas separately until soft, then drain both.\n2. Mash the potato coarsely with the chickpeas, half the cumin seeds, the red chilli powder and a little salt.\n3. For the paani, blend the mint leaves, coriander leaves and green chilli with a splash of cold water into a fine paste.\n4. Soak the tamarind in warm water, squeeze out the pulp, and strain it.\n5. Combine the green paste and tamarind with 700 ml cold water, the rest of the cumin seeds and the remaining salt.\n6. Chill the paani for at least an hour. Served warm it is flat; cold is the point of it.\n7. For the puris, knead the semolina with water into a very stiff dough and rest it for 30 minutes.\n8. Roll it paper thin and cut small rounds.\n9. Fry them in hot oil on a medium flame, pressing each down with a slotted spoon so it puffs into a hollow ball, about 40 seconds.\n10. Drain and cool completely, which is when they crisp.\n11. To serve, crack a hole in the top of each puri, spoon in the filling, dip into the chilled paani, and eat immediately.",
     "ingredients": [
       {
         "name": "Semolina",
@@ -3513,7 +3518,7 @@
     "name": "Onion pakode",
     "dietary_category": "vegan",
     "servings": 3,
-    "steps": "Mix the gram flour with sliced onion, green chilli, turmeric, red chilli powder, cumin seeds and salt, adding only enough water to bind. Drop spoonfuls into hot oil and fry on a medium flame until deep golden and crisp.",
+    "steps": "1. Slice the onion as thinly as possible and separate the strands into a bowl.\n2. Add the salt and rub it through, then leave for 10 minutes. The salt draws water out of the onion, which is the liquid that binds the batter.\n3. Add the chopped green chilli, cumin seeds, turmeric, red chilli powder and chopped coriander leaves.\n4. Sprinkle the gram flour over and mix with your fingers until the onion is coated.\n5. Add water only if it will not come together, a teaspoon at a time. A loose batter gives soft, greasy pakode.\n6. Heat the oil in a deep pan on a medium flame until a drop of batter rises steadily.\n7. Drop in loose spoonfuls, a few at a time, without crowding the pan.\n8. Fry for 4 minutes, turning, until deep golden and crisp.\n9. Drain on paper. For extra crispness, fry them a second time for 1 minute just before serving.",
     "ingredients": [
       {
         "name": "Gram flour",
@@ -3567,7 +3572,7 @@
     "name": "Pav bhaji",
     "dietary_category": "veg",
     "servings": 4,
-    "steps": "Simmer the potato, green peas and cauliflower in a pan until soft and mash them. Saute onion, bell pepper and tomato in butter, add garam masala and red chilli powder, then stir the mashed vegetables through and simmer until thick. Toast the bread in butter on the pan and serve alongside.",
+    "steps": "1. Simmer the diced potato, cauliflower and green peas together until completely soft, about 15 minutes, then drain and mash them coarsely.\n2. Melt half the butter in a wide pan and saute the chopped onion until soft.\n3. Add the diced bell pepper and cook for 3 minutes.\n4. Add the chopped tomato with the salt and cook on a medium flame until it collapses into a pulp and the butter separates.\n5. Add the red chilli powder and garam masala and stir for 30 seconds.\n6. Stir the mashed vegetables through with 200 ml water.\n7. Simmer for 15 minutes, mashing continuously against the base of the pan, until thick and uniform.\n8. Stir in half the remaining butter and a squeeze of lemon.\n9. Split the bread rolls, spread them with the last of the butter, and toast them cut side down on a hot pan until golden.\n10. Serve the bhaji with the toasted rolls, chopped coriander leaves and the remaining lemon.",
     "ingredients": [
       {
         "name": "Potato",
@@ -3641,7 +3646,7 @@
     "name": "Margherita pizza",
     "dietary_category": "veg",
     "servings": 3,
-    "steps": "Knead the flour with olive oil, sugar and salt into a dough and leave it to rise. Preheat the oven to its highest setting. Spread a thick tomato sauce over the rolled base, cover with mozzarella, and bake on a hot tray for ten minutes until the crust blisters.",
+    "steps": "1. Mix the flour, sugar and salt, then work in the olive oil and enough warm water to make a soft dough.\n2. Knead for 10 minutes until it springs back when pressed.\n3. Cover and leave to rise for 1 hour until doubled.\n4. Mince the garlic and cook it briefly into the crushed tomato with a pinch of salt, reducing it until it mounds on a spoon. A wet sauce makes a soggy base.\n5. Preheat the oven to its highest setting with a heavy tray inside for at least 20 minutes.\n6. Stretch the dough out thin, leaving a thicker rim, and spread the sauce to within 2 cm of the edge.\n7. Tear the mozzarella over the top.\n8. Bake on the hot tray for 10 minutes, until the crust has blistered and the cheese is bubbling.",
     "ingredients": [
       {
         "name": "All-purpose flour",
@@ -3683,9 +3688,9 @@
   {
     "key": "veg_burger",
     "name": "Vegetable burger",
-    "dietary_category": "veg",
+    "dietary_category": "egg",
     "servings": 2,
-    "steps": "Simmer the potato in a pan until soft, mash it with sweet corn, black pepper and salt, and shape into patties. Fry the patties in oil on a medium flame until crisp on both sides. Build the burger with lettuce, tomato, onion, cheddar cheese and mayonnaise.",
+    "steps": "1. Simmer the diced potato until soft, drain thoroughly, and let it steam dry for a few minutes. Wet potato makes patties that fall apart.\n2. Mash it with the sweet corn, salt and black pepper.\n3. Shape into two patties and chill them for 20 minutes to firm up.\n4. Heat the oil in a pan on a medium flame.\n5. Fry the patties for 4 minutes a side, undisturbed, until a crust forms and they release cleanly.\n6. Toast the cut sides of the bread on the same pan.\n7. Spread mayonnaise on the base, then add lettuce, the patty, cheddar cheese, sliced tomato and onion.\n8. Close the burger and press gently before serving.",
     "ingredients": [
       {
         "name": "Potato",
@@ -3743,5 +3748,1434 @@
         "unit": "ml"
       }
     ]
+  },
+  {
+    "key": "greek_salad",
+    "name": "Greek salad",
+    "dietary_category": "veg",
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "Cucumber",
+        "quantity": 200,
+        "unit": "g"
+      },
+      {
+        "name": "Tomato",
+        "quantity": 200,
+        "unit": "g"
+      },
+      {
+        "name": "Feta cheese",
+        "quantity": 100,
+        "unit": "g"
+      },
+      {
+        "name": "Green olives",
+        "quantity": 40,
+        "unit": "g"
+      },
+      {
+        "name": "Onion",
+        "quantity": 40,
+        "unit": "g"
+      },
+      {
+        "name": "Olive oil",
+        "quantity": 20,
+        "unit": "ml"
+      },
+      {
+        "name": "Lemon",
+        "quantity": 15,
+        "unit": "g"
+      },
+      {
+        "name": "Oregano (dried)",
+        "quantity": 2,
+        "unit": "g"
+      },
+      {
+        "name": "Black pepper",
+        "quantity": 1,
+        "unit": "g"
+      }
+    ],
+    "steps": "1. Cut the cucumber into thick half moons rather than thin slices, so it keeps its crunch under the dressing.\n2. Cut the tomato into wedges and slice the onion into thin rings.\n3. Combine the cucumber, tomato, onion and olives in a wide bowl.\n4. Whisk the olive oil with the lemon juice, oregano and black pepper.\n5. Pour the dressing over and toss gently.\n6. Break the feta into rough chunks over the top rather than crumbling it fine, and serve without tossing again."
+  },
+  {
+    "key": "avocado_toast",
+    "name": "Avocado toast with chilli",
+    "dietary_category": "vegan",
+    "servings": 1,
+    "ingredients": [
+      {
+        "name": "Whole wheat bread",
+        "quantity": 2,
+        "unit": "piece"
+      },
+      {
+        "name": "Avocado",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "name": "Lemon",
+        "quantity": 10,
+        "unit": "g"
+      },
+      {
+        "name": "Chilli flakes",
+        "quantity": 1,
+        "unit": "g"
+      },
+      {
+        "name": "Salt",
+        "quantity": 2,
+        "unit": "g"
+      },
+      {
+        "name": "Black pepper",
+        "quantity": 1,
+        "unit": "g"
+      }
+    ],
+    "steps": "1. Halve the avocado, remove the stone, and scoop the flesh into a bowl.\n2. Squeeze the lemon over it straight away. The acid both seasons it and keeps it from browning.\n3. Mash with a fork to a coarse texture, leaving visible lumps.\n4. Season with the salt and black pepper and taste. Avocado needs more salt than people expect.\n5. Spread thickly over the two slices of bread, right to the edges.\n6. Scatter the chilli flakes over and eat immediately."
+  },
+  {
+    "key": "berry_yogurt_parfait",
+    "name": "Berry and pistachio yogurt parfait",
+    "dietary_category": "veg",
+    "servings": 1,
+    "ingredients": [
+      {
+        "name": "Greek yogurt",
+        "quantity": 200,
+        "unit": "g"
+      },
+      {
+        "name": "Blueberries",
+        "quantity": 60,
+        "unit": "g"
+      },
+      {
+        "name": "Raspberries",
+        "quantity": 60,
+        "unit": "g"
+      },
+      {
+        "name": "Honey",
+        "quantity": 15,
+        "unit": "g"
+      },
+      {
+        "name": "Pistachios",
+        "quantity": 20,
+        "unit": "g"
+      }
+    ],
+    "steps": "1. Rinse the berries and dry them gently, discarding any that are soft.\n2. Crush a third of the raspberries with a fork so they release their juice.\n3. Stir the crushed raspberries and the honey through half the yogurt, which gives you a sweet layer and a plain one.\n4. Spoon the plain yogurt into a glass, then the sweetened yogurt, then the whole berries.\n5. Chop the pistachios roughly and scatter them over just before eating, so they stay crisp."
+  },
+  {
+    "key": "caprese_salad",
+    "name": "Tomato and mozzarella salad",
+    "dietary_category": "veg",
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "Tomato",
+        "quantity": 300,
+        "unit": "g"
+      },
+      {
+        "name": "Mozzarella cheese",
+        "quantity": 150,
+        "unit": "g"
+      },
+      {
+        "name": "Basil",
+        "quantity": 8,
+        "unit": "g"
+      },
+      {
+        "name": "Olive oil",
+        "quantity": 20,
+        "unit": "ml"
+      },
+      {
+        "name": "Salt",
+        "quantity": 3,
+        "unit": "g"
+      },
+      {
+        "name": "Black pepper",
+        "quantity": 1,
+        "unit": "g"
+      }
+    ],
+    "steps": "1. Slice the tomatoes about 8 mm thick and lay them on a plate in a single overlapping line.\n2. Season the tomatoes alone with the salt and leave them for 5 minutes. Salting them first draws out juice that becomes part of the dressing.\n3. Slice the mozzarella to a similar thickness and tuck a slice between each pair of tomato slices.\n4. Tear the basil leaves by hand rather than cutting them, which bruises less.\n5. Scatter the basil over, drizzle with the olive oil, and finish with black pepper.\n6. Serve at room temperature, never chilled."
+  },
+  {
+    "key": "chia_coconut_pudding",
+    "name": "Chia and coconut pudding",
+    "dietary_category": "vegan",
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "Chia seeds",
+        "quantity": 50,
+        "unit": "g"
+      },
+      {
+        "name": "Coconut milk",
+        "quantity": 250,
+        "unit": "ml"
+      },
+      {
+        "name": "Maple syrup",
+        "quantity": 25,
+        "unit": "g"
+      },
+      {
+        "name": "Blueberries",
+        "quantity": 80,
+        "unit": "g"
+      }
+    ],
+    "steps": "1. Whisk the coconut milk and maple syrup together in a bowl until fully combined.\n2. Add the chia seeds and whisk hard for 30 seconds.\n3. Wait 5 minutes, then whisk again. This second whisk breaks up the clumps that always form first time and is what gives an even pudding.\n4. Cover and refrigerate for at least 4 hours, or overnight.\n5. Stir once before serving. If it is thicker than you like, loosen it with a splash of coconut milk.\n6. Divide between two glasses and top with the blueberries."
+  },
+  {
+    "key": "mango_lassi",
+    "name": "Mango lassi",
+    "dietary_category": "veg",
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "Mango",
+        "quantity": 300,
+        "unit": "g"
+      },
+      {
+        "name": "Yogurt",
+        "quantity": 300,
+        "unit": "g"
+      },
+      {
+        "name": "Sugar",
+        "quantity": 20,
+        "unit": "g"
+      },
+      {
+        "name": "Cardamom",
+        "quantity": 1,
+        "unit": "g"
+      }
+    ],
+    "steps": "1. Peel the mango and cut the flesh away from the stone in rough chunks.\n2. Chill the mango and the yogurt thoroughly first. A lassi blended from cold ingredients does not need ice, which would water it down.\n3. Put the mango, yogurt and sugar in a blender.\n4. Crush the cardamom seeds finely and add them.\n5. Blend for about 45 seconds until completely smooth, stopping once to scrape down the sides.\n6. Taste and add a little more sugar only if the mango was tart.\n7. Pour into two glasses and serve at once."
+  },
+  {
+    "key": "kettle_couscous_salad",
+    "name": "Couscous salad with herbs",
+    "dietary_category": "vegan",
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "Couscous",
+        "quantity": 150,
+        "unit": "g"
+      },
+      {
+        "name": "Cucumber",
+        "quantity": 120,
+        "unit": "g"
+      },
+      {
+        "name": "Tomato",
+        "quantity": 120,
+        "unit": "g"
+      },
+      {
+        "name": "Parsley",
+        "quantity": 15,
+        "unit": "g"
+      },
+      {
+        "name": "Lemon",
+        "quantity": 25,
+        "unit": "g"
+      },
+      {
+        "name": "Olive oil",
+        "quantity": 20,
+        "unit": "ml"
+      },
+      {
+        "name": "Salt",
+        "quantity": 4,
+        "unit": "g"
+      },
+      {
+        "name": "Black pepper",
+        "quantity": 1,
+        "unit": "g"
+      }
+    ],
+    "steps": "1. Put the couscous in a heatproof bowl with the salt and stir it through.\n2. Boil water in a kettle and pour 180 ml over the couscous, enough to cover it by about a centimetre.\n3. Cover the bowl tightly and let it steep for 8 minutes, undisturbed.\n4. Uncover and rake the grains apart with a fork until they are separate and fluffy.\n5. Dice the cucumber and tomato small and chop the parsley finely.\n6. Fold the vegetables and herbs through the couscous.\n7. Dress with the lemon juice, olive oil and black pepper, and let it sit for 10 minutes before serving so the grains take up the dressing."
+  },
+  {
+    "key": "kettle_rice_noodle_bowl",
+    "name": "Rice noodle bowl",
+    "dietary_category": "vegan",
+    "servings": 1,
+    "ingredients": [
+      {
+        "name": "Rice noodles",
+        "quantity": 100,
+        "unit": "g"
+      },
+      {
+        "name": "Carrot",
+        "quantity": 60,
+        "unit": "g"
+      },
+      {
+        "name": "Spring onion",
+        "quantity": 20,
+        "unit": "g"
+      },
+      {
+        "name": "Soy sauce",
+        "quantity": 20,
+        "unit": "ml"
+      },
+      {
+        "name": "Sesame oil",
+        "quantity": 10,
+        "unit": "ml"
+      },
+      {
+        "name": "Chilli flakes",
+        "quantity": 1,
+        "unit": "g"
+      }
+    ],
+    "steps": "1. Cut the carrot into fine matchsticks and slice the spring onion, keeping the green tops back.\n2. Put the noodles in a wide heatproof bowl and lay the carrot over them.\n3. Boil water in a kettle and pour it over until everything is submerged.\n4. Cover and let it steep for 6 minutes. Rice noodles need only soaking, and boiling them turns them to paste.\n5. Check a strand: it should be soft with no chalky centre. Give it another minute if needed.\n6. Drain off the water, keeping the noodles in the bowl.\n7. Toss through the soy sauce, sesame oil and the white of the spring onion.\n8. Finish with the chilli flakes and the reserved green tops."
+  },
+  {
+    "key": "microwave_tofu_bhurji",
+    "name": "Microwave tofu bhurji",
+    "dietary_category": "vegan",
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "Tofu",
+        "quantity": 250,
+        "unit": "g"
+      },
+      {
+        "name": "Onion",
+        "quantity": 60,
+        "unit": "g"
+      },
+      {
+        "name": "Tomato",
+        "quantity": 80,
+        "unit": "g"
+      },
+      {
+        "name": "Turmeric",
+        "quantity": 1,
+        "unit": "g"
+      },
+      {
+        "name": "Red chilli powder",
+        "quantity": 2,
+        "unit": "g"
+      },
+      {
+        "name": "Salt",
+        "quantity": 3,
+        "unit": "g"
+      },
+      {
+        "name": "Coriander leaves",
+        "quantity": 8,
+        "unit": "g"
+      }
+    ],
+    "steps": "1. Press the tofu between two plates for 10 minutes, then crumble it into a microwave-safe dish.\n2. Finely chop the onion and tomato and add them.\n3. Add the turmeric, red chilli powder and salt and stir until the tofu is evenly yellow.\n4. Cover and microwave on full power for 3 minutes.\n5. Stir, bringing the edges into the centre, then microwave for a further 2 minutes.\n6. Pour off any water the tomato has released, or the bhurji will be sloppy.\n7. Fold through chopped coriander leaves and serve."
+  },
+  {
+    "key": "microwave_sweet_potato",
+    "name": "Microwave sweet potato with paprika",
+    "dietary_category": "vegan",
+    "servings": 1,
+    "ingredients": [
+      {
+        "name": "Sweet potato",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "name": "Olive oil",
+        "quantity": 10,
+        "unit": "ml"
+      },
+      {
+        "name": "Paprika",
+        "quantity": 2,
+        "unit": "g"
+      },
+      {
+        "name": "Salt",
+        "quantity": 2,
+        "unit": "g"
+      },
+      {
+        "name": "Black pepper",
+        "quantity": 1,
+        "unit": "g"
+      }
+    ],
+    "steps": "1. Scrub the sweet potato and prick it all over with a fork.\n2. Microwave on full power for 4 minutes.\n3. Turn it and microwave for a further 3 minutes.\n4. Squeeze it through a cloth. It should collapse easily; add a minute at a time if not.\n5. Split it open lengthways and fluff the flesh with a fork.\n6. Drizzle the olive oil in and season with the paprika, salt and black pepper while it is still steaming."
+  },
+  {
+    "key": "microwave_mug_brownie",
+    "name": "Microwave mug brownie",
+    "dietary_category": "veg",
+    "servings": 1,
+    "ingredients": [
+      {
+        "name": "All-purpose flour",
+        "quantity": 30,
+        "unit": "g"
+      },
+      {
+        "name": "Cocoa powder",
+        "quantity": 15,
+        "unit": "g"
+      },
+      {
+        "name": "Sugar",
+        "quantity": 30,
+        "unit": "g"
+      },
+      {
+        "name": "Milk",
+        "quantity": 50,
+        "unit": "ml"
+      },
+      {
+        "name": "Butter",
+        "quantity": 20,
+        "unit": "g"
+      }
+    ],
+    "steps": "1. Melt the butter in a large mug in the microwave, about 20 seconds.\n2. Stir in the sugar and the milk until the sugar has mostly dissolved.\n3. Sift in the cocoa powder and stir until no dry streaks remain. Cocoa clumps badly, so this is worth doing properly.\n4. Add the flour and stir just until combined, no more.\n5. Microwave on full power for 50 seconds.\n6. Check the centre. It should look slightly underdone; a brownie that looks cooked in the mug will be dry once it settles.\n7. Rest for 2 minutes before eating."
+  },
+  {
+    "key": "roast_butternut_squash",
+    "name": "Roasted butternut squash",
+    "dietary_category": "vegan",
+    "servings": 3,
+    "ingredients": [
+      {
+        "name": "Butternut squash",
+        "quantity": 600,
+        "unit": "g"
+      },
+      {
+        "name": "Olive oil",
+        "quantity": 25,
+        "unit": "ml"
+      },
+      {
+        "name": "Garlic",
+        "quantity": 4,
+        "unit": "piece"
+      },
+      {
+        "name": "Rosemary (dried)",
+        "quantity": 2,
+        "unit": "g"
+      },
+      {
+        "name": "Salt",
+        "quantity": 5,
+        "unit": "g"
+      },
+      {
+        "name": "Black pepper",
+        "quantity": 2,
+        "unit": "g"
+      }
+    ],
+    "steps": "1. Preheat the oven to 200C.\n2. Peel the squash, halve it, scrape out the seeds, and cut the flesh into 3 cm chunks.\n3. Toss the chunks with the olive oil, rosemary, salt and black pepper.\n4. Spread them over a tray in a single layer with space between them, which is what lets them caramelise rather than steam.\n5. Roast for 20 minutes.\n6. Scatter the unpeeled garlic cloves among the squash and roast for a further 15 minutes.\n7. The squash is ready when the edges are deep brown and a knife passes through without resistance. Squeeze the soft garlic out of its skins over the top."
+  },
+  {
+    "key": "baked_salmon_dill",
+    "name": "Oven baked salmon with dill",
+    "dietary_category": "non_veg",
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "Salmon",
+        "quantity": 350,
+        "unit": "g"
+      },
+      {
+        "name": "Lemon",
+        "quantity": 30,
+        "unit": "g"
+      },
+      {
+        "name": "Olive oil",
+        "quantity": 15,
+        "unit": "ml"
+      },
+      {
+        "name": "Garlic",
+        "quantity": 2,
+        "unit": "piece"
+      },
+      {
+        "name": "Dill",
+        "quantity": 8,
+        "unit": "g"
+      },
+      {
+        "name": "Salt",
+        "quantity": 3,
+        "unit": "g"
+      },
+      {
+        "name": "Black pepper",
+        "quantity": 2,
+        "unit": "g"
+      }
+    ],
+    "steps": "1. Preheat the oven to 190C.\n2. Take the salmon out of the fridge 15 minutes ahead so it cooks evenly.\n3. Pat the fillets dry and lay them on a lined tray, skin side down.\n4. Mince the garlic and chop the dill, keeping a little back for serving.\n5. Rub the olive oil over the fish, then season with the salt, black pepper, garlic and dill.\n6. Lay thin lemon slices over the top.\n7. Bake for 14 minutes. Salmon is done at the point where it just flakes and the centre is still deep pink; a minute too long dries it out.\n8. Rest for 3 minutes and finish with the reserved dill."
+  },
+  {
+    "key": "baked_falafel",
+    "name": "Oven baked falafel",
+    "dietary_category": "vegan",
+    "servings": 3,
+    "ingredients": [
+      {
+        "name": "Chickpeas (dried)",
+        "quantity": 250,
+        "unit": "g"
+      },
+      {
+        "name": "Onion",
+        "quantity": 80,
+        "unit": "g"
+      },
+      {
+        "name": "Garlic",
+        "quantity": 4,
+        "unit": "piece"
+      },
+      {
+        "name": "Parsley",
+        "quantity": 25,
+        "unit": "g"
+      },
+      {
+        "name": "Cumin seeds",
+        "quantity": 4,
+        "unit": "g"
+      },
+      {
+        "name": "Coriander powder",
+        "quantity": 4,
+        "unit": "g"
+      },
+      {
+        "name": "Gram flour",
+        "quantity": 30,
+        "unit": "g"
+      },
+      {
+        "name": "Olive oil",
+        "quantity": 25,
+        "unit": "ml"
+      },
+      {
+        "name": "Salt",
+        "quantity": 5,
+        "unit": "g"
+      }
+    ],
+    "steps": "1. Soak the dried chickpeas in plenty of cold water for 12 hours, then drain. Use them soaked and raw, never cooked: cooked chickpeas make a paste that falls apart.\n2. Blitz the chickpeas with the onion, garlic, parsley, cumin seeds, coriander powder and salt until the mixture resembles coarse breadcrumbs.\n3. Stop before it becomes a smooth puree. It should just hold together when squeezed.\n4. Stir in the gram flour and rest the mixture in the fridge for 30 minutes.\n5. Preheat the oven to 200C.\n6. Shape into small flattened balls and arrange them on a lined tray.\n7. Brush them generously with the olive oil on all sides.\n8. Bake for 25 minutes, turning once at 15 minutes, until browned and firm."
+  },
+  {
+    "key": "baked_stuffed_peppers",
+    "name": "Oven baked stuffed peppers",
+    "dietary_category": "vegan",
+    "servings": 3,
+    "ingredients": [
+      {
+        "name": "Bell pepper",
+        "quantity": 3,
+        "unit": "piece"
+      },
+      {
+        "name": "Quinoa",
+        "quantity": 120,
+        "unit": "g"
+      },
+      {
+        "name": "Black beans",
+        "quantity": 120,
+        "unit": "g"
+      },
+      {
+        "name": "Sweet corn",
+        "quantity": 80,
+        "unit": "g"
+      },
+      {
+        "name": "Onion",
+        "quantity": 80,
+        "unit": "g"
+      },
+      {
+        "name": "Garlic",
+        "quantity": 3,
+        "unit": "piece"
+      },
+      {
+        "name": "Paprika",
+        "quantity": 3,
+        "unit": "g"
+      },
+      {
+        "name": "Olive oil",
+        "quantity": 20,
+        "unit": "ml"
+      },
+      {
+        "name": "Salt",
+        "quantity": 4,
+        "unit": "g"
+      }
+    ],
+    "steps": "1. Soak the black beans overnight and cook them until tender, then drain.\n2. Rinse the quinoa well and cook it in twice its volume of water until the grains uncoil, then fork it through.\n3. Preheat the oven to 190C.\n4. Halve the peppers lengthways through the stalk and remove the seeds and white pith.\n5. Finely chop the onion and mince the garlic, and mix them into the quinoa with the beans, sweet corn, paprika and salt.\n6. Press the filling firmly into the pepper halves, mounding it slightly.\n7. Drizzle the olive oil over and add a splash of water to the base of the dish, which stops the peppers scorching before they soften.\n8. Cover with foil and bake for 25 minutes.\n9. Uncover and bake for a further 15 minutes until the edges of the filling have browned."
+  },
+  {
+    "key": "roasted_cauliflower",
+    "name": "Roasted spiced cauliflower",
+    "dietary_category": "vegan",
+    "servings": 3,
+    "ingredients": [
+      {
+        "name": "Cauliflower",
+        "quantity": 600,
+        "unit": "g"
+      },
+      {
+        "name": "Olive oil",
+        "quantity": 30,
+        "unit": "ml"
+      },
+      {
+        "name": "Turmeric",
+        "quantity": 2,
+        "unit": "g"
+      },
+      {
+        "name": "Cumin seeds",
+        "quantity": 3,
+        "unit": "g"
+      },
+      {
+        "name": "Red chilli powder",
+        "quantity": 2,
+        "unit": "g"
+      },
+      {
+        "name": "Salt",
+        "quantity": 5,
+        "unit": "g"
+      },
+      {
+        "name": "Lemon",
+        "quantity": 20,
+        "unit": "g"
+      }
+    ],
+    "steps": "1. Preheat the oven to 220C. Cauliflower needs a hot oven to brown before it goes soft.\n2. Cut the cauliflower into large florets, keeping some of the stalk on each so they hold together.\n3. Whisk the olive oil with the turmeric, cumin seeds, red chilli powder and salt.\n4. Toss the florets through until every surface is coloured.\n5. Spread them cut side down on a tray. The flat face against hot metal is where the browning happens.\n6. Roast for 25 minutes without turning.\n7. Turn the florets and roast for a further 10 minutes until charred at the tips.\n8. Squeeze the lemon over as soon as they come out."
+  },
+  {
+    "key": "air_fryer_tofu_bites",
+    "name": "Air fryer crisp tofu bites",
+    "dietary_category": "vegan",
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "Tofu",
+        "quantity": 300,
+        "unit": "g"
+      },
+      {
+        "name": "Corn starch",
+        "quantity": 20,
+        "unit": "g"
+      },
+      {
+        "name": "Soy sauce",
+        "quantity": 25,
+        "unit": "ml"
+      },
+      {
+        "name": "Sesame oil",
+        "quantity": 10,
+        "unit": "ml"
+      },
+      {
+        "name": "Black pepper",
+        "quantity": 2,
+        "unit": "g"
+      }
+    ],
+    "steps": "1. Press the tofu under a weight for 30 minutes to drive out as much water as possible, then cube it.\n2. Toss the cubes with the soy sauce and sesame oil and leave for 10 minutes.\n3. Sprinkle the corn starch over and toss until each cube wears a thin dry coat. This coating is what crisps; without it tofu just dries out.\n4. Heat the air fryer to 200C.\n5. Arrange the cubes in a single layer, not touching.\n6. Air fry for 15 minutes, shaking the basket every 5 minutes.\n7. They are ready when the outside is firm and golden and sounds hollow when tapped. Finish with black pepper."
+  },
+  {
+    "key": "air_fryer_brussels_sprouts",
+    "name": "Air fryer Brussels sprouts",
+    "dietary_category": "vegan",
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "Brussels sprouts",
+        "quantity": 400,
+        "unit": "g"
+      },
+      {
+        "name": "Olive oil",
+        "quantity": 20,
+        "unit": "ml"
+      },
+      {
+        "name": "Garlic powder",
+        "quantity": 3,
+        "unit": "g"
+      },
+      {
+        "name": "Salt",
+        "quantity": 4,
+        "unit": "g"
+      },
+      {
+        "name": "Black pepper",
+        "quantity": 2,
+        "unit": "g"
+      }
+    ],
+    "steps": "1. Trim the stem ends and halve each sprout through the root.\n2. Keep any loose outer leaves that fall off. They crisp into the best part of the dish.\n3. Toss the sprouts and leaves with the olive oil, garlic powder, salt and black pepper.\n4. Heat the air fryer to 190C.\n5. Lay the sprouts cut side down in a single layer.\n6. Air fry for 14 minutes, shaking once at 8 minutes.\n7. They should be deeply browned on the cut face and tender at the core."
+  },
+  {
+    "key": "black_bean_chilli",
+    "name": "Black bean chilli",
+    "dietary_category": "vegan",
+    "servings": 4,
+    "ingredients": [
+      {
+        "name": "Black beans",
+        "quantity": 250,
+        "unit": "g"
+      },
+      {
+        "name": "Onion",
+        "quantity": 120,
+        "unit": "g"
+      },
+      {
+        "name": "Tomato",
+        "quantity": 250,
+        "unit": "g"
+      },
+      {
+        "name": "Bell pepper",
+        "quantity": 120,
+        "unit": "g"
+      },
+      {
+        "name": "Garlic",
+        "quantity": 4,
+        "unit": "piece"
+      },
+      {
+        "name": "Cumin seeds",
+        "quantity": 4,
+        "unit": "g"
+      },
+      {
+        "name": "Paprika",
+        "quantity": 4,
+        "unit": "g"
+      },
+      {
+        "name": "Cayenne pepper",
+        "quantity": 2,
+        "unit": "g"
+      },
+      {
+        "name": "Olive oil",
+        "quantity": 25,
+        "unit": "ml"
+      },
+      {
+        "name": "Salt",
+        "quantity": 5,
+        "unit": "g"
+      }
+    ],
+    "steps": "1. Soak the black beans overnight, then simmer them in fresh water for 50 minutes until tender. Keep the cooking liquid.\n2. Heat the olive oil in a heavy pan and saute the cumin seeds for 20 seconds until fragrant.\n3. Add the chopped onion and saute until soft and beginning to colour.\n4. Add the minced garlic and diced bell pepper and cook for 4 minutes.\n5. Stir in the paprika and cayenne pepper and cook for 30 seconds only, so they bloom without burning.\n6. Add the chopped tomato and the salt and simmer until it breaks down and darkens.\n7. Add the beans with 300 ml of their liquid.\n8. Simmer uncovered for 25 minutes, crushing some of the beans against the side of the pan to thicken it.\n9. Taste for salt and heat, and rest off the flame for 10 minutes before serving."
+  },
+  {
+    "key": "tempeh_stir_fry",
+    "name": "Tempeh and broccoli stir fry",
+    "dietary_category": "vegan",
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "Tempeh",
+        "quantity": 250,
+        "unit": "g"
+      },
+      {
+        "name": "Broccoli",
+        "quantity": 250,
+        "unit": "g"
+      },
+      {
+        "name": "Carrot",
+        "quantity": 80,
+        "unit": "g"
+      },
+      {
+        "name": "Garlic",
+        "quantity": 3,
+        "unit": "piece"
+      },
+      {
+        "name": "Ginger",
+        "quantity": 10,
+        "unit": "g"
+      },
+      {
+        "name": "Soy sauce",
+        "quantity": 30,
+        "unit": "ml"
+      },
+      {
+        "name": "Sesame oil",
+        "quantity": 15,
+        "unit": "ml"
+      }
+    ],
+    "steps": "1. Cut the tempeh into 2 cm cubes and simmer them in water for 10 minutes. This removes the slight bitterness tempeh has raw.\n2. Drain and pat the cubes thoroughly dry.\n3. Cut the broccoli into small florets and the carrot into thin diagonal slices.\n4. Heat half the sesame oil in a wide pan and fry the tempeh for 5 minutes, turning, until golden on several faces. Lift it out.\n5. Add the remaining oil and saute the minced garlic and ginger for 20 seconds.\n6. Add the carrot, cook for a minute, then the broccoli.\n7. Stir fry on a high flame for 3 minutes, adding a tablespoon of water to create steam and set the broccoli's colour.\n8. Return the tempeh, pour the soy sauce around the edge of the pan, and toss for 1 minute."
+  },
+  {
+    "key": "mushroom_barley_risotto",
+    "name": "Mushroom and barley risotto",
+    "dietary_category": "veg",
+    "servings": 3,
+    "ingredients": [
+      {
+        "name": "Barley",
+        "quantity": 200,
+        "unit": "g"
+      },
+      {
+        "name": "Mushroom",
+        "quantity": 250,
+        "unit": "g"
+      },
+      {
+        "name": "Onion",
+        "quantity": 80,
+        "unit": "g"
+      },
+      {
+        "name": "Garlic",
+        "quantity": 3,
+        "unit": "piece"
+      },
+      {
+        "name": "Parmesan cheese",
+        "quantity": 40,
+        "unit": "g"
+      },
+      {
+        "name": "Butter",
+        "quantity": 25,
+        "unit": "g"
+      },
+      {
+        "name": "Olive oil",
+        "quantity": 15,
+        "unit": "ml"
+      },
+      {
+        "name": "Salt",
+        "quantity": 4,
+        "unit": "g"
+      },
+      {
+        "name": "Black pepper",
+        "quantity": 2,
+        "unit": "g"
+      }
+    ],
+    "steps": "1. Rinse the barley and set 1.2 litres of water or stock to a bare simmer in a separate pan.\n2. Slice the mushrooms thickly.\n3. Heat the olive oil in a heavy pan and fry the mushrooms in a single layer, undisturbed for 4 minutes, until browned. Lift them out.\n4. Add half the butter and saute the chopped onion until translucent.\n5. Add the minced garlic, then the barley, and stir for 2 minutes to coat the grains.\n6. Add the hot liquid a ladle at a time, stirring, waiting until each is almost absorbed before the next.\n7. Carry on for about 35 minutes. Barley takes far longer than rice and stays chewier, which is the point of it.\n8. Return the mushrooms for the last 5 minutes.\n9. Take off the heat, beat in the remaining butter and the grated parmesan, and season with the salt and black pepper."
+  },
+  {
+    "key": "lentil_vegetable_soup",
+    "name": "Brown lentil and vegetable soup",
+    "dietary_category": "vegan",
+    "servings": 4,
+    "ingredients": [
+      {
+        "name": "Brown lentils",
+        "quantity": 200,
+        "unit": "g"
+      },
+      {
+        "name": "Carrot",
+        "quantity": 120,
+        "unit": "g"
+      },
+      {
+        "name": "Celery",
+        "quantity": 100,
+        "unit": "g"
+      },
+      {
+        "name": "Onion",
+        "quantity": 100,
+        "unit": "g"
+      },
+      {
+        "name": "Garlic",
+        "quantity": 3,
+        "unit": "piece"
+      },
+      {
+        "name": "Tomato",
+        "quantity": 150,
+        "unit": "g"
+      },
+      {
+        "name": "Cumin seeds",
+        "quantity": 3,
+        "unit": "g"
+      },
+      {
+        "name": "Olive oil",
+        "quantity": 20,
+        "unit": "ml"
+      },
+      {
+        "name": "Salt",
+        "quantity": 5,
+        "unit": "g"
+      },
+      {
+        "name": "Black pepper",
+        "quantity": 2,
+        "unit": "g"
+      }
+    ],
+    "steps": "1. Rinse the lentils and pick out any grit.\n2. Dice the carrot, celery and onion small and roughly the same size.\n3. Heat the olive oil in a deep pan and saute the cumin seeds until they crackle.\n4. Add the onion, carrot and celery and saute for 8 minutes until softened and sweet. This slow start is what gives the soup its body.\n5. Add the minced garlic and cook for a minute.\n6. Add the chopped tomato and cook until it collapses.\n7. Add the lentils and 1.2 litres of water and bring to a simmer.\n8. Simmer partly covered for 30 minutes, until the lentils are soft but still hold their shape.\n9. Season with the salt and black pepper at the end. Salting lentils early keeps them firm.\n10. Crush some of the lentils against the pan to thicken the soup before serving."
+  },
+  {
+    "key": "palak_chana",
+    "name": "Spinach and chickpea curry",
+    "dietary_category": "vegan",
+    "servings": 3,
+    "ingredients": [
+      {
+        "name": "Chickpeas (dried)",
+        "quantity": 180,
+        "unit": "g"
+      },
+      {
+        "name": "Spinach",
+        "quantity": 300,
+        "unit": "g"
+      },
+      {
+        "name": "Onion",
+        "quantity": 100,
+        "unit": "g"
+      },
+      {
+        "name": "Garlic",
+        "quantity": 3,
+        "unit": "piece"
+      },
+      {
+        "name": "Ginger",
+        "quantity": 10,
+        "unit": "g"
+      },
+      {
+        "name": "Cumin seeds",
+        "quantity": 3,
+        "unit": "g"
+      },
+      {
+        "name": "Turmeric",
+        "quantity": 2,
+        "unit": "g"
+      },
+      {
+        "name": "Garam masala",
+        "quantity": 3,
+        "unit": "g"
+      },
+      {
+        "name": "Sunflower oil",
+        "quantity": 20,
+        "unit": "ml"
+      },
+      {
+        "name": "Salt",
+        "quantity": 4,
+        "unit": "g"
+      }
+    ],
+    "steps": "1. Soak the chickpeas overnight, then simmer them until tender, about 45 minutes. Keep the liquid.\n2. Bring a pan of water to the boil and blanch the spinach for 45 seconds.\n3. Drain, press out the water, and chop it coarsely.\n4. Heat the oil in a pan and saute the cumin seeds until they crackle.\n5. Add the chopped onion and saute until golden.\n6. Add the minced garlic and ginger with the turmeric and saute for a minute.\n7. Add the drained chickpeas and turn them through the masala.\n8. Pour in 200 ml of the chickpea liquid and the salt and simmer for 10 minutes.\n9. Fold the spinach through and simmer for 5 minutes only. Longer and it loses its colour.\n10. Stir in the garam masala off the heat."
+  },
+  {
+    "key": "shakshuka",
+    "name": "Shakshuka",
+    "dietary_category": "egg",
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "Egg",
+        "quantity": 4,
+        "unit": "piece"
+      },
+      {
+        "name": "Tomato",
+        "quantity": 400,
+        "unit": "g"
+      },
+      {
+        "name": "Bell pepper",
+        "quantity": 120,
+        "unit": "g"
+      },
+      {
+        "name": "Onion",
+        "quantity": 100,
+        "unit": "g"
+      },
+      {
+        "name": "Garlic",
+        "quantity": 3,
+        "unit": "piece"
+      },
+      {
+        "name": "Paprika",
+        "quantity": 4,
+        "unit": "g"
+      },
+      {
+        "name": "Cayenne pepper",
+        "quantity": 1,
+        "unit": "g"
+      },
+      {
+        "name": "Olive oil",
+        "quantity": 20,
+        "unit": "ml"
+      },
+      {
+        "name": "Salt",
+        "quantity": 4,
+        "unit": "g"
+      },
+      {
+        "name": "Parsley",
+        "quantity": 10,
+        "unit": "g"
+      }
+    ],
+    "steps": "1. Heat the olive oil in a wide shallow pan and saute the sliced onion until soft.\n2. Add the diced bell pepper and cook for 5 minutes until it softens.\n3. Add the minced garlic, paprika and cayenne pepper and stir for 30 seconds.\n4. Add the chopped tomato and the salt.\n5. Simmer uncovered for 15 minutes, until the sauce is thick enough to hold a channel when you drag a spoon through it. A loose sauce will not hold the eggs.\n6. Make four wells in the sauce with the back of a spoon.\n7. Crack an egg into each well.\n8. Cover and cook on a low flame for 7 minutes, until the whites are set and the yolks still soft.\n9. Scatter chopped parsley over and serve from the pan."
+  },
+  {
+    "key": "fish_tacos",
+    "name": "Fish tacos with slaw",
+    "dietary_category": "non_veg",
+    "servings": 3,
+    "ingredients": [
+      {
+        "name": "Cod",
+        "quantity": 400,
+        "unit": "g"
+      },
+      {
+        "name": "Tortilla",
+        "quantity": 6,
+        "unit": "piece"
+      },
+      {
+        "name": "Red cabbage",
+        "quantity": 150,
+        "unit": "g"
+      },
+      {
+        "name": "Lime",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "name": "Mayonnaise",
+        "quantity": 40,
+        "unit": "g"
+      },
+      {
+        "name": "Paprika",
+        "quantity": 4,
+        "unit": "g"
+      },
+      {
+        "name": "Olive oil",
+        "quantity": 20,
+        "unit": "ml"
+      },
+      {
+        "name": "Salt",
+        "quantity": 4,
+        "unit": "g"
+      }
+    ],
+    "steps": "1. Shred the red cabbage as finely as you can.\n2. Toss it with the mayonnaise, half the lime juice and a pinch of the salt, then leave it to soften while you cook the fish.\n3. Pat the cod dry and cut it into strips.\n4. Rub the strips with the paprika and the remaining salt.\n5. Heat the olive oil in a wide pan on a medium to high flame.\n6. Fry the fish for 3 minutes a side, turning once only. Cod breaks up if it is moved around.\n7. Warm the tortillas briefly on a dry pan, about 20 seconds a side.\n8. Pile slaw onto each tortilla, lay the fish over, and finish with the rest of the lime."
+  },
+  {
+    "key": "egg_fried_rice",
+    "name": "Egg fried rice",
+    "dietary_category": "egg",
+    "servings": 3,
+    "ingredients": [
+      {
+        "name": "Rice (white)",
+        "quantity": 200,
+        "unit": "g"
+      },
+      {
+        "name": "Egg",
+        "quantity": 3,
+        "unit": "piece"
+      },
+      {
+        "name": "Spring onion",
+        "quantity": 30,
+        "unit": "g"
+      },
+      {
+        "name": "Carrot",
+        "quantity": 80,
+        "unit": "g"
+      },
+      {
+        "name": "Green peas",
+        "quantity": 60,
+        "unit": "g"
+      },
+      {
+        "name": "Soy sauce",
+        "quantity": 25,
+        "unit": "ml"
+      },
+      {
+        "name": "Sunflower oil",
+        "quantity": 20,
+        "unit": "ml"
+      },
+      {
+        "name": "Salt",
+        "quantity": 3,
+        "unit": "g"
+      }
+    ],
+    "steps": "1. Use rice cooked at least a few hours ahead and chilled, and break up the clumps before you start.\n2. Beat the eggs with a pinch of the salt.\n3. Dice the carrot small and slice the spring onion, keeping the greens back.\n4. Heat half the oil in a wide pan and pour in the eggs.\n5. Let them set for 20 seconds, then stir until just cooked and lift them out while still soft. They will cook again later.\n6. Add the rest of the oil and stir fry the carrot and green peas on a high flame for 2 minutes.\n7. Add the white of the spring onion, then the rice, pressing out any lumps.\n8. Toss for 3 minutes until the grains are hot and separate.\n9. Return the egg, add the soy sauce around the edge of the pan and the remaining salt, and toss through.\n10. Finish with the spring onion greens."
+  },
+  {
+    "key": "chicken_vegetable_soup",
+    "name": "Chicken and vegetable soup",
+    "dietary_category": "non_veg",
+    "servings": 4,
+    "ingredients": [
+      {
+        "name": "Chicken breast",
+        "quantity": 350,
+        "unit": "g"
+      },
+      {
+        "name": "Carrot",
+        "quantity": 120,
+        "unit": "g"
+      },
+      {
+        "name": "Celery",
+        "quantity": 100,
+        "unit": "g"
+      },
+      {
+        "name": "Onion",
+        "quantity": 100,
+        "unit": "g"
+      },
+      {
+        "name": "Garlic",
+        "quantity": 3,
+        "unit": "piece"
+      },
+      {
+        "name": "Olive oil",
+        "quantity": 15,
+        "unit": "ml"
+      },
+      {
+        "name": "Thyme (dried)",
+        "quantity": 2,
+        "unit": "g"
+      },
+      {
+        "name": "Salt",
+        "quantity": 5,
+        "unit": "g"
+      },
+      {
+        "name": "Black pepper",
+        "quantity": 2,
+        "unit": "g"
+      }
+    ],
+    "steps": "1. Dice the carrot, celery and onion to a similar size.\n2. Heat the olive oil in a deep pan and saute the onion, carrot and celery for 8 minutes until softened.\n3. Add the minced garlic and the thyme and cook for a minute.\n4. Add 1.3 litres of water and bring to a simmer.\n5. Lower the whole chicken breasts into the liquid and poach them gently for 15 minutes. Keep it at a bare simmer; a hard boil makes the chicken stringy.\n6. Lift the chicken out and let it rest for 5 minutes.\n7. Shred it with two forks and return it to the pan.\n8. Simmer for 5 minutes more, then season with the salt and black pepper."
+  },
+  {
+    "key": "tofu_tikka_masala",
+    "name": "Tofu tikka masala",
+    "dietary_category": "vegan",
+    "servings": 3,
+    "ingredients": [
+      {
+        "name": "Tofu",
+        "quantity": 300,
+        "unit": "g"
+      },
+      {
+        "name": "Tomato",
+        "quantity": 250,
+        "unit": "g"
+      },
+      {
+        "name": "Onion",
+        "quantity": 100,
+        "unit": "g"
+      },
+      {
+        "name": "Garlic",
+        "quantity": 4,
+        "unit": "piece"
+      },
+      {
+        "name": "Ginger",
+        "quantity": 12,
+        "unit": "g"
+      },
+      {
+        "name": "Garam masala",
+        "quantity": 4,
+        "unit": "g"
+      },
+      {
+        "name": "Red chilli powder",
+        "quantity": 2,
+        "unit": "g"
+      },
+      {
+        "name": "Coconut milk",
+        "quantity": 120,
+        "unit": "ml"
+      },
+      {
+        "name": "Sunflower oil",
+        "quantity": 20,
+        "unit": "ml"
+      },
+      {
+        "name": "Salt",
+        "quantity": 4,
+        "unit": "g"
+      }
+    ],
+    "steps": "1. Press the tofu for 20 minutes, then cut it into 3 cm cubes.\n2. Heat half the oil in a wide pan and fry the tofu until golden on several sides, then lift it out.\n3. Add the remaining oil and saute the chopped onion until well browned.\n4. Add the minced garlic and ginger and saute for a minute.\n5. Add the red chilli powder and stir for 20 seconds.\n6. Add the chopped tomato and the salt and cook down for 10 minutes until thick and the oil separates.\n7. Blend the sauce smooth if you want the usual texture, then return it to the pan.\n8. Stir in the coconut milk and simmer gently for 5 minutes. Do not let it boil hard or it will split.\n9. Return the tofu and simmer for 5 minutes so it takes up the sauce.\n10. Stir in the garam masala off the heat."
+  },
+  {
+    "key": "pumpkin_coconut_soup",
+    "name": "Pumpkin and coconut soup",
+    "dietary_category": "vegan",
+    "servings": 3,
+    "ingredients": [
+      {
+        "name": "Pumpkin",
+        "quantity": 600,
+        "unit": "g"
+      },
+      {
+        "name": "Onion",
+        "quantity": 100,
+        "unit": "g"
+      },
+      {
+        "name": "Garlic",
+        "quantity": 3,
+        "unit": "piece"
+      },
+      {
+        "name": "Ginger",
+        "quantity": 10,
+        "unit": "g"
+      },
+      {
+        "name": "Coconut milk",
+        "quantity": 150,
+        "unit": "ml"
+      },
+      {
+        "name": "Olive oil",
+        "quantity": 15,
+        "unit": "ml"
+      },
+      {
+        "name": "Salt",
+        "quantity": 4,
+        "unit": "g"
+      },
+      {
+        "name": "Black pepper",
+        "quantity": 2,
+        "unit": "g"
+      }
+    ],
+    "steps": "1. Peel the pumpkin and cut it into even chunks.\n2. Heat the olive oil in a deep pan and saute the chopped onion until translucent.\n3. Add the minced garlic and grated ginger and cook for a minute.\n4. Add the pumpkin and turn it through the oil for 3 minutes.\n5. Add 700 ml water, just enough to cover, and the salt. Too much water here makes a thin soup that cannot be rescued.\n6. Simmer covered for 20 minutes until the pumpkin falls apart under a spoon.\n7. Blend until completely smooth.\n8. Return to a low flame, stir in the coconut milk, and warm through without boiling.\n9. Season with the black pepper and adjust the salt."
+  },
+  {
+    "key": "masala_pasta",
+    "name": "Masala pasta",
+    "dietary_category": "veg",
+    "servings": 3,
+    "ingredients": [
+      {
+        "name": "Pasta (dry)",
+        "quantity": 200,
+        "unit": "g"
+      },
+      {
+        "name": "Onion",
+        "quantity": 80,
+        "unit": "g"
+      },
+      {
+        "name": "Tomato",
+        "quantity": 250,
+        "unit": "g"
+      },
+      {
+        "name": "Bell pepper",
+        "quantity": 100,
+        "unit": "g"
+      },
+      {
+        "name": "Garlic",
+        "quantity": 3,
+        "unit": "piece"
+      },
+      {
+        "name": "Garam masala",
+        "quantity": 4,
+        "unit": "g"
+      },
+      {
+        "name": "Turmeric",
+        "quantity": 1,
+        "unit": "g"
+      },
+      {
+        "name": "Red chilli powder",
+        "quantity": 2,
+        "unit": "g"
+      },
+      {
+        "name": "Butter",
+        "quantity": 25,
+        "unit": "g"
+      },
+      {
+        "name": "Salt",
+        "quantity": 4,
+        "unit": "g"
+      }
+    ],
+    "steps": "1. Bring a large pan of salted water to the boil and cook the pasta a minute short of tender.\n2. Reserve a cup of the cooking water before draining.\n3. Melt the butter in a wide pan and saute the chopped onion until soft.\n4. Add the minced garlic and the diced bell pepper and cook for 3 minutes.\n5. Add the turmeric and red chilli powder and stir for 20 seconds.\n6. Add the chopped tomato and the salt and simmer for 10 minutes until it thickens and darkens.\n7. Add the drained pasta with a splash of the reserved water and toss until coated.\n8. Stir in the garam masala at the very end, off the heat, so it keeps its aroma."
+  },
+  {
+    "key": "beetroot_chickpea_salad",
+    "name": "Beetroot and chickpea salad",
+    "dietary_category": "vegan",
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "Beetroot",
+        "quantity": 200,
+        "unit": "g"
+      },
+      {
+        "name": "Chickpeas (dried)",
+        "quantity": 120,
+        "unit": "g"
+      },
+      {
+        "name": "Red cabbage",
+        "quantity": 100,
+        "unit": "g"
+      },
+      {
+        "name": "Parsley",
+        "quantity": 12,
+        "unit": "g"
+      },
+      {
+        "name": "Apple cider vinegar",
+        "quantity": 15,
+        "unit": "ml"
+      },
+      {
+        "name": "Olive oil",
+        "quantity": 20,
+        "unit": "ml"
+      },
+      {
+        "name": "Salt",
+        "quantity": 3,
+        "unit": "g"
+      },
+      {
+        "name": "Black pepper",
+        "quantity": 1,
+        "unit": "g"
+      }
+    ],
+    "steps": "1. Soak the chickpeas overnight and simmer them until tender, then drain and cool.\n2. Peel the beetroot and grate it coarsely.\n3. Shred the red cabbage finely.\n4. Toss the beetroot and cabbage with the vinegar and the salt and leave for 15 minutes. The acid keeps the beetroot from bleeding over everything.\n5. Add the chickpeas and chopped parsley.\n6. Dress with the olive oil and black pepper and toss.\n7. Serve at room temperature rather than chilled."
   }
 ]

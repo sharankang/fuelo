@@ -45,7 +45,14 @@ def set_equipment(client, headers, catalog, name, state):
     )
 
 
-def recommend(client, headers, limit=100):
+def recommend(client, headers, limit=500):
+    """Ask for the whole feasible set, not a page of it.
+
+    These tests reason about how many dishes survive a filter, so the limit has
+    to stay above the size of the recipe catalog. At 100, with 111 recipes, a
+    crossed ingredient could remove a dish and the count would not move, because
+    another dish simply took its place from beyond the cut.
+    """
     response = client.post("/recommendations", json={"limit": limit}, headers=headers)
     assert response.status_code == 200
     return response.json()
@@ -858,3 +865,113 @@ def test_a19_seeding_twice_changes_nothing(client):
     assert after == before
     assert len(client.get("/catalog/ingredients").json()) == count_before
     assert len(client.get("/recipes").json()) == recipes_before
+
+
+# --------------------------- A20, the expanded recipe catalogue ---------------------------
+
+def _recipe_details(client):
+    for option in client.get("/recipes").json():
+        yield client.get(f"/recipes/{option['id']}").json()
+
+
+def test_a20_recipe_catalogue_grew(client):
+    """A20: more dishes, and the keys stay unique."""
+    recipes = client.get("/recipes").json()
+    assert len(recipes) >= 110
+    keys = [r["key"] for r in recipes]
+    assert len(keys) == len(set(keys))
+
+
+def test_a20_every_recipe_has_numbered_multi_step_instructions(client):
+    """A20: instructions are a numbered sequence, not a paragraph.
+
+    Checked on every recipe rather than a sample, because the failure mode is
+    one recipe being left behind in the old format and nobody noticing.
+    """
+    import re
+
+    for detail in _recipe_details(client):
+        lines = [line for line in detail["steps"].split("\n") if line.strip()]
+        assert len(lines) >= 4, f"{detail['key']} has only {len(lines)} steps"
+        numbers = []
+        for line in lines:
+            match = re.match(r"^(\d+)\. \S", line)
+            assert match, f"{detail['key']} has an unnumbered line: {line[:60]!r}"
+            numbers.append(int(match.group(1)))
+        assert numbers == list(range(1, len(numbers) + 1)), (
+            f"{detail['key']} steps are numbered {numbers}"
+        )
+
+
+def test_a20_all_twenty_classifier_classes_still_resolve(client):
+    """The classifier names a dish by recipe key. A key that no longer exists
+    turns a working scan into a 404, so this is checked against the label file."""
+    import json
+    import pathlib
+
+    labels = json.loads(
+        (pathlib.Path(__file__).resolve().parents[2] / "ml" / "labels.json").read_text()
+    )["labels"]
+    assert len(labels) == 20
+    keys = {r["key"] for r in client.get("/recipes").json()}
+    missing = [label["recipe_key"] for label in labels if label["recipe_key"] not in keys]
+    assert not missing, f"classifier labels with no recipe: {missing}"
+
+
+DIET_RANK = {"vegan": 0, "veg": 1, "egg": 2, "non_veg": 3}
+
+
+def test_a20_no_recipe_claims_a_stricter_diet_than_its_ingredients_allow(client):
+    """A recipe is only as vegan as its least vegan ingredient.
+
+    This is the bug the dietary filter cannot catch by itself: the recommender
+    trusts recipes.dietary_category, so a dish labelled vegan while containing
+    honey is served to a vegan and the filter never sees the problem.
+    """
+    ingredient_diet = {
+        i["id"]: i["dietary_category"] for i in client.get("/catalog/ingredients").json()
+    }
+    for detail in _recipe_details(client):
+        declared = DIET_RANK[detail["dietary_category"]]
+        for item in detail["ingredients"]:
+            actual = DIET_RANK[ingredient_diet[item["id"]]]
+            assert actual <= declared, (
+                f"{detail['key']} is declared {detail['dietary_category']} "
+                f"but contains {item['name']}, which is {ingredient_diet[item['id']]}"
+            )
+
+
+def test_a20_every_appliance_has_dishes_that_need_only_it(client):
+    """A user who owns one appliance must still get recommendations, so the
+    catalogue has to cover each one rather than leaning on the stovetop."""
+    import collections
+
+    counts = collections.Counter()
+    for detail in _recipe_details(client):
+        names = tuple(sorted(e["name"] for e in detail["equipment"]))
+        if len(names) == 1:
+            counts[names[0]] += 1
+    for appliance in ("no_cook", "kettle", "microwave", "induction", "oven", "air_fryer"):
+        assert counts[appliance] >= 5, f"only {counts[appliance]} dishes need just {appliance}"
+
+
+def test_a20_nutrition_still_comes_from_the_ingredients(client):
+    """The instructions are prose and carry no numbers into the estimate.
+
+    Re-aggregating a recipe's ingredients through the public estimate endpoint
+    must reproduce the per-serving figures the recipe reports.
+    """
+    checked = 0
+    for detail in _recipe_details(client):
+        body = {
+            "ingredients": [
+                {"ingredient_id": i["id"], "quantity": i["quantity"], "unit": i["unit"]}
+                for i in detail["ingredients"]
+            ],
+            "servings": detail["servings"],
+        }
+        response = client.post("/nutrition/estimate", json=body)
+        assert response.status_code == 200, detail["key"]
+        assert response.json()["per_serving"] == detail["per_serving"], detail["key"]
+        checked += 1
+    assert checked >= 110

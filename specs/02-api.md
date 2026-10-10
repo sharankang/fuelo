@@ -42,7 +42,7 @@ Recommendation{ dishes:[RecipeSummary], gap_filler:{ingredient_id:int, ingredien
 - Session-start behavior: on first authenticated request of a new session (or an explicit `POST /me/session/start`), delete pantry rows with state="tick"; keep "cross". Document which trigger is used. [FR-7]
 
 ## Recommendations
-- `POST /recommendations` body optional `{limit?:int}` (uses the caller's stored profile and pantry) -> 200 `Recommendation`. Deterministic per docs/recommender-logic.md. [FR-8, FR-9, FR-10]
+- `POST /recommendations` body optional `{limit?:int}`, default 20, maximum 500 (uses the caller's stored profile and pantry) -> 200 `Recommendation`. The maximum must stay above the size of the recipe catalogue, otherwise a caller asking for everything feasible gets a silently truncated list. Deterministic per docs/recommender-logic.md. [FR-8, FR-9, FR-10]
 - `POST /recommendations/surprise` (no body) -> 200 `{dish: RecipeDetail|null}`. One dish drawn uniformly at random from the same feasible set `POST /recommendations` ranks. `dish` is null when nothing is feasible, which is a normal answer and not an error, so the client renders its empty state rather than a failure. POST rather than GET because the result changes on every call. [FR-19]
 - `GET /recipes/{id}` -> 200 `RecipeDetail` including per-serving nutrition; 404 if unknown. [FR-11]
 

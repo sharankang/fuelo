@@ -26,3 +26,13 @@ An LLM MAY be used at BUILD time to bulk-tag a large recipe set faster - this is
 
 ## Output
 Populates `recipe_equipment` so the recommender's subset check ([recommender-logic.md](recommender-logic.md)) works.
+
+## Ingredient names that look like instructions
+The rules match words, and some ingredient names contain one. "Baking soda" is
+an ingredient, not a direction to use an oven, so phrases like it are masked out
+of the text before any rule runs. This surfaced when dhokla, a steamed dish,
+started reporting as oven-baked the moment baking soda was added to its
+ingredient list, which would have hidden it from anyone without an oven.
+
+Adding an ingredient whose name contains a heat verb means adding it to
+`INGREDIENT_PHRASES` in `data/scripts/tag_equipment.py`.

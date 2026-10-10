@@ -88,3 +88,10 @@ verified by file upload, which FR-12 already lists as an equivalent entry point.
 - Given an ingredient with no USDA row of its own, when it is seeded, then the stand-in food and the reason are recorded on the ingredient row, not only in the CSV.
 - Given the seed is run twice, when the catalog is listed again, then the ingredient and recipe counts and every source reference are unchanged.
 
+## A20 - Recipes are broader and properly written
+- Given the recipe catalogue, when it is listed, then it holds at least 110 dishes with unique keys, and every appliance has at least five dishes needing only it.
+- Given any recipe, when its detail is read, then its instructions are a consecutively numbered sequence of at least four steps, not a paragraph.
+- Given the twenty classifier labels, when each is looked up, then every one resolves to a recipe that exists.
+- Given any recipe, when its declared dietary category is compared to its ingredients, then no recipe claims to be more permissive than its least permissive ingredient allows.
+- Given any recipe, when its ingredients are re-aggregated through the nutrition endpoint, then the result matches the per-serving figures the recipe reports. Nutrition comes from the ingredients, never from the prose.
+
