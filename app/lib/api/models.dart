@@ -281,6 +281,17 @@ class RecipeDetail {
       );
 }
 
+/// Reads the Surprise me envelope.
+///
+/// A null dish means nothing is feasible, which the server reports as a normal
+/// 200 rather than an error. Kept here rather than inline in the client so the
+/// null case is covered by a test.
+RecipeDetail? surpriseDishFromJson(Map<String, dynamic> json) {
+  final dish = json['dish'];
+  if (dish == null) return null;
+  return RecipeDetail.fromJson(dish as Map<String, dynamic>);
+}
+
 class GapFiller {
   const GapFiller({
     required this.ingredientId,

@@ -93,3 +93,15 @@ separate commit.
 - [x] **F7 Daily period in Stats.** A Day segment with its own date control,
       built on the existing custom single-day range so no new endpoint or
       second set of totals exists. A17.
+
+## G - Second round of fixes from user testing (web)
+
+Same origin as the F section: the owner testing the web app. Each one is a
+separate commit.
+
+- [x] **G1 Surprise me.** `POST /recommendations/surprise` returns one dish drawn
+      uniformly from the feasible set, with its full recipe, or null when the set
+      is empty. The recommender's filter and rank are extracted into `feasible()`
+      so the list and the pick read one definition. Buttons on Recommend and
+      Home. A18.
+

@@ -3,7 +3,7 @@ type: concept
 title: Recommender logic
 description: The deterministic filter, ranking, and gap-filler for dish recommendations.
 tags: [recommender, algorithm, deterministic]
-updated: 2026-09-16
+updated: 2026-10-10
 links: [data-model.md, nutrition-rules.md, equipment-tagging.md]
 ---
 
@@ -31,6 +31,11 @@ Keep the weights in one config constant so they're tunable. Sort descending.
 
 ## Step 3 - Gap-filler (actionable extra)
 Among near-miss recipes (feasible except for 1-2 missing ingredients), aggregate which single ingredient, if bought, unlocks the most dishes. Surface as: "Buy X to unlock N more dishes." Purely a count over the catalogue; deterministic.
+
+## Step 4 - Surprise me (the one random thing here)
+A single dish drawn uniformly at random from the step-1 feasible set, returned with its full recipe. Uniform rather than score-weighted on purpose: step 2 already surfaces the best matches, so a weighted draw would keep returning the same few dishes and stop being a surprise.
+
+This is the only non-deterministic path in the recommender, and it is confined to the choice of row. Feasibility and ranking are untouched, so a dish that is unsafe to suggest (crossed ingredient, missing appliance, wrong dietary category) is unreachable here exactly as it is in the list. An empty feasible set returns nothing rather than relaxing a constraint to find something.
 
 ## Notes
 - Controlled-vocabulary input means exact ingredient/equipment IDs - no fuzzy/semantic matching needed here.

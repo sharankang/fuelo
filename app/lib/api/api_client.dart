@@ -162,6 +162,15 @@ class ApiClient {
   Future<RecipeDetail> recipe(int id) async =>
       RecipeDetail.fromJson(await _get('/recipes/$id') as Map<String, dynamic>);
 
+  /// One dish picked at random from the feasible set, with its full recipe.
+  ///
+  /// Null means nothing is feasible, which is an ordinary answer rather than an
+  /// error, so the caller shows the same empty state the recommendation list
+  /// shows instead of an error.
+  Future<RecipeDetail?> surpriseMe() async => surpriseDishFromJson(
+        await _post('/recommendations/surprise') as Map<String, dynamic>,
+      );
+
   /// Every dish in the database, for naming one by hand when the classifier
   /// is unsure. Not pantry filtered: a dish you already ate has nothing to do
   /// with what you can cook right now.

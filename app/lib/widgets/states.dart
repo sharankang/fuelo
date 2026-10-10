@@ -65,6 +65,27 @@ class EmptyView extends StatelessWidget {
   }
 }
 
+/// The one definition of "you cannot cook anything yet".
+///
+/// Recommend and Surprise me both reach it, and both are answering the same
+/// question, so the wording lives here rather than being written twice and
+/// drifting apart.
+class NothingFeasibleView extends StatelessWidget {
+  const NothingFeasibleView({super.key, this.action});
+
+  final Widget? action;
+
+  @override
+  Widget build(BuildContext context) => EmptyView(
+        icon: Icons.no_meals_outlined,
+        title: 'Nothing feasible yet',
+        message: 'Open Pantry and tick the equipment you can cook with, '
+            'then tick the ingredients you have. Fuelo only suggests '
+            'dishes you can actually make.',
+        action: action,
+      );
+}
+
 class ErrorView extends StatelessWidget {
   const ErrorView({super.key, required this.message, this.onRetry});
 

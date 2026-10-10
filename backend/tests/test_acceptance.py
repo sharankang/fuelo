@@ -636,3 +636,99 @@ def test_a17_a_day_with_nothing_logged_is_empty_not_an_error(client, auth):
     body = client.get(f"/me/stats?period=custom&from={old}&to={old}", headers=headers).json()
     assert len(body["days"]) == 1
     assert body["days"][0]["intake"]["calories"] == 0
+
+
+# --------------------------- A18, Surprise me ---------------------------
+
+def surprise(client, headers):
+    response = client.post("/recommendations/surprise", headers=headers)
+    assert response.status_code == 200
+    return response.json()["dish"]
+
+
+def test_a18_surprise_returns_a_feasible_dish_with_its_recipe(client, ready):
+    """A18: the pick is one of the feasible dishes, and it carries a full recipe."""
+    headers = ready
+    feasible = {d["key"] for d in recommend(client, headers)["dishes"]}
+    assert feasible, "fixture should leave something feasible"
+
+    dish = surprise(client, headers)
+    assert dish is not None
+    assert dish["key"] in feasible
+
+    # Full recipe, not the summary the list returns.
+    assert dish["steps"].strip()
+    assert dish["ingredients"]
+    assert dish["equipment"]
+    assert dish["servings"] >= 1
+    assert dish["per_serving"]["calories"] > 0
+
+
+def test_a18_surprise_draws_from_the_whole_feasible_set(client, ready):
+    """The pick is uniform over everything feasible, not a fixed top dish.
+
+    With dozens of feasible dishes, twenty five draws landing on one dish would
+    mean the endpoint is not actually sampling.
+    """
+    headers = ready
+    drawn = {surprise(client, headers)["key"] for _ in range(25)}
+    assert len(drawn) > 1
+
+
+def test_a18_surprise_never_picks_a_crossed_ingredient(client, ready, catalog):
+    """A crossed ingredient is an allergy. Surprise must not route around that."""
+    headers = ready
+    set_ingredient(client, headers, catalog, "Peanuts", "cross")
+    ingredients, _ = catalog
+    peanut_id = ingredients["Peanuts"]
+
+    for _ in range(30):
+        dish = surprise(client, headers)
+        if dish is None:
+            continue
+        assert peanut_id not in {i["id"] for i in dish["ingredients"]}
+
+
+def test_a18_surprise_honours_the_dietary_preference(client, auth, catalog):
+    """A vegetarian cannot be surprised with lamb."""
+    headers, _ = auth
+    client.put("/me/profile", json={**PROFILE, "dietary_preference": "veg"}, headers=headers)
+    for name in ALL_EQUIPMENT:
+        set_equipment(client, headers, catalog, name, "tick")
+    for name in BASIC_PANTRY:
+        set_ingredient(client, headers, catalog, name, "tick")
+
+    for _ in range(30):
+        dish = surprise(client, headers)
+        if dish is None:
+            continue
+        assert dish["dietary_category"] in {"vegan", "veg"}
+
+
+def test_a18_surprise_respects_equipment(client, auth, catalog):
+    """With only no_cook ticked, every surprise must be a no-cook dish."""
+    headers, _ = auth
+    client.put("/me/profile", json={**PROFILE, "dietary_preference": "non_veg"}, headers=headers)
+    set_equipment(client, headers, catalog, "no_cook", "tick")
+    for name in BASIC_PANTRY:
+        set_ingredient(client, headers, catalog, name, "tick")
+
+    for _ in range(20):
+        dish = surprise(client, headers)
+        if dish is None:
+            continue
+        assert {e["name"] for e in dish["equipment"]} == {"no_cook"}
+
+
+def test_a18_surprise_is_empty_rather_than_an_error_when_nothing_is_feasible(client, auth):
+    """A18: nothing feasible is a 200 with a null dish, so the app can show the
+    same friendly empty state the recommendation list shows."""
+    headers, _ = auth
+    response = client.post("/recommendations/surprise", headers=headers)
+    assert response.status_code == 200
+    assert response.json()["dish"] is None
+
+
+def test_a18_surprise_requires_a_logged_in_user(client):
+    response = client.post("/recommendations/surprise")
+    assert response.status_code == 401

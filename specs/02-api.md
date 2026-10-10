@@ -43,6 +43,7 @@ Recommendation{ dishes:[RecipeSummary], gap_filler:{ingredient_id:int, ingredien
 
 ## Recommendations
 - `POST /recommendations` body optional `{limit?:int}` (uses the caller's stored profile and pantry) -> 200 `Recommendation`. Deterministic per docs/recommender-logic.md. [FR-8, FR-9, FR-10]
+- `POST /recommendations/surprise` (no body) -> 200 `{dish: RecipeDetail|null}`. One dish drawn uniformly at random from the same feasible set `POST /recommendations` ranks. `dish` is null when nothing is feasible, which is a normal answer and not an error, so the client renders its empty state rather than a failure. POST rather than GET because the result changes on every call. [FR-19]
 - `GET /recipes/{id}` -> 200 `RecipeDetail` including per-serving nutrition; 404 if unknown. [FR-11]
 
 ## Nutrition

@@ -9,6 +9,7 @@ Every weight and threshold sits in the TUNING block so the ranking can be
 adjusted in one place, which is what the doc asks for.
 """
 
+import random
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 
@@ -74,6 +75,19 @@ class Recommendation:
     gap_filler: GapFiller | None
 
 
+@dataclass(frozen=True)
+class FeasibleSet:
+    """Everything the filter admitted, before any limit is applied.
+
+    Kept separate from Recommendation because the list endpoint wants the top
+    few and the surprise pick wants all of them. Both read this, so the two can
+    never disagree about what the user can cook.
+    """
+
+    dishes: list[ScoredRecipe]
+    near_misses: list[tuple[Recipe, set[int]]]
+
+
 def _pantry_sets(db: Session, user_id: int) -> tuple[set[int], set[int]]:
     """Return (ticked ingredient ids, crossed ingredient ids)."""
     rows = db.scalars(select(UserPantry).where(UserPantry.user_id == user_id)).all()
@@ -134,7 +148,12 @@ def _goal_fit(per_serving_calories: float, remaining: float | None) -> float:
     return fit
 
 
-def recommend(db: Session, user_id: int, limit: int = DEFAULT_LIMIT) -> Recommendation:
+def feasible(db: Session, user_id: int) -> FeasibleSet:
+    """Step 1 and step 2 of docs/recommender-logic.md: filter, then rank.
+
+    Returns every dish that passed, ranked, with no limit applied. Callers slice
+    it or sample from it as they need.
+    """
     ticked, crossed = _pantry_sets(db, user_id)
     available_equipment = _available_equipment(db, user_id)
     profile = db.get(Profile, user_id)
@@ -188,7 +207,33 @@ def recommend(db: Session, user_id: int, limit: int = DEFAULT_LIMIT) -> Recommen
     # Sort by score, then by key so equal scores keep a stable, reproducible order.
     scored.sort(key=lambda s: (-s.score, s.recipe.key))
 
-    return Recommendation(dishes=scored[:limit], gap_filler=_gap_filler(db, near_misses))
+    return FeasibleSet(dishes=scored, near_misses=near_misses)
+
+
+def recommend(db: Session, user_id: int, limit: int = DEFAULT_LIMIT) -> Recommendation:
+    """The ranked list, trimmed to the top `limit`, with the gap-filler banner."""
+    result = feasible(db, user_id)
+    return Recommendation(
+        dishes=result.dishes[:limit],
+        gap_filler=_gap_filler(db, result.near_misses),
+    )
+
+
+def surprise(db: Session, user_id: int, rng: random.Random | None = None) -> ScoredRecipe | None:
+    """One dish picked at random from the feasible set, or None if it is empty.
+
+    Uniform over every feasible dish rather than weighted by score, which is the
+    whole point: the ranked list already shows the best matches, so a surprise
+    that kept returning the same top dish would be no surprise at all. The pick
+    is the only random thing in the recommender. Feasibility and ranking are
+    untouched, so a dish that is unsafe to suggest stays unreachable here too.
+
+    `rng` is injectable so a test can pin the draw.
+    """
+    dishes = feasible(db, user_id).dishes
+    if not dishes:
+        return None
+    return (rng or random).choice(dishes)
 
 
 def _gap_filler(
@@ -222,4 +267,13 @@ def _gap_filler(
     )
 
 
-__all__ = ["Equipment", "GapFiller", "Recommendation", "ScoredRecipe", "recommend"]
+__all__ = [
+    "Equipment",
+    "FeasibleSet",
+    "GapFiller",
+    "Recommendation",
+    "ScoredRecipe",
+    "feasible",
+    "recommend",
+    "surprise",
+]

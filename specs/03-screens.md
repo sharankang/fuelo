@@ -27,7 +27,7 @@ Bottom navigation with five tabs: Home, Pantry, Recommend, Meals, Stats. Scan is
 - Reusable as the editable Profile screen later. [FR-3, FR-4]
 
 ## S2 - Home / Dashboard
-- Shows today's targets versus logged intake (rings or bars for calories and macros), a "Recommend a meal" button, and a camera action for Scan.
+- Shows today's targets versus logged intake (rings or bars for calories and macros), a "Recommend a meal" button, a "Surprise me" button, and a camera action for Scan.
 - Below those, "Today's meals" lists the day's logged entries newest first, each showing the dish, the time it was logged and its per-serving nutrition, with a delete action behind a confirmation. Logging was otherwise write-only: a meal went in, the bars moved slightly, and there was no way to tell a double tap from a large lunch or to undo either.
 - Removing an entry refreshes the totals above it in the same action. The bars and the list read the same rows, so they must never be refreshed independently.
 - Calls: `GET /me/profile` (targets), `GET /me/stats?period=week` for the totals, `GET /me/logs?from&to` for today's entries, `DELETE /me/logs/{id}`.
@@ -44,8 +44,9 @@ Bottom navigation with five tabs: Home, Pantry, Recommend, Meals, Stats. Scan is
 ## S4 - Recommendations
 - List of ranked dishes (name, dietary tag, match ratio, per-serving calories). A gap-filler banner at top when present ("Buy X to unlock N more dishes").
 - Tapping a dish opens Recipe Detail: ingredients, steps, required equipment, per-serving nutrition, and a "Save to Saved Recommendations" action.
-- Calls: `POST /recommendations`, `GET /recipes/{id}`, `POST /me/meals {kind:recommended}`.
-- States: empty ("nothing feasible yet, tick some ingredients"); loading; error. [FR-8, FR-9, FR-10, FR-11, FR-14]
+- A "Surprise me" action in the app bar opens a screen that asks the server for one dish chosen at random from the feasible set and shows its full recipe, with a control to draw again. It renders the same recipe body the detail screen does, so the two cannot drift apart.
+- Calls: `POST /recommendations`, `POST /recommendations/surprise`, `GET /recipes/{id}`, `POST /me/meals {kind:recommended}`.
+- States: empty ("nothing feasible yet, tick some ingredients"); loading; error. Surprise me shares that same empty state rather than defining its own, because it is answering the same question. [FR-8, FR-9, FR-10, FR-11, FR-14, FR-19]
 
 ## S5 - Scan (photo nutrition)
 - Two entry actions: Take photo (camera) and Choose from gallery (upload). Requests camera/photo permissions as needed.

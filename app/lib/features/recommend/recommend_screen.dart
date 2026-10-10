@@ -6,6 +6,7 @@ import '../../state/providers.dart';
 import '../../widgets/states.dart';
 import '../scan/scan_screen.dart';
 import 'recipe_detail_screen.dart';
+import 'surprise_screen.dart';
 
 /// S4. Ranked feasible dishes, with the gap-filler banner on top when there is one.
 class RecommendScreen extends ConsumerWidget {
@@ -19,6 +20,13 @@ class RecommendScreen extends ConsumerWidget {
       appBar: AppBar(
         title: const Text('Recommended'),
         actions: [
+          IconButton(
+            icon: const Icon(Icons.casino_outlined),
+            tooltip: 'Surprise me',
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(builder: (_) => const SurpriseScreen()),
+            ),
+          ),
           IconButton(
             icon: const Icon(Icons.photo_camera_outlined),
             tooltip: 'Scan a meal',
@@ -42,14 +50,7 @@ class RecommendScreen extends ConsumerWidget {
                 physics: const AlwaysScrollableScrollPhysics(),
                 children: const [
                   SizedBox(height: 80),
-                  EmptyView(
-                    icon: Icons.no_meals_outlined,
-                    title: 'Nothing feasible yet',
-                    message:
-                        'Open Pantry and tick the equipment you can cook with, '
-                        'then tick the ingredients you have. Fuelo only suggests '
-                        'dishes you can actually make.',
-                  ),
+                  NothingFeasibleView(),
                 ],
               );
             }

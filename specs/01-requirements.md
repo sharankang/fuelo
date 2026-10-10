@@ -64,6 +64,11 @@ Each requirement has an ID and acceptance criteria (AC) in Given/When/Then form.
 - **FR-15 Meal logging.** The user logs a meal they ate.
   - AC: Given a dish or saved meal, when logged, then a log entry with a nutrition snapshot and timestamp is stored.
 
+- **FR-19 Surprise me.** The user asks for one dish to be chosen for them.
+  - AC: Given a feasible set, when the user asks to be surprised, then exactly one dish is returned at random from that set, with its full recipe.
+  - AC: Given the pick, when it is made, then it honours the same pantry, crosses, equipment and dietary constraints the recommendation list honours.
+  - AC: Given nothing is feasible, when the user asks to be surprised, then the same empty state the recommendation list uses is shown, not an error.
+
 ## Statistics
 - **FR-16 Progress stats.** The system shows nutrition fulfilment over weekly and monthly windows.
   - AC: Given logged meals over a period, when stats are requested for that period, then aggregated intake versus targets is returned and charted.

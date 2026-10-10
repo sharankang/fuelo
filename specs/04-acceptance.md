@@ -75,3 +75,9 @@ verified by file upload, which FR-12 already lists as an equivalent entry point.
 - Given the Stats screen, when the user selects Day, then it shows the selected day's intake against the same daily targets, in the same chart and adherence style as week and month.
 - Given the day view, when the user moves back a day, then the chart and the adherence figures change to that day, and the forward control is disabled once the selection reaches today.
 - Given a day with nothing logged, when it is selected, then a friendly empty state says so rather than an error.
+
+## A18 - Surprise me picks one feasible dish
+- Given a stocked pantry, when the user asks to be surprised, then exactly one dish is shown with its full recipe: ingredients, steps, equipment and per-serving nutrition.
+- Given repeated asks, when the pick is made, then it varies across the feasible set rather than returning the same dish every time.
+- Given a crossed ingredient or a dietary preference, when the user asks to be surprised, then the pick never contains that ingredient and never breaks the preference, exactly as the recommendation list behaves.
+- Given no feasible dishes, when the user asks to be surprised, then the same "Nothing feasible yet" empty state the recommendation list uses is shown, and the request is not an error.

@@ -255,6 +255,44 @@ void main() {
     });
   });
 
+  group('Surprise me', () {
+    // The server answers "nothing feasible" with a 200 and a null dish, so the
+    // app can show its ordinary empty state instead of an error.
+    test('a null dish means nothing is feasible, not a failure', () {
+      expect(surpriseDishFromJson({'dish': null}), isNull);
+    });
+
+    test('a picked dish parses as a full recipe', () {
+      final dish = surpriseDishFromJson({
+        'dish': {
+          'id': 23,
+          'key': 'masoor_dal',
+          'name': 'Red lentil dal',
+          'dietary_category': 'vegan',
+          'match_ratio': 1.0,
+          'per_serving': {
+            'calories': 238,
+            'protein_g': 13.1,
+            'carbs_g': 36.2,
+            'fat_g': 5.4,
+          },
+          'servings': 4,
+          'steps': '1. Rinse the lentils.\n2. Simmer until soft.',
+          'ingredients': [
+            {'id': 1, 'name': 'Red lentils', 'quantity': 200, 'unit': 'g'},
+          ],
+          'equipment': [
+            {'id': 10, 'name': 'induction'},
+          ],
+        },
+      });
+      expect(dish, isNotNull);
+      expect(dish!.summary.name, 'Red lentil dal');
+      expect(dish.ingredients.single.name, 'Red lentils');
+      expect(dish.steps, contains('Simmer'));
+    });
+  });
+
   group('dietAllows', () {
     // The same rule the recommender applies to dishes: a preference admits its
     // own category and every stricter one. If these two ever disagree, the

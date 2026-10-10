@@ -23,93 +23,103 @@ class RecipeDetailScreen extends ConsumerWidget {
       appBar: AppBar(title: Text(title)),
       body: ResponsiveBody(
         child: recipe.when(
-        loading: () => const LoadingView(),
-        error: (error, _) => ErrorView(
-          message: '$error',
-          onRetry: () => ref.invalidate(recipeDetailProvider(recipeId)),
+          loading: () => const LoadingView(),
+          error: (error, _) => ErrorView(
+            message: '$error',
+            onRetry: () => ref.invalidate(recipeDetailProvider(recipeId)),
+          ),
+          data: (detail) => RecipeDetailBody(detail: detail),
         ),
-        data: (detail) => ListView(
-          padding: const EdgeInsets.all(16),
-          children: [
-            Wrap(
-              spacing: 8,
-              children: [
-                Chip(label: Text(dietLabel(detail.summary.dietaryCategory))),
-                Chip(label: Text('${detail.servings} servings')),
-                for (final item in detail.equipment)
-                  Chip(label: Text(_equipmentLabel(item.name))),
-              ],
-            ),
-            const SizedBox(height: 20),
-            Text('Per serving', style: Theme.of(context).textTheme.titleMedium),
-            const SizedBox(height: 8),
-            Card(
-              child: Padding(
-                padding: const EdgeInsets.all(16),
-                child: MacroRow(
-                  calories: detail.summary.perServing.calories,
-                  proteinG: detail.summary.perServing.proteinG,
-                  carbsG: detail.summary.perServing.carbsG,
-                  fatG: detail.summary.perServing.fatG,
-                ),
-              ),
-            ),
-            const SizedBox(height: 8),
-            Text(
-              'Calculated from this recipe\'s ingredients using USDA composition data.',
-              style: Theme.of(context)
-                  .textTheme
-                  .bodySmall
-                  ?.copyWith(color: Theme.of(context).colorScheme.outline),
-            ),
-            const SizedBox(height: 24),
-            Text('Ingredients', style: Theme.of(context).textTheme.titleMedium),
-            const SizedBox(height: 8),
-            for (final ingredient in detail.ingredients)
-              Padding(
-                padding: const EdgeInsets.symmetric(vertical: 3),
-                child: Row(
-                  children: [
-                    const Text('  '),
-                    Expanded(child: Text(ingredient.name)),
-                    Text(
-                      '${formatQuantity(ingredient.quantity)} ${ingredient.unit}',
-                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                            color: Theme.of(context).colorScheme.outline,
-                          ),
-                    ),
-                  ],
-                ),
-              ),
-            const SizedBox(height: 24),
-            Text('Steps', style: Theme.of(context).textTheme.titleMedium),
-            const SizedBox(height: 8),
-            Text(detail.steps, style: Theme.of(context).textTheme.bodyLarge),
-            const SizedBox(height: 28),
-            FilledButton.icon(
-              icon: const Icon(Icons.bookmark_add_outlined),
-              label: const Text('Save to Saved Recommendations'),
-              onPressed: () => _save(context, ref, detail),
-            ),
-            const SizedBox(height: 10),
-            FilledButton.tonalIcon(
-              icon: const Icon(Icons.add_circle_outline),
-              label: const Text('Log this meal'),
-              onPressed: () => _log(context, ref, detail),
-            ),
-          ],
-        ),
-      ),
       ),
     );
   }
+}
 
-  static String _equipmentLabel(String name) => switch (name) {
-        'no_cook' => 'No cooking needed',
-        'air_fryer' => 'Air fryer',
-        'induction' => 'Stovetop',
-        _ => '${name[0].toUpperCase()}${name.substring(1)}',
-      };
+/// The recipe itself, with no opinion about how it was fetched.
+///
+/// Pulled out of RecipeDetailScreen when Surprise me arrived: that screen holds
+/// a dish it already has in hand rather than one it looks up by id, and both
+/// must render identically. One body, two ways in.
+class RecipeDetailBody extends ConsumerWidget {
+  const RecipeDetailBody({super.key, required this.detail, this.header});
+
+  final RecipeDetail detail;
+
+  /// Optional widget above the recipe, used by Surprise me for its re-roll action.
+  final Widget? header;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final theme = Theme.of(context);
+    return ListView(
+      padding: const EdgeInsets.all(16),
+      children: [
+        if (header != null) ...[header!, const SizedBox(height: 16)],
+        Wrap(
+          spacing: 8,
+          children: [
+            Chip(label: Text(dietLabel(detail.summary.dietaryCategory))),
+            Chip(label: Text('${detail.servings} servings')),
+            for (final item in detail.equipment)
+              Chip(label: Text(equipmentLabel(item.name))),
+          ],
+        ),
+        const SizedBox(height: 20),
+        Text('Per serving', style: theme.textTheme.titleMedium),
+        const SizedBox(height: 8),
+        Card(
+          child: Padding(
+            padding: const EdgeInsets.all(16),
+            child: MacroRow(
+              calories: detail.summary.perServing.calories,
+              proteinG: detail.summary.perServing.proteinG,
+              carbsG: detail.summary.perServing.carbsG,
+              fatG: detail.summary.perServing.fatG,
+            ),
+          ),
+        ),
+        const SizedBox(height: 8),
+        Text(
+          'Calculated from this recipe\'s ingredients using USDA composition data.',
+          style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.outline),
+        ),
+        const SizedBox(height: 24),
+        Text('Ingredients', style: theme.textTheme.titleMedium),
+        const SizedBox(height: 8),
+        for (final ingredient in detail.ingredients)
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 3),
+            child: Row(
+              children: [
+                const Text('  '),
+                Expanded(child: Text(ingredient.name)),
+                Text(
+                  '${formatQuantity(ingredient.quantity)} ${ingredient.unit}',
+                  style: theme.textTheme.bodyMedium
+                      ?.copyWith(color: theme.colorScheme.outline),
+                ),
+              ],
+            ),
+          ),
+        const SizedBox(height: 24),
+        Text('Steps', style: theme.textTheme.titleMedium),
+        const SizedBox(height: 8),
+        Text(detail.steps, style: theme.textTheme.bodyLarge),
+        const SizedBox(height: 28),
+        FilledButton.icon(
+          icon: const Icon(Icons.bookmark_add_outlined),
+          label: const Text('Save to Saved Recommendations'),
+          onPressed: () => _save(context, ref, detail),
+        ),
+        const SizedBox(height: 10),
+        FilledButton.tonalIcon(
+          icon: const Icon(Icons.add_circle_outline),
+          label: const Text('Log this meal'),
+          onPressed: () => _log(context, ref, detail),
+        ),
+      ],
+    );
+  }
 
   Future<void> _save(BuildContext context, WidgetRef ref, RecipeDetail detail) async {
     final messenger = ScaffoldMessenger.of(context);
@@ -128,7 +138,7 @@ class RecipeDetailScreen extends ConsumerWidget {
       await ref.read(apiClientProvider).logRecipe(detail.summary.id);
       ref.invalidate(statsProvider);
       ref.invalidate(todayStatsProvider);
-          ref.invalidate(todayLogProvider);
+      ref.invalidate(todayLogProvider);
       ref.invalidate(recommendationsProvider);
       showInfoSnackVia(messenger, 'Logged ${detail.summary.name}');
     } on ApiException catch (error) {
@@ -136,3 +146,10 @@ class RecipeDetailScreen extends ConsumerWidget {
     }
   }
 }
+
+String equipmentLabel(String name) => switch (name) {
+      'no_cook' => 'No cooking needed',
+      'air_fryer' => 'Air fryer',
+      'induction' => 'Stovetop',
+      _ => '${name[0].toUpperCase()}${name.substring(1)}',
+    };

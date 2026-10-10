@@ -1,4 +1,4 @@
-"""Recommendation endpoint (FR-8, FR-9, FR-10)."""
+"""Recommendation endpoints (FR-8, FR-9, FR-10, FR-19)."""
 
 from fastapi import APIRouter, Depends
 from pydantic import BaseModel, Field
@@ -7,10 +7,10 @@ from sqlalchemy.orm import Session
 from app.db import get_db
 from app.deps import get_current_user
 from app.models import User
-from app.routers.nutrition import to_out
-from app.schemas.nutrition import RecipeSummary
+from app.routers.nutrition import build_detail, to_out
+from app.schemas.nutrition import RecipeDetail, RecipeSummary
 from app.services.nutrition import recipe_totals
-from app.services.recommender import DEFAULT_LIMIT, recommend
+from app.services.recommender import DEFAULT_LIMIT, recommend, surprise
 
 router = APIRouter(tags=["recommendations"])
 
@@ -63,4 +63,38 @@ def post_recommendations(
             if gap is not None
             else None
         ),
+    )
+
+
+class SurpriseOut(BaseModel):
+    """One feasible dish, picked at random, with its full recipe.
+
+    `dish` is null when nothing is feasible. That is a normal answer, not an
+    error, so this stays a 200 and the app renders the same empty state the
+    recommendation list shows. A 404 here would read as "the endpoint is
+    broken" when the real message is "tick a few more things in Pantry".
+    """
+
+    dish: RecipeDetail | None
+
+
+@router.post("/recommendations/surprise", response_model=SurpriseOut)
+def post_surprise(
+    user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+) -> SurpriseOut:
+    """Pick one dish at random from everything the user can actually cook.
+
+    POST rather than GET because the result deliberately changes on every call,
+    so it is neither safe nor cacheable in the way a GET promises to be.
+
+    The pick comes from the same feasible set the list endpoint ranks, so the
+    pantry, the crosses, the equipment and the dietary preference all apply
+    exactly as they do there.
+    """
+    chosen = surprise(db, user.id)
+    if chosen is None:
+        return SurpriseOut(dish=None)
+    return SurpriseOut(
+        dish=build_detail(chosen.recipe, match_ratio=round(chosen.match_ratio, 3))
     )

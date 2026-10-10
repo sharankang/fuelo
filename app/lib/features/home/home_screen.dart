@@ -5,6 +5,7 @@ import '../../api/api_client.dart';
 import '../../api/models.dart';
 import '../../state/providers.dart';
 import '../../widgets/states.dart';
+import '../recommend/surprise_screen.dart';
 import '../scan/scan_screen.dart';
 import '../settings/settings_screen.dart';
 
@@ -76,6 +77,14 @@ class HomeScreen extends ConsumerWidget {
                   label: const Text('Recommend a meal'),
                   onPressed: () =>
                       ref.read(selectedTabProvider.notifier).go(SelectedTab.recommend),
+                ),
+                const SizedBox(height: 12),
+                FilledButton.tonalIcon(
+                  icon: const Icon(Icons.casino_outlined),
+                  label: const Text('Surprise me'),
+                  onPressed: () => Navigator.of(context).push(
+                    MaterialPageRoute<void>(builder: (_) => const SurpriseScreen()),
+                  ),
                 ),
                 const SizedBox(height: 12),
                 FilledButton.tonalIcon(
