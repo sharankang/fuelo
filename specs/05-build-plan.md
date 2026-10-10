@@ -123,4 +123,12 @@ separate commit.
       and Fat, each with its own target line, units and axis scale, across all
       three periods. The fixed 500 axis step is replaced by one chosen to suit
       the nutrient. A22.
+- [x] **G6 Expanded data verified end to end.** Backend image rebuilt and
+      reseeded (242 ingredients, 111 recipes). Recommender 77 -> 108 feasible for
+      the demo pantry, gap-filler and crosses still correct, Surprise me drawing
+      12 distinct dishes from 108 with the peanut allergy respected. Demo seed
+      fixed: it asked for 100 recommendations and walked recipe ids to 120, both
+      of which were below the new catalogue. Preflight prints DEMO READY.
+      Verified in Chrome: Surprise me (dish and empty states), the Day label and
+      the nutrient selector.
 

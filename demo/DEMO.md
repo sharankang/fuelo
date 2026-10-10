@@ -90,10 +90,21 @@ Expand **Nuts and seeds**, then press **Page Down** once.
 ### 4. Recommend, the ranked list
 Tap **Recommend**. A green banner sits on top, then a ranked list.
 
-> "Seventy-seven dishes this user can actually cook, ranked. Each shows how much
-> of the recipe they already have and the calories per serving. No peanut dish
-> anywhere in the list, and nothing needing an appliance they do not own. This is
-> a database query and some arithmetic, not a model."
+> "A hundred and eight dishes this user can actually cook, ranked, out of a
+> catalogue of a hundred and eleven. Each shows how much of the recipe they
+> already have and the calories per serving. No peanut dish anywhere in the
+> list, and nothing needing an appliance they do not own. This is a database
+> query and some arithmetic, not a model."
+
+### 4b. Surprise me
+Tap the dice icon in the app bar.
+
+> "And when the ranked list is not the question, this is. One dish picked at
+> random from the same feasible set, with the full recipe. Same pantry, same
+> crosses, same allergy. It can only ever offer something they can actually
+> cook."
+
+Tap the refresh icon on the green panel to draw another.
 
 ### 5. The gap filler
 Point at the banner: **Buy Egg, that unlocks 4 more dishes you could cook.**
@@ -138,8 +149,18 @@ Tap **Meals**, then the **Saved** tab. Red lentil dal is there.
 ### 9. Stats
 Tap **Stats**.
 
-> "Five days of history against the target line. Consistently under, and protein
-> is the weakest at 39 percent. That is the kind of thing you would act on."
+> "Five days of history against the target line. Consistently under."
+
+Tap **Protein** in the row of chips under the heading.
+
+> "And the chart is not stuck on calories. Protein has its own target line and
+> its own scale, so you can see which macro is actually falling short rather
+> than inferring it from a calorie bar."
+
+Tap **Day**.
+
+> "One day at a time, with arrows to move between them. The bar is labelled
+> with the day, not a date that reads like a fraction."
 
 ### 10. Home, the loop closes
 Tap **Home**. Today's bars now show the two meals logged during the demo.
@@ -215,9 +236,11 @@ asks whether the demo is rigged.
 
 **"Is the nutrition made up?"**
 No. Every ingredient maps to a USDA FoodData Central row, and a recipe's
-nutrition is the quantity-scaled sum divided by servings. Eight Indian
-ingredients with no USDA entry use a documented proxy, recorded per row. See
-`docs/nutrition-rules.md`.
+nutrition is the quantity-scaled sum divided by servings. A few Indian
+ingredients with no USDA entry use a documented proxy, recorded per row and on
+the ingredient itself in the database. Ten of the two hundred and forty two are
+proxies. Two candidates were dropped rather than proxied, because no close
+stand-in existed. See `docs/nutrition-rules.md`.
 
 **"Is the recommender a model?"**
 No, and deliberately. It is constraint filtering plus a weighted score over

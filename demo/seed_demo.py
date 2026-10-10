@@ -194,7 +194,7 @@ def main() -> int:
     print(f"pantry: {len(INGREDIENT_TICK)} ticked, "
           f"{len(INGREDIENT_CROSS)} crossed, {len(EQUIPMENT_TICK)} appliances")
 
-    result = call(f"{base}/recommendations", "POST", {"limit": 100}, token)
+    result = call(f"{base}/recommendations", "POST", {"limit": 500}, token)
     dishes = result["dishes"]
     perfect = [d for d in dishes if d["match_ratio"] == 1.0]
     gap = result["gap_filler"]
@@ -233,14 +233,10 @@ def seed_history(base, token):
         print("         run demo/reset.sh for a clean slate")
         return
 
-    # recipe_key to id, taken from the recipe endpoint by walking the ids once.
-    by_key = {}
-    for recipe_id in range(1, 120):
-        try:
-            detail = call(f"{base}/recipes/{recipe_id}")
-        except urllib.error.HTTPError:
-            continue
-        by_key[detail["key"]] = detail["id"]
+    # recipe_key to id. This used to walk ids from 1 to 120 and keep whatever
+    # answered, which silently missed any recipe past the ceiling as the
+    # catalogue grew. GET /recipes lists every dish with its key and id.
+    by_key = {r["key"]: r["id"] for r in call(f"{base}/recipes")}
 
     # Stats buckets by UTC date, so the times below are UTC too.
     today = datetime.datetime.now(datetime.timezone.utc).date()
@@ -270,7 +266,7 @@ def report(base, token):
     ticked = sum(1 for r in pantry["ingredients"] if r["state"] == "tick")
     crossed = sum(1 for r in pantry["ingredients"] if r["state"] == "cross")
     appliances = sum(1 for r in pantry["equipment"] if r["state"] == "tick")
-    result = call(f"{base}/recommendations", "POST", {"limit": 100}, token)
+    result = call(f"{base}/recommendations", "POST", {"limit": 500}, token)
     gap = result["gap_filler"]
 
     print(f"pantry        : {ticked} ticked, {crossed} crossed, {appliances} appliances")
