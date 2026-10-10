@@ -14,6 +14,7 @@ class StatsScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final view = ref.watch(statsPeriodProvider);
+    final nutrient = ref.watch(statsNutrientProvider);
     final stats = ref.watch(statsProvider);
 
     return Scaffold(
@@ -70,14 +71,19 @@ class StatsScreen extends ConsumerWidget {
                   padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
                   children: [
                     Text(
-                      view.period == 'day' ? 'Calories' : 'Calories a day',
+                      view.period == 'day'
+                          ? nutrient.label
+                          : '${nutrient.label} a day',
                       style: Theme.of(context).textTheme.titleMedium,
                     ),
+                    const SizedBox(height: 8),
+                    _NutrientSelector(selected: nutrient),
                     const SizedBox(height: 12),
                     SizedBox(
                       height: 220,
-                      child: _CaloriesChart(
+                      child: _IntakeChart(
                         stats: data,
+                        nutrient: nutrient,
                         isSingleDay: view.period == 'day',
                       ),
                     ),
@@ -101,6 +107,33 @@ class StatsScreen extends ConsumerWidget {
           ),
         ],
       ),
+    );
+  }
+}
+
+/// Picks which nutrient the chart above plots.
+///
+/// Chips rather than a second segmented button: the period switch at the top of
+/// the screen is the primary control, and giving this the same weight would
+/// make two rows of identical buttons that are easy to confuse.
+class _NutrientSelector extends ConsumerWidget {
+  const _NutrientSelector({required this.selected});
+
+  final Nutrient selected;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    return Wrap(
+      spacing: 8,
+      children: [
+        for (final nutrient in Nutrient.values)
+          ChoiceChip(
+            label: Text(nutrient.label),
+            selected: nutrient == selected,
+            onSelected: (_) =>
+                ref.read(statsNutrientProvider.notifier).set(nutrient),
+          ),
+      ],
     );
   }
 }
@@ -185,10 +218,18 @@ class _DayPicker extends ConsumerWidget {
   }
 }
 
-class _CaloriesChart extends StatelessWidget {
-  const _CaloriesChart({required this.stats, required this.isSingleDay});
+class _IntakeChart extends StatelessWidget {
+  const _IntakeChart({
+    required this.stats,
+    required this.nutrient,
+    required this.isSingleDay,
+  });
 
   final Stats stats;
+
+  /// Which nutrient is being plotted. Decides the values, the target line, the
+  /// units and the scale of the y axis.
+  final Nutrient nutrient;
 
   /// A single bar is laid out and labelled differently from a run of them.
   final bool isSingleDay;
@@ -196,15 +237,18 @@ class _CaloriesChart extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final target = stats.targets?.calories.toDouble() ?? 0;
+    final targets = stats.targets;
+    final target = targets == null ? 0.0 : nutrient.targetFrom(targets);
     final highest = stats.days
-        .map((d) => d.intake.calories.toDouble())
+        .map((d) => nutrient.intakeFrom(d.intake))
         .fold<double>(target, (a, b) => a > b ? a : b);
 
+    // The step has to follow the nutrient. A fixed 500 is right for calories
+    // and useless for fat, whose whole daily target is around 60 g.
+    final step = niceAxisStep(highest);
     // Round the axis up to a whole step rather than an arbitrary 20% headroom.
     // Without this the top label lands on a number like 2502 and collides with
     // the edge of the chart.
-    const step = 500.0;
     final maxY = highest <= 0 ? step : ((highest / step).ceil() + 1) * step;
 
     // A month of labels will not fit, so label roughly six points either way.
@@ -220,7 +264,7 @@ class _CaloriesChart extends StatelessWidget {
         barTouchData: BarTouchData(
           touchTooltipData: BarTouchTooltipData(
             getTooltipItem: (group, groupIndex, rod, rodIndex) => BarTooltipItem(
-              '${rod.toY.round()} kcal',
+              nutrient.format(rod.toY),
               TextStyle(color: theme.colorScheme.onInverseSurface),
             ),
           ),
@@ -239,7 +283,7 @@ class _CaloriesChart extends StatelessWidget {
                 // Skip the very top tick; it sits on the border and reads as clipped.
                 if (value >= maxY) return const SizedBox.shrink();
                 return Text(
-                  value.round().toString(),
+                  step < 1 ? value.toStringAsFixed(1) : value.round().toString(),
                   style: theme.textTheme.labelSmall,
                 );
               },
@@ -295,7 +339,7 @@ class _CaloriesChart extends StatelessWidget {
               x: i,
               barRods: [
                 BarChartRodData(
-                  toY: stats.days[i].intake.calories.toDouble(),
+                  toY: nutrient.intakeFrom(stats.days[i].intake),
                   color: theme.colorScheme.primary,
                   width: isSingleDay
                       ? 56

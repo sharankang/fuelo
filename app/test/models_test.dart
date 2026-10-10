@@ -362,4 +362,65 @@ void main() {
       );
     });
   });
+
+  group('Nutrient, the progress chart selector', () {
+    const intake = NutritionValue(calories: 1800, proteinG: 95.5, carbsG: 210.0, fatG: 62.4);
+    const targets = Targets(calories: 2100, proteinG: 120, carbsG: 250, fatG: 70);
+
+    test('each nutrient reads its own value, not calories', () {
+      expect(Nutrient.calories.intakeFrom(intake), 1800);
+      expect(Nutrient.protein.intakeFrom(intake), 95.5);
+      expect(Nutrient.carbs.intakeFrom(intake), 210.0);
+      expect(Nutrient.fat.intakeFrom(intake), 62.4);
+    });
+
+    test('each nutrient reads its own target, so the line matches the bars', () {
+      expect(Nutrient.calories.targetFrom(targets), 2100);
+      expect(Nutrient.protein.targetFrom(targets), 120);
+      expect(Nutrient.carbs.targetFrom(targets), 250);
+      expect(Nutrient.fat.targetFrom(targets), 70);
+    });
+
+    test('units are kcal for calories and grams for the macros', () {
+      expect(Nutrient.calories.unit, 'kcal');
+      for (final macro in [Nutrient.protein, Nutrient.carbs, Nutrient.fat]) {
+        expect(macro.unit, 'g');
+      }
+    });
+
+    test('calories are whole, macros keep a decimal where it matters', () {
+      expect(Nutrient.calories.format(1800.4), '1800 kcal');
+      expect(Nutrient.fat.format(62.4), '62.4 g');
+      // Past 100 g the decimal is noise.
+      expect(Nutrient.carbs.format(210.0), '210 g');
+    });
+
+    test('all four are offered', () {
+      expect(Nutrient.values.map((n) => n.label).toList(),
+          ['Calories', 'Protein', 'Carbs', 'Fat']);
+    });
+  });
+
+  group('niceAxisStep', () {
+    // The chart used a fixed step of 500. Correct for calories, and it would
+    // have crushed every fat bar into the bottom of the plot.
+    test('a calorie-sized range gets a calorie-sized step', () {
+      expect(niceAxisStep(2100), 500);
+    });
+
+    test('a fat-sized range gets a much smaller step', () {
+      expect(niceAxisStep(70), 20);
+    });
+
+    test('whatever the scale, it leaves at most five gridlines', () {
+      for (final highest in [5.0, 48.0, 70.0, 120.0, 250.0, 900.0, 2400.0, 4000.0]) {
+        expect(highest / niceAxisStep(highest), lessThanOrEqualTo(5.0),
+            reason: 'highest $highest');
+      }
+    });
+
+    test('a zero range still returns a usable step', () {
+      expect(niceAxisStep(0), greaterThan(0));
+    });
+  });
 }

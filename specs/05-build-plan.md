@@ -119,4 +119,8 @@ separate commit.
 - [x] **G4 Day chart label.** The lone bar was labelled "10/10", which reads as a
       fraction. It now names the day, sharing one date helper with the date
       control above it, and a single bar is centred and widened. A21.
+- [x] **G5 Nutrient selector on the progress chart.** Calories, Protein, Carbs
+      and Fat, each with its own target line, units and axis scale, across all
+      three periods. The fixed 500 axis step is replaced by one chosen to suit
+      the nutrient. A22.
 

@@ -49,6 +49,63 @@ class Targets {
       );
 }
 
+/// Which nutrient the progress chart is plotting.
+///
+/// The chart only ever showed calories, which is the least informative of the
+/// four for anyone tracking macros: two days can match on calories and be
+/// nothing alike. The adherence bars below already report all four, so the
+/// data was there; only the chart was fixed to one of them.
+///
+/// Kept here rather than in the screen so the extractors can be tested without
+/// building a widget.
+enum Nutrient {
+  calories('Calories', 'kcal'),
+  protein('Protein', 'g'),
+  carbs('Carbs', 'g'),
+  fat('Fat', 'g');
+
+  const Nutrient(this.label, this.unit);
+
+  final String label;
+  final String unit;
+
+  double intakeFrom(NutritionValue value) => switch (this) {
+        Nutrient.calories => value.calories.toDouble(),
+        Nutrient.protein => value.proteinG,
+        Nutrient.carbs => value.carbsG,
+        Nutrient.fat => value.fatG,
+      };
+
+  double targetFrom(Targets targets) => switch (this) {
+        Nutrient.calories => targets.calories.toDouble(),
+        Nutrient.protein => targets.proteinG.toDouble(),
+        Nutrient.carbs => targets.carbsG.toDouble(),
+        Nutrient.fat => targets.fatG.toDouble(),
+      };
+
+  /// How the value is written next to its unit.
+  ///
+  /// Calories are always whole. Macros are not: a 4 g difference matters at
+  /// breakfast and rounding it away makes two different days look identical.
+  String format(double value) => this == Nutrient.calories
+      ? '${value.round()} $unit'
+      : '${value.toStringAsFixed(value < 100 ? 1 : 0)} $unit';
+}
+
+/// A round number to step the chart's y axis by.
+///
+/// The chart used a fixed step of 500, which is right for calories and absurd
+/// for fat, where a whole day's target is around 60 g and every bar would be
+/// crushed into the bottom tenth of the plot. This picks a step that leaves
+/// four or five gridlines whatever the scale.
+double niceAxisStep(double highest) {
+  const candidates = [1.0, 2.0, 5.0, 10.0, 20.0, 25.0, 50.0, 100.0, 250.0, 500.0, 1000.0];
+  for (final step in candidates) {
+    if (highest / step <= 5) return step;
+  }
+  return candidates.last;
+}
+
 class Profile {
   const Profile({
     required this.age,

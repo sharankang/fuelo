@@ -64,6 +64,7 @@ Bottom navigation with five tabs: Home, Pantry, Recommend, Meals, Stats. Scan is
 
 ## S7 - Stats
 - Period switch: day, week, month. Charts of intake versus targets over the period, plus adherence summary.
+- A nutrient selector above the chart chooses Calories, Protein, Carbs or Fat. The chart re-plots that nutrient with its own target line, its own units and a y-axis step suited to its scale, and the heading names it. The selection is independent of the period, so switching between day, week and month keeps the chosen nutrient. The adherence bars below already report all four and are unchanged.
 - The day view carries its own date control: previous and next arrows, and the label itself opens a date picker. The label reads "Today" or "Yesterday" where that applies. Next is disabled on today, since tomorrow has not happened. The chosen day is remembered while week or month is selected, so switching back returns to where the user was rather than jumping to today.
 - Day reuses the existing custom range with both ends on the same date. No new endpoint and no second set of totals, so day, week and month cannot disagree about what was eaten.
 - Headings and the adherence footnote adapt: "Calories" not "Calories a day", "Against target" not "Average against target", and "This day against your daily targets" rather than the averaging caveat, which means nothing for a single day.

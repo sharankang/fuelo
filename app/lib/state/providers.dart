@@ -249,6 +249,18 @@ class StatsPeriod extends Notifier<StatsView> {
 final statsPeriodProvider =
     NotifierProvider<StatsPeriod, StatsView>(StatsPeriod.new);
 
+/// Which nutrient the progress chart plots. Independent of the period, so
+/// switching between day, week and month keeps the nutrient the user chose.
+class StatsNutrient extends Notifier<Nutrient> {
+  @override
+  Nutrient build() => Nutrient.calories;
+
+  void set(Nutrient nutrient) => state = nutrient;
+}
+
+final statsNutrientProvider =
+    NotifierProvider<StatsNutrient, Nutrient>(StatsNutrient.new);
+
 final statsProvider = FutureProvider<Stats>((ref) {
   final view = ref.watch(statsPeriodProvider);
   final api = ref.watch(apiClientProvider);

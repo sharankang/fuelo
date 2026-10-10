@@ -101,3 +101,10 @@ verified by file upload, which FR-12 already lists as an equivalent entry point.
 - Given any older day, when the chart is drawn, then the bar carries a short written date such as "9 Mar", and the date control above it names the same day in full.
 - Given the Day view, when the chart is drawn, then the single bar is centred and wide enough to read as a deliberate single value.
 
+## A22 - The progress chart can plot any of the four nutrients
+- Given the Progress screen, when the user selects Protein, Carbs or Fat, then the chart re-plots that nutrient and the heading names it.
+- Given a selected nutrient, when the chart is drawn, then the dashed target line is that nutrient's target and the tooltip carries its unit, kcal for calories and grams for the macros.
+- Given a macro is selected, when the chart is drawn, then the y axis is scaled to that macro rather than to calories, so the bars fill the plot instead of being crushed at the bottom.
+- Given a nutrient is selected, when the user switches between Day, Week and Month, then the nutrient stays selected.
+- Given any selection, when the adherence section is read, then it still reports all four nutrients unchanged.
+
