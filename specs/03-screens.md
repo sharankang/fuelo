@@ -47,8 +47,11 @@ Bottom navigation with five tabs: Home, Pantry, Recommend, Meals, Stats. Scan is
 ## S5 - Scan (photo nutrition)
 - Two entry actions: Take photo (camera) and Choose from gallery (upload). Requests camera/photo permissions as needed.
 - Shows the returned dish label, confidence, and per-serving nutrition, clearly marked "estimate". Option to log it.
-- Calls: `POST /classify` (multipart), optionally `POST /me/logs`.
-- States: permission-denied guidance; loading during classify; low-confidence note. [FR-12, FR-15]
+- Below the figures, lists the matched recipe's ingredients under "Assumed ingredients", stating that Fuelo did not read them off the photo and that the per-serving numbers were calculated from them. Also names how many servings the recipe makes. This is what lets a user judge whether an estimate is close: two dishes with the same name and different ingredients give very different numbers.
+- When `confident` is false the screen shows an unsure panel instead: no nutrition, no log action, the top class named only as a closest match, and a prompt to pick the dish from the list (`GET /recipes`). Picking one switches the result to that dish, labels it as user-named, and adjusts the estimate wording accordingly.
+- Copy states that the classifier recognises a fixed set of twenty dishes.
+- Calls: `POST /classify` (multipart), `GET /recipes/{id}` for the ingredient list, `GET /recipes` for the picker, optionally `POST /me/logs`.
+- States: permission-denied guidance; loading during classify; unsure result; a quiet inline state if the ingredient list fails to load, since the estimate above it is still usable. [FR-12, FR-15]
 
 ## S6 - Meals
 - Two sections/tabs: My Meals (own recipes with steps; an "Add recipe" form with title and steps) and Saved Recommendations (read from saved list). Kept separate.

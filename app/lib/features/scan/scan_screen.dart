@@ -292,6 +292,10 @@ class _ScanScreenState extends ConsumerState<ScanScreen> {
                   ),
                 ),
               ),
+              if (_dishRecipeId != null) ...[
+                const SizedBox(height: 20),
+                _AssumedIngredients(recipeId: _dishRecipeId!, dish: _dishName!),
+              ],
               const SizedBox(height: 20),
               FilledButton.icon(
                 icon: _logging
@@ -318,6 +322,93 @@ class _ScanScreenState extends ConsumerState<ScanScreen> {
           ],
         ],
       ),
+      ),
+    );
+  }
+}
+
+/// What the per-serving figures were actually computed from.
+///
+/// The numbers on this screen are not a measurement of the food in the photo.
+/// They are the recipe's ingredients, aggregated from USDA composition data,
+/// for a standard serving. Without seeing that list the user has no way to
+/// judge whether the estimate is close: a dal with cream in it and a dal
+/// without are the same dish name and very different numbers.
+///
+/// The heading and the note both have to carry that distinction. These are the
+/// ingredients of the dish Fuelo assumed, not ingredients it detected, and
+/// nothing in the system can detect ingredients from a photo.
+class _AssumedIngredients extends ConsumerWidget {
+  const _AssumedIngredients({required this.recipeId, required this.dish});
+
+  final int recipeId;
+  final String dish;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final theme = Theme.of(context);
+    final detail = ref.watch(recipeDetailProvider(recipeId));
+
+    return detail.when(
+      // The estimate above is already usable, so a slow or failed ingredient
+      // fetch must not take the screen down with it. Both quiet states say
+      // only what they know.
+      loading: () => Align(
+        alignment: Alignment.centerLeft,
+        child: Text(
+          'Loading what this estimate assumed',
+          style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.outline),
+        ),
+      ),
+      error: (error, _) => Align(
+        alignment: Alignment.centerLeft,
+        child: TextButton(
+          onPressed: () => ref.invalidate(recipeDetailProvider(recipeId)),
+          child: const Text('Could not load the ingredient list. Try again'),
+        ),
+      ),
+      data: (recipe) => Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text('Assumed ingredients', style: theme.textTheme.titleMedium),
+          const SizedBox(height: 4),
+          Text(
+            'Fuelo did not read these off your photo. They are the ingredients of '
+            '$dish in its recipe list, and the per-serving figures above were '
+            'calculated from them.',
+            style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.outline),
+          ),
+          const SizedBox(height: 10),
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+              child: Column(
+                children: [
+                  for (final ingredient in recipe.ingredients)
+                    Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 4),
+                      child: Row(
+                        children: [
+                          Expanded(child: Text(ingredient.name)),
+                          Text(
+                            '${formatQuantity(ingredient.quantity)} ${ingredient.unit}',
+                            style: theme.textTheme.bodyMedium
+                                ?.copyWith(color: theme.colorScheme.outline),
+                          ),
+                        ],
+                      ),
+                    ),
+                ],
+              ),
+            ),
+          ),
+          const SizedBox(height: 6),
+          Text(
+            'Makes ${recipe.servings} ${recipe.servings == 1 ? "serving" : "servings"}. '
+            'If what you ate was bigger or smaller, so are the numbers.',
+            style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.outline),
+          ),
+        ],
       ),
     );
   }

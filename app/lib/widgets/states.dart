@@ -312,3 +312,8 @@ class ResponsiveBody extends StatelessWidget {
     );
   }
 }
+
+/// Print a recipe quantity: whole numbers stay whole, anything else gets one
+/// decimal. Shared so the recipe screen and the scan result agree.
+String formatQuantity(double value) =>
+    value == value.roundToDouble() ? value.toStringAsFixed(0) : value.toStringAsFixed(1);

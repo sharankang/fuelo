@@ -7,9 +7,6 @@ import '../../state/providers.dart';
 import '../../widgets/states.dart';
 import 'recommend_screen.dart' show dietLabel;
 
-final _recipeProvider =
-    FutureProvider.family<RecipeDetail, int>((ref, id) => ref.watch(apiClientProvider).recipe(id));
-
 /// Recipe detail: ingredients, steps, required equipment, per-serving nutrition,
 /// and the two actions, save and log.
 class RecipeDetailScreen extends ConsumerWidget {
@@ -20,7 +17,7 @@ class RecipeDetailScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final recipe = ref.watch(_recipeProvider(recipeId));
+    final recipe = ref.watch(recipeDetailProvider(recipeId));
 
     return Scaffold(
       appBar: AppBar(title: Text(title)),
@@ -29,7 +26,7 @@ class RecipeDetailScreen extends ConsumerWidget {
         loading: () => const LoadingView(),
         error: (error, _) => ErrorView(
           message: '$error',
-          onRetry: () => ref.invalidate(_recipeProvider(recipeId)),
+          onRetry: () => ref.invalidate(recipeDetailProvider(recipeId)),
         ),
         data: (detail) => ListView(
           padding: const EdgeInsets.all(16),
@@ -76,7 +73,7 @@ class RecipeDetailScreen extends ConsumerWidget {
                     const Text('  '),
                     Expanded(child: Text(ingredient.name)),
                     Text(
-                      '${_quantity(ingredient.quantity)} ${ingredient.unit}',
+                      '${formatQuantity(ingredient.quantity)} ${ingredient.unit}',
                       style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                             color: Theme.of(context).colorScheme.outline,
                           ),
@@ -106,9 +103,6 @@ class RecipeDetailScreen extends ConsumerWidget {
       ),
     );
   }
-
-  static String _quantity(double value) =>
-      value == value.roundToDouble() ? value.toStringAsFixed(0) : value.toStringAsFixed(1);
 
   static String _equipmentLabel(String name) => switch (name) {
         'no_cook' => 'No cooking needed',

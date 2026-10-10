@@ -185,6 +185,14 @@ final recommendationsProvider = FutureProvider<Recommendations>(
   (ref) => ref.watch(apiClientProvider).recommendations(limit: 30),
 );
 
+/// One recipe in full, including its ingredient list.
+///
+/// Shared between the recipe screen and the scan result, which both need to
+/// show what a dish is made of. Keyed by id, so the two screens reuse one fetch.
+final recipeDetailProvider = FutureProvider.family<RecipeDetail, int>(
+  (ref, id) => ref.watch(apiClientProvider).recipe(id),
+);
+
 /// Every dish, for the manual picker on the scan screen. Loaded on demand
 /// rather than at launch, since most scans never need it.
 final recipeOptionsProvider = FutureProvider<List<RecipeOption>>(

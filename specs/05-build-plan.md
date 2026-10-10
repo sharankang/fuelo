@@ -81,8 +81,9 @@ separate commit.
       0.60 to 0.75, chosen from the validation set in `ml/threshold.py`, and
       moved to the backend so the policy has one home. Adds `GET /recipes` and a
       dish picker so the user can name the dish. A13.
-- [ ] **F4 Assumed ingredients on the scan result.** Show what the estimate was
-      computed from.
+- [x] **F4 Assumed ingredients on the scan result.** Fetched via the existing
+      `GET /recipes/{id}`, labelled as the recipe's ingredients rather than as
+      anything detected in the photo. A14.
 - [ ] **F5 Dietary preference applied to ingredients and dishes.**
 - [ ] **F6 Surface logged meals.** A visible list of the day's entries.
 - [ ] **F7 Daily period in Stats.**
