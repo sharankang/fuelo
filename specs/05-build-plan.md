@@ -72,7 +72,10 @@ separate commit.
 - [x] **F1 Session-scoped pantry ticks.** `POST /me/session/start` fired on every
       browser reload, so refreshing the page emptied the pantry. It now fires
       once per run of the app, and always on a new login. A4 restated.
-- [ ] **F2 Ingredient search.** Filter box over the loaded ingredient catalog.
+- [x] **F2 Ingredient search.** Filter box over the loaded ingredient catalog.
+      Matching results show flat with their category, since keeping the
+      collapsed categories would hide every match. No filter on equipment: that
+      list is eight items and fits on one screen.
 - [ ] **F3 Honest low-confidence handling.** An explicit unsure state rather than
       presenting a weak prediction as an identification.
 - [ ] **F4 Assumed ingredients on the scan result.** Show what the estimate was

@@ -83,9 +83,11 @@ class _PantryRow extends StatelessWidget {
     required this.name,
     required this.state,
     required this.onChanged,
+    this.subtitle,
   });
 
   final String name;
+  final String? subtitle;
   final PantryState state;
   final ValueChanged<PantryState> onChanged;
 
@@ -104,6 +106,7 @@ class _PantryRow extends StatelessWidget {
           color: isCrossed ? theme.colorScheme.outline : null,
         ),
       ),
+      subtitle: subtitle == null ? null : Text(subtitle!),
       trailing: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
@@ -144,11 +147,68 @@ Future<void> _write(
   }
 }
 
-class _IngredientsTab extends ConsumerWidget {
+/// A box that filters the ingredient list as the user types.
+///
+/// The catalog is over a hundred items across eleven collapsed categories, so
+/// finding one meant knowing which category it lives in and opening that
+/// category first. Filtering is client side because the whole catalog is
+/// already loaded and the vocabulary is fixed: this is narrowing a list the
+/// user can see, not a search that could invent an ingredient. Nothing about
+/// matching reaches the recommender (CLAUDE.md rule 5).
+class _SearchField extends StatelessWidget {
+  const _SearchField({required this.controller, required this.onChanged});
+
+  final TextEditingController controller;
+  final ValueChanged<String> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(12, 12, 12, 4),
+      child: TextField(
+        controller: controller,
+        onChanged: onChanged,
+        textInputAction: TextInputAction.search,
+        decoration: InputDecoration(
+          isDense: true,
+          hintText: 'Search ingredients',
+          prefixIcon: const Icon(Icons.search),
+          suffixIcon: controller.text.isEmpty
+              ? null
+              : IconButton(
+                  tooltip: 'Clear search',
+                  icon: const Icon(Icons.close),
+                  onPressed: () {
+                    controller.clear();
+                    onChanged('');
+                  },
+                ),
+          border: const OutlineInputBorder(),
+        ),
+      ),
+    );
+  }
+}
+
+class _IngredientsTab extends ConsumerStatefulWidget {
   const _IngredientsTab();
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<_IngredientsTab> createState() => _IngredientsTabState();
+}
+
+class _IngredientsTabState extends ConsumerState<_IngredientsTab> {
+  final _search = TextEditingController();
+  String _query = '';
+
+  @override
+  void dispose() {
+    _search.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final catalog = ref.watch(ingredientCatalogProvider);
     final pantry = ref.watch(pantryProvider);
 
@@ -177,46 +237,33 @@ class _IngredientsTab extends ConsumerWidget {
         }
         if (pantry.isLoading) return const LoadingView();
 
-        final grouped = <String, List<CatalogItem>>{};
-        for (final item in items) {
-          grouped.putIfAbsent(item.category ?? 'other', () => []).add(item);
-        }
-        final categories = grouped.keys.toList()..sort();
         final current = pantry.value ?? Pantry.empty;
+        final query = _query.trim().toLowerCase();
+        final matches = query.isEmpty
+            ? items
+            : items
+                .where((item) => item.name.toLowerCase().contains(query))
+                .toList();
 
         return Column(
           children: [
             const _Legend(),
+            _SearchField(
+              controller: _search,
+              onChanged: (value) => setState(() => _query = value),
+            ),
             Expanded(
               child: RefreshIndicator(
                 onRefresh: () async {
                   ref.invalidate(ingredientCatalogProvider);
                   await ref.read(pantryProvider.notifier).reload();
                 },
-                child: ListView.builder(
-                physics: const AlwaysScrollableScrollPhysics(),
-                itemCount: categories.length,
-                itemBuilder: (context, index) {
-                  final category = categories[index];
-                  return ExpansionTile(
-                    title: Text(_label(category)),
-                    subtitle: Text('${grouped[category]!.length} items'),
-                    children: [
-                      for (final item in grouped[category]!)
-                        _PantryRow(
-                          name: item.name,
-                          state: current.ingredientState(item.id),
-                          onChanged: (next) => _write(
-                            context,
-                            () => ref
-                                .read(pantryProvider.notifier)
-                                .setIngredient(item.id, next),
-                          ),
-                        ),
-                    ],
-                  );
-                },
-              ),
+                // While searching the results are a flat list. Keeping the
+                // categories would hide every match behind a collapsed tile,
+                // which defeats the point of searching.
+                child: query.isEmpty
+                    ? _buildGrouped(items, current)
+                    : _buildResults(matches, current),
               ),
             ),
           ],
@@ -224,6 +271,76 @@ class _IngredientsTab extends ConsumerWidget {
       },
     );
   }
+
+  Widget _buildGrouped(List<CatalogItem> items, Pantry current) {
+    final grouped = <String, List<CatalogItem>>{};
+    for (final item in items) {
+      grouped.putIfAbsent(item.category ?? 'other', () => []).add(item);
+    }
+    final categories = grouped.keys.toList()..sort();
+
+    return ListView.builder(
+      physics: const AlwaysScrollableScrollPhysics(),
+      itemCount: categories.length,
+      itemBuilder: (context, index) {
+        final category = categories[index];
+        return ExpansionTile(
+          title: Text(_label(category)),
+          subtitle: Text('${grouped[category]!.length} items'),
+          children: [
+            for (final item in grouped[category]!) _row(item, current),
+          ],
+        );
+      },
+    );
+  }
+
+  Widget _buildResults(List<CatalogItem> matches, Pantry current) {
+    if (matches.isEmpty) {
+      return ListView(
+        physics: const AlwaysScrollableScrollPhysics(),
+        children: [
+          EmptyView(
+            icon: Icons.search_off,
+            title: 'Nothing matches "${_query.trim()}"',
+            message: 'Fuelo works from a fixed ingredient list, so if it is not '
+                'here you cannot add it. Try a shorter word.',
+          ),
+        ],
+      );
+    }
+    return ListView.builder(
+      physics: const AlwaysScrollableScrollPhysics(),
+      itemCount: matches.length + 1,
+      itemBuilder: (context, index) {
+        if (index == 0) {
+          return Padding(
+            padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
+            child: Text(
+              matches.length == 1 ? '1 match' : '${matches.length} matches',
+              style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                    color: Theme.of(context).colorScheme.outline,
+                  ),
+            ),
+          );
+        }
+        final item = matches[index - 1];
+        // The category is worth showing here, since a flat list drops the
+        // heading the user would otherwise have read it under.
+        return _row(item, current, subtitle: _label(item.category ?? 'other'));
+      },
+    );
+  }
+
+  Widget _row(CatalogItem item, Pantry current, {String? subtitle}) => _PantryRow(
+        name: item.name,
+        subtitle: subtitle,
+        state: current.ingredientState(item.id),
+        onChanged: (next) => _write(
+          context,
+          () => ref.read(pantryProvider.notifier).setIngredient(item.id, next),
+        ),
+      );
 
   static String _label(String category) => switch (category) {
         'grain' => 'Grains and flours',
