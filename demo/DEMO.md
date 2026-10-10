@@ -55,9 +55,10 @@ Confirm you are ready:
 python3 demo/seed_demo.py --check     # expect: DEMO READY
 ```
 
-**Do not reload the browser after this.** A reload is a new session and clears
-the ticks again. If it happens, run `python3 demo/seed_demo.py` once more and
-carry on, no need to restart anything.
+**Reloading the page is safe.** A reload is the same run of the app, so the
+ticks stay. Only logging in again, or opening the app in a second tab, starts a
+new session and clears them, which is the designed behaviour. If that happens,
+run `python3 demo/seed_demo.py` once more and carry on.
 
 ---
 
@@ -151,8 +152,9 @@ Tap **Home**. Today's bars now show the two meals logged during the demo.
 
 | Symptom | Fix |
 | --- | --- |
-| Recommend says "Nothing feasible yet" | The page was reloaded. Run `python3 demo/seed_demo.py`, then tap another tab and back. |
+| Recommend says "Nothing feasible yet" | Something started a new session, usually a second login or a new tab. Run `python3 demo/seed_demo.py`. |
 | Scan says confidence 35 percent | The classifier is serving the stub. Check `curl localhost:8001/`. Weights live in `ml/model/`. |
+| Scan says "Not confident" on a demo image | Should not happen, all three sit at 0.97 or above. Check the classifier is the trained one, as above. |
 | App cannot reach the server | `docker compose ps`, all three should be healthy. The app talks to `localhost:8010`. |
 | Blank white page | You are probably on `flutter run` with no internet. Use `./demo/serve.sh`. |
 | Port 8080 already in use | `./demo/serve.sh` will tell you what holds it. Stop that, then rerun. |
@@ -170,12 +172,9 @@ not a mockup.
 ./demo/reset.sh        # clears logs and saved meals, re-applies everything
 ```
 
-Then reload the browser and run it once more, because the reload starts a new
-session:
-
-```bash
-./demo/reset.sh
-```
+That is the whole reset. There is no need to reload the page first: the script
+talks to the backend directly, and a reload would not clear anything anyway.
+Switch tabs and back to pull the fresh state into the screens.
 
 If you changed app code, rebuild before serving:
 

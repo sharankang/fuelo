@@ -3,19 +3,22 @@
 
 RUN THIS AFTER LOGGING IN TO THE BROWSER, NOT BEFORE.
 
-Logging in calls POST /me/session/start, which deletes every ticked ingredient
-by design: a tick means "I have this right now" and is not meant to outlive a
-session (docs/data-model.md, acceptance scenario A4). Crosses survive, because
-they encode an allergy. So a pantry seeded before login arrives on stage with
-every tick already wiped and the Recommend tab showing "Nothing feasible yet".
+Logging in starts a new session, and a new session deletes every ticked
+ingredient by design: a tick means "I have this right now" and is not meant to
+outlive a sitting (docs/data-model.md, acceptance scenario A4). Crosses survive,
+because they encode an allergy. So a pantry seeded before the login arrives on
+stage with every tick already wiped and Recommend showing "Nothing feasible yet".
 
 The ordering that works:
 
   1. docker compose up -d
-  2. cd app && flutter run -d chrome
+  2. ./demo/serve.sh, then open http://localhost:8080
   3. log in as the demo account in the browser
   4. python3 demo/seed_demo.py          <- now, after the login
-  5. do not reload the page from here on, a reload is a new session
+
+Reloading the page afterwards is fine. A reload is the same run of the app, not
+a new session, so the ticks stay put. Only a fresh login, or opening the app in
+a new tab, starts another session.
 
 Safe to run repeatedly. Standard library only, so any python3 works.
 
@@ -208,9 +211,9 @@ def main() -> int:
     seed_history(base, token)
 
     print("\nReady.")
-    print("Do NOT reload the browser from here on. A reload starts a new session,")
-    print("which clears ticked ingredients by design and empties the Recommend tab.")
-    print("If that happens, just run this script again.")
+    print("Reloading the page is safe: a reload is the same session and keeps the")
+    print("ticks. Logging in again, or opening the app in a new tab, is not, and")
+    print("clears them by design. If that happens, just run this script again.")
     return 0
 
 
