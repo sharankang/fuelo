@@ -74,7 +74,13 @@ class StatsScreen extends ConsumerWidget {
                       style: Theme.of(context).textTheme.titleMedium,
                     ),
                     const SizedBox(height: 12),
-                    SizedBox(height: 220, child: _CaloriesChart(stats: data)),
+                    SizedBox(
+                      height: 220,
+                      child: _CaloriesChart(
+                        stats: data,
+                        isSingleDay: view.period == 'day',
+                      ),
+                    ),
                     if (data.adherence != null) ...[
                       const SizedBox(height: 28),
                       Text(
@@ -99,6 +105,35 @@ class StatsScreen extends ConsumerWidget {
   }
 }
 
+const _monthsLong = [
+  'January', 'February', 'March', 'April', 'May', 'June',
+  'July', 'August', 'September', 'October', 'November', 'December',
+];
+
+const _monthsShort = [
+  'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
+  'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec',
+];
+
+/// How a single date is named, in full.
+///
+/// Shared by the date control and the chart beneath it. They are naming the
+/// same day, so writing it two ways would let them disagree on screen.
+String dayLabel(DateTime value) {
+  final difference = StatsPeriod.today().difference(value).inDays;
+  if (difference == 0) return 'Today';
+  if (difference == 1) return 'Yesterday';
+  return '${value.day} ${_monthsLong[value.month - 1]} ${value.year}';
+}
+
+/// The same date, short enough to sit under a bar.
+String dayAxisLabel(DateTime value) {
+  final difference = StatsPeriod.today().difference(value).inDays;
+  if (difference == 0) return 'Today';
+  if (difference == 1) return 'Yesterday';
+  return '${value.day} ${_monthsShort[value.month - 1]}';
+}
+
 /// Which day the Day view is showing, and the controls to move between days.
 ///
 /// Without this, Day would only ever mean today and would say nothing Home does
@@ -108,18 +143,6 @@ class _DayPicker extends ConsumerWidget {
 
   final DateTime day;
 
-  static const _months = [
-    'January', 'February', 'March', 'April', 'May', 'June',
-    'July', 'August', 'September', 'October', 'November', 'December',
-  ];
-
-  String _label(DateTime value) {
-    final today = StatsPeriod.today();
-    final difference = today.difference(value).inDays;
-    if (difference == 0) return 'Today';
-    if (difference == 1) return 'Yesterday';
-    return '${value.day} ${_months[value.month - 1]} ${value.year}';
-  }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -149,7 +172,7 @@ class _DayPicker extends ConsumerWidget {
               );
               if (picked != null) notifier.setDay(picked);
             },
-            child: Text(_label(day)),
+            child: Text(dayLabel(day)),
           ),
           IconButton(
             tooltip: atToday ? 'Today is the latest day' : 'Next day',
@@ -163,9 +186,12 @@ class _DayPicker extends ConsumerWidget {
 }
 
 class _CaloriesChart extends StatelessWidget {
-  const _CaloriesChart({required this.stats});
+  const _CaloriesChart({required this.stats, required this.isSingleDay});
 
   final Stats stats;
+
+  /// A single bar is laid out and labelled differently from a run of them.
+  final bool isSingleDay;
 
   @override
   Widget build(BuildContext context) {
@@ -187,7 +213,10 @@ class _CaloriesChart extends StatelessWidget {
     return BarChart(
       BarChartData(
         maxY: maxY,
-        alignment: BarChartAlignment.spaceAround,
+        // One bar floating off-centre reads as a truncated chart, so a single
+        // day is centred rather than spaced out like a series.
+        alignment:
+            isSingleDay ? BarChartAlignment.center : BarChartAlignment.spaceAround,
         barTouchData: BarTouchData(
           touchTooltipData: BarTouchTooltipData(
             getTooltipItem: (group, groupIndex, rod, rodIndex) => BarTooltipItem(
@@ -219,7 +248,7 @@ class _CaloriesChart extends StatelessWidget {
           bottomTitles: AxisTitles(
             sideTitles: SideTitles(
               showTitles: true,
-              reservedSize: 28,
+              reservedSize: isSingleDay ? 34 : 28,
               getTitlesWidget: (value, meta) {
                 final index = value.toInt();
                 if (index < 0 || index >= stats.days.length) {
@@ -227,10 +256,14 @@ class _CaloriesChart extends StatelessWidget {
                 }
                 if (index % labelEvery != 0) return const SizedBox.shrink();
                 final date = stats.days[index].date;
+                // "10/10" under a lone bar reads as a fraction, not a date.
+                // With one bar there is room to name the day properly, and
+                // naming it is the whole point of the Day view.
+                final text =
+                    isSingleDay ? dayAxisLabel(date) : '${date.day}/${date.month}';
                 return Padding(
                   padding: const EdgeInsets.only(top: 6),
-                  child: Text('${date.day}/${date.month}',
-                      style: theme.textTheme.labelSmall),
+                  child: Text(text, style: theme.textTheme.labelSmall),
                 );
               },
             ),
@@ -264,7 +297,9 @@ class _CaloriesChart extends StatelessWidget {
                 BarChartRodData(
                   toY: stats.days[i].intake.calories.toDouble(),
                   color: theme.colorScheme.primary,
-                  width: stats.days.length > 10 ? 6 : 14,
+                  width: isSingleDay
+                      ? 56
+                      : (stats.days.length > 10 ? 6 : 14),
                   borderRadius: BorderRadius.circular(3),
                 ),
               ],

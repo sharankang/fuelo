@@ -116,4 +116,7 @@ separate commit.
       dishes drawing on the expanded ingredient catalogue. Five recipes whose
       declared diet was more permissive than their ingredients allow corrected.
       A20.
+- [x] **G4 Day chart label.** The lone bar was labelled "10/10", which reads as a
+      fraction. It now names the day, sharing one date helper with the date
+      control above it, and a single bar is centred and widened. A21.
 

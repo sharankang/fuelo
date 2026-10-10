@@ -95,3 +95,9 @@ verified by file upload, which FR-12 already lists as an equivalent entry point.
 - Given any recipe, when its declared dietary category is compared to its ingredients, then no recipe claims to be more permissive than its least permissive ingredient allows.
 - Given any recipe, when its ingredients are re-aggregated through the nutrition endpoint, then the result matches the per-serving figures the recipe reports. Nutrition comes from the ingredients, never from the prose.
 
+## A21 - The day chart names its day
+- Given the Day view on the current day, when the chart is drawn, then the bar is labelled "Today", not a date and never a slash-separated pair.
+- Given the Day view on the previous day, when the chart is drawn, then the bar is labelled "Yesterday".
+- Given any older day, when the chart is drawn, then the bar carries a short written date such as "9 Mar", and the date control above it names the same day in full.
+- Given the Day view, when the chart is drawn, then the single bar is centred and wide enough to read as a deliberate single value.
+
