@@ -89,22 +89,30 @@ class FeasibleSet:
 
 
 def _pantry_sets(db: Session, user_id: int) -> tuple[set[int], set[int]]:
-    """Return (ticked ingredient ids, crossed ingredient ids)."""
+    """Return (available ingredient ids, crossed ingredient ids).
+
+    Available means ticked or marked a staple. The two differ only in how long
+    they last: a tick is cleared at the next session boundary, a staple is not.
+    Neither distinction means anything to the recommender, which is only asking
+    what the user can cook with right now, so both read through
+    PantryState.is_available rather than being compared to tick here.
+    """
     rows = db.scalars(select(UserPantry).where(UserPantry.user_id == user_id)).all()
-    ticked = {r.ingredient_id for r in rows if r.state is PantryState.tick}
+    available = {r.ingredient_id for r in rows if r.state.is_available}
     crossed = {r.ingredient_id for r in rows if r.state is PantryState.cross}
-    return ticked, crossed
+    return available, crossed
 
 
 def _available_equipment(db: Session, user_id: int) -> set[int]:
-    """Equipment the user has, which per docs/recommender-logic.md means ticked.
+    """Equipment the user has, which per docs/recommender-logic.md means ticked
+    or kept as a staple.
 
-    Crossed equipment is excluded by construction, since a crossed row is not a
-    ticked row. Equipment the user has never touched is also not "has", so it is
+    Crossed equipment is excluded by construction, since a crossed row is
+    neither. Equipment the user has never touched is also not "has", so it is
     treated as unavailable.
     """
     rows = db.scalars(select(UserEquipment).where(UserEquipment.user_id == user_id)).all()
-    return {r.equipment_id for r in rows if r.state is PantryState.tick}
+    return {r.equipment_id for r in rows if r.state.is_available}
 
 
 def _remaining_calories(db: Session, user_id: int, profile: Profile | None) -> float | None:
@@ -154,7 +162,7 @@ def feasible(db: Session, user_id: int) -> FeasibleSet:
     Returns every dish that passed, ranked, with no limit applied. Callers slice
     it or sample from it as they need.
     """
-    ticked, crossed = _pantry_sets(db, user_id)
+    available, crossed = _pantry_sets(db, user_id)
     available_equipment = _available_equipment(db, user_id)
     profile = db.get(Profile, user_id)
     preference = (
@@ -186,7 +194,7 @@ def feasible(db: Session, user_id: int) -> FeasibleSet:
         if recipe.dietary_category not in allowed:
             continue
 
-        missing = recipe_ingredients - ticked
+        missing = recipe_ingredients - available
         match_ratio = (
             (len(recipe_ingredients) - len(missing)) / len(recipe_ingredients)
             if recipe_ingredients

@@ -115,9 +115,17 @@ verified by file upload, which FR-12 already lists as an equivalent entry point.
 - Given any period, when the chart is drawn, then the number of labels stays readable rather than one per bar.
 
 ## A24 - The pantry shows what is currently selected
-- Given a pantry with ticks and crosses, when the Ingredients tab is opened, then a panel above the catalog lists both, in separate groups labelled with what each means, without the user opening any category.
+- Given a pantry with staples, ticks and crosses, when the Ingredients tab is opened, then a panel above the catalog lists all three, in separate groups labelled with what each means, without the user opening any category.
 - Given the panel, when an item is removed from it, then that item returns to unset, the panel updates at once, and the catalog row below reflects the same state. The write is the same one the catalog row performs.
-- Given a new session starts, when the pantry is read, then the ticked group is empty and the excluded group is unchanged. The panel displays that rule; it does not alter it.
+- Given a new session starts, when the pantry is read, then the ticked group is empty and the staple and excluded groups are unchanged. The panel displays that rule; it does not alter it.
 - Given nothing is selected, when the Ingredients tab is opened, then no panel is shown.
 - Given an item ticked before the dietary preference changed, when the panel is read, then it still appears under the ticked group and can be cleared there.
+
+## A25 - A staple persists where a tick does not
+- Given an ingredient ticked, one kept as a staple and one crossed, when a new session starts, then the tick is gone and both the staple and the cross remain. A3 and A4 are unchanged for tick and cross.
+- Given the same three, when the user logs out and logs back in, then the staple still survives, because a login is a new session.
+- Given a pantry of staples, when recommendations are generated, then the dishes, their match ratios and the gap filler are identical to the same pantry ticked. Surprise me draws from the same set.
+- Given a staple, when the user crosses it, then the exclusion wins and no dish using it is recommended.
+- Given a staple, when the user un-pins it, then it becomes a plain tick and clears at the next session. When the user clears it outright, it becomes unset.
+- Given an unrecognised state value, when it is sent to the pantry endpoint, then it is rejected rather than stored.
 

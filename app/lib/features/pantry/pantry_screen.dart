@@ -60,6 +60,20 @@ class _Legend extends StatelessWidget {
           const SizedBox(height: 6),
           Row(
             children: [
+              Icon(Icons.push_pin, size: 18, color: theme.colorScheme.tertiary),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  'Pin a staple for things you always have, like salt or oil. '
+                  'Staples count the same as a tick and do not clear.',
+                  style: theme.textTheme.bodySmall,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 6),
+          Row(
+            children: [
               Icon(Icons.cancel, size: 18, color: theme.colorScheme.error),
               const SizedBox(width: 8),
               Expanded(
@@ -134,19 +148,23 @@ class _DietNote extends StatelessWidget {
 /// again in the list, and ticks still clear on a new session while crosses
 /// still persist until the user removes them.
 ///
-/// The two groups are kept apart on purpose. They do not mean opposite things:
-/// a tick is a transient "I have this", a cross is a durable "never suggest
-/// this", usually an allergy. Listing them together would flatten exactly the
-/// distinction this screen exists to teach.
+/// The three groups are kept apart on purpose. They do not mean opposite
+/// things: a staple is a durable "I always have this", a tick is a transient "I
+/// have this right now", a cross is a durable "never suggest this", usually an
+/// allergy. Listing them together would flatten exactly the distinctions this
+/// screen exists to teach, and each heading carries its consequence so the
+/// difference is readable rather than remembered.
 class _SelectionSummary extends StatelessWidget {
   const _SelectionSummary({
     required this.ticked,
+    required this.staples,
     required this.crossed,
     required this.onClear,
     this.excludedByDiet = const {},
   });
 
   final List<CatalogItem> ticked;
+  final List<CatalogItem> staples;
   final List<CatalogItem> crossed;
   final ValueChanged<CatalogItem> onClear;
 
@@ -159,11 +177,42 @@ class _SelectionSummary extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    if (ticked.isEmpty && crossed.isEmpty) {
+    if (ticked.isEmpty && staples.isEmpty && crossed.isEmpty) {
       return const SizedBox.shrink();
     }
 
+    // Staples first: they are the standing baseline, and reading them before
+    // the session's ticks is the order the two actually make sense in.
+    final groups = [
+      if (staples.isNotEmpty)
+        (
+          heading: 'Always have',
+          hint: 'Stays until you remove it',
+          icon: Icons.push_pin,
+          colour: theme.colorScheme.tertiary,
+          items: staples,
+        ),
+      if (ticked.isNotEmpty)
+        (
+          heading: 'You have now',
+          hint: 'Clears next session',
+          icon: Icons.check_circle,
+          colour: theme.colorScheme.primary,
+          items: ticked,
+        ),
+      if (crossed.isNotEmpty)
+        (
+          heading: 'Excluded',
+          hint: 'Stays until you remove it',
+          icon: Icons.cancel,
+          colour: theme.colorScheme.error,
+          items: crossed,
+        ),
+    ];
+
     final parts = [
+      if (staples.isNotEmpty)
+        '${staples.length} ${staples.length == 1 ? 'staple' : 'staples'}',
       if (ticked.isNotEmpty) '${ticked.length} you have',
       if (crossed.isNotEmpty) '${crossed.length} excluded',
     ];
@@ -186,26 +235,17 @@ class _SelectionSummary extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  if (ticked.isNotEmpty)
+                  for (var i = 0; i < groups.length; i++) ...[
+                    if (i > 0) const SizedBox(height: 14),
                     _group(
                       context,
-                      heading: 'You have',
-                      hint: 'Clears next session',
-                      icon: Icons.check_circle,
-                      colour: theme.colorScheme.primary,
-                      items: ticked,
+                      heading: groups[i].heading,
+                      hint: groups[i].hint,
+                      icon: groups[i].icon,
+                      colour: groups[i].colour,
+                      items: groups[i].items,
                     ),
-                  if (ticked.isNotEmpty && crossed.isNotEmpty)
-                    const SizedBox(height: 14),
-                  if (crossed.isNotEmpty)
-                    _group(
-                      context,
-                      heading: 'Excluded',
-                      hint: 'Stays until you remove it',
-                      icon: Icons.cancel,
-                      colour: theme.colorScheme.error,
-                      items: crossed,
-                    ),
+                  ],
                 ],
               ),
             ),
@@ -303,8 +343,11 @@ class _PantryRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final isTicked = state == PantryState.tick;
+    final isStaple = state == PantryState.staple;
     final isCrossed = state == PantryState.cross;
+    // tick and staple both mean "I have it". The tick control reflects that, so
+    // a staple does not read as un-ticked.
+    final hasIt = isAvailable(state);
 
     if (excludedByDiet) {
       return ListTile(
@@ -326,25 +369,56 @@ class _PantryRow extends StatelessWidget {
 
     return ListTile(
       dense: true,
-      title: Text(
-        name,
-        style: TextStyle(
-          decoration: isCrossed ? TextDecoration.lineThrough : null,
-          color: isCrossed ? theme.colorScheme.outline : null,
-        ),
+      title: Row(
+        children: [
+          Flexible(
+            child: Text(
+              name,
+              style: TextStyle(
+                decoration: isCrossed ? TextDecoration.lineThrough : null,
+                color: isCrossed ? theme.colorScheme.outline : null,
+              ),
+            ),
+          ),
+          // A badge beside the name, not only a filled icon in the controls.
+          // Scanning a long list for which items are staples should not mean
+          // reading three icons per row.
+          if (isStaple) ...[
+            const SizedBox(width: 8),
+            _StapleBadge(),
+          ],
+        ],
       ),
       subtitle: subtitle == null ? null : Text(subtitle!),
       trailing: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
           IconButton(
-            tooltip: isTicked ? 'Clear' : 'I have this',
+            tooltip: hasIt ? 'Clear' : 'I have this',
             icon: Icon(
-              isTicked ? Icons.check_circle : Icons.check_circle_outline,
-              color: isTicked ? theme.colorScheme.primary : theme.colorScheme.outline,
+              hasIt ? Icons.check_circle : Icons.check_circle_outline,
+              color: hasIt ? theme.colorScheme.primary : theme.colorScheme.outline,
             ),
-            onPressed: () =>
-                onChanged(isTicked ? PantryState.unset : PantryState.tick),
+            onPressed: () => onChanged(hasIt ? PantryState.unset : PantryState.tick),
+          ),
+          IconButton(
+            // Disabled while crossed. Pinning from a cross would quietly undo
+            // an exclusion that is usually an allergy, which is the one thing
+            // this screen must never do by accident.
+            tooltip: isCrossed
+                ? 'Remove the exclusion first'
+                : isStaple
+                    ? 'Stop treating this as a staple'
+                    : 'Always have this, keep it across sessions',
+            icon: Icon(
+              isStaple ? Icons.push_pin : Icons.push_pin_outlined,
+              color: isStaple
+                  ? theme.colorScheme.tertiary
+                  : theme.colorScheme.outline,
+            ),
+            onPressed: isCrossed
+                ? null
+                : () => onChanged(isStaple ? PantryState.tick : PantryState.staple),
           ),
           IconButton(
             tooltip: isCrossed ? 'Remove exclusion' : 'Exclude this',
@@ -354,6 +428,33 @@ class _PantryRow extends StatelessWidget {
             ),
             onPressed: () =>
                 onChanged(isCrossed ? PantryState.unset : PantryState.cross),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// The marker that separates a staple from an ordinary tick at a glance.
+class _StapleBadge extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
+      decoration: BoxDecoration(
+        color: theme.colorScheme.tertiaryContainer,
+        borderRadius: BorderRadius.circular(5),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(Icons.push_pin, size: 11, color: theme.colorScheme.onTertiaryContainer),
+          const SizedBox(width: 3),
+          Text(
+            'Staple',
+            style: theme.textTheme.labelSmall
+                ?.copyWith(color: theme.colorScheme.onTertiaryContainer),
           ),
         ],
       ),
@@ -490,6 +591,7 @@ class _IngredientsTabState extends ConsumerState<_IngredientsTab> {
               _DietNote(preference: preference!, count: excluded.length),
             _SelectionSummary(
               ticked: selection.ticked,
+              staples: selection.staples,
               crossed: selection.crossed,
               excludedByDiet: excluded,
               onClear: (item) => _write(

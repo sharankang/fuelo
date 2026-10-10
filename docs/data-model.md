@@ -26,8 +26,37 @@ Relational (PostgreSQL). SQLAlchemy models + Alembic migrations. Names are indic
 - **meal_logs** - user_id, recipe_id or saved_meal_id, logged_at, computed calories/macros snapshot. Feeds stats.
 
 ## Tick / cross state rules (easy to get wrong)
-- **tick = "I have it"** - transient. Cleared automatically at the start of each new session (the ingredient may have been used up). Ticks on equipment can be treated the same, though equipment rarely changes.
+- **tick = "I have it now"** - transient. Cleared automatically at the start of each new session (the ingredient may have been used up). Ticks on equipment can be treated the same, though equipment rarely changes.
+- **staple = "I always have this"** - PERSISTS across sessions. Counts as available exactly like a tick, and the session reset leaves it alone. Only the user removes a staple.
 - **cross = "exclude"** - PERSISTS across sessions. It usually encodes an allergy (ingredient) or a missing appliance (equipment). Only the user removes a cross.
+
+### Why a staple, and not just a longer-lived tick
+A tick is cleared because the ingredient may have been used up, which is true of
+tomatoes and false of turmeric. Salt, oil, spices, flour and jars are not
+consumed by one dish, so under tick-only semantics every session opened with the
+user re-ticking twenty or thirty things that had not changed. The predictable
+outcome is that they stop bothering, and the recommender then believes they own
+almost nothing and recommends accordingly.
+
+A staple says "this does not run out" once, and the reset respects it.
+
+Availability and persistence are separate questions, and staple is what
+separates them:
+
+| state  | available to cook with | survives a new session |
+| ---    | ---                    | ---                    |
+| tick   | yes                    | no                     |
+| staple | yes                    | yes                    |
+| cross  | no                     | yes                    |
+| unset  | no                     | n/a, no row exists     |
+
+The recommender only ever asks the first column, through
+`PantryState.is_available`, so a staple cannot be available in the dish list and
+missing from the gap filler or the surprise pick.
+
+A cross still beats a staple. Crossing an item that was a staple replaces the
+row, and the pin control is disabled while an item is crossed, because pinning
+from a cross would quietly undo an exclusion that is usually an allergy.
 - Implementation: on session start, delete rows where state='tick'; keep rows where state='cross'.
 
 ## Stats
@@ -131,16 +160,23 @@ harmless, because no dish a vegetarian can be recommended contains chicken, so
 a stale chicken tick can never affect a match ratio. If the user switches back,
 their pantry is as they left it.
 
-## The pantry summary is a view, not a third state
-The Pantry screen lists the user's current ticks and crosses in a panel above
+## The session reset, exactly
+`POST /me/session/start` deletes pantry and equipment rows whose state is
+`tick`. It does not enumerate what to keep. Staples and crosses therefore
+survive because they are not ticks, not because a second rule says so, and
+adding a fourth state later would inherit the same protection without an edit
+here. The response reports only how many ticks were deleted.
+
+## The pantry summary is a view, not a new state
+The Pantry screen lists the user's current staples, ticks and crosses in a panel above
 the catalog. It is worth being explicit that this adds no state: it reads the
 same pantry rows the catalog rows read, and removing an item from it issues the
 same write as tapping that item's control in the list, namely setting it to
 unset.
 
-So the rules above are untouched. Ticks still clear when a new session starts
-and crosses still persist until the user removes them. The panel makes those
-two behaviours visible, by labelling the groups "Clears next session" and
-"Stays until you remove it", which is the part of this screen users most often
-get wrong.
+So the rules above are untouched. Ticks still clear when a new session starts;
+staples and crosses still persist until the user removes them. The panel makes
+those behaviours visible by labelling each group with its consequence, "Clears
+next session" against the ticks and "Stays until you remove it" against the
+other two, which is the part of this screen users most often get wrong.
 

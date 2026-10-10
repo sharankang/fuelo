@@ -36,10 +36,10 @@ Recommendation{ dishes:[RecipeSummary], gap_filler:{ingredient_id:int, ingredien
 - `GET /catalog/equipment` -> 200 `[{id,name}]`. [FR-5]
 
 ## Pantry
-- `GET /me/pantry` -> 200 `{ingredients:[{ingredient_id,state}], equipment:[{equipment_id,state}]}`. Reflects persistence rules (ticks already cleared if a new session started). [FR-7]
-- `PUT /me/pantry/ingredient/{id}` body `{state:"tick"|"cross"|"unset"}` -> 200 updated entry. [FR-6, FR-7]
-- `PUT /me/pantry/equipment/{id}` body `{state:"tick"|"cross"|"unset"}` -> 200 updated entry. [FR-6, FR-7]
-- Session-start behavior: on first authenticated request of a new session (or an explicit `POST /me/session/start`), delete pantry rows with state="tick"; keep "cross". Document which trigger is used. [FR-7]
+- `GET /me/pantry` -> 200 `{ingredients:[{ingredient_id,state}], equipment:[{equipment_id,state}]}`. Reflects persistence rules (ticks already cleared if a new session started; staples and crosses still present). [FR-7]
+- `PUT /me/pantry/ingredient/{id}` body `{state:"tick"|"staple"|"cross"|"unset"}` -> 200 updated entry. An unrecognised state is rejected, so the vocabulary stays controlled. [FR-6, FR-7]
+- `PUT /me/pantry/equipment/{id}` body `{state:"tick"|"staple"|"cross"|"unset"}` -> 200 updated entry. The vocabulary is shared with ingredients, so equipment accepts "staple" too, though the app only offers the control on ingredients. [FR-6, FR-7]
+- Session-start behavior: on first authenticated request of a new session (or an explicit `POST /me/session/start`), delete pantry rows with state="tick" and nothing else; "staple" and "cross" survive by construction rather than by a second rule. The response counts only the deleted ticks. Document which trigger is used. [FR-7]
 
 ## Recommendations
 - `POST /recommendations` body optional `{limit?:int}`, default 20, maximum 500 (uses the caller's stored profile and pantry) -> 200 `Recommendation`. The maximum must stay above the size of the recipe catalogue, otherwise a caller asking for everything feasible gets a silently truncated list. Deterministic per docs/recommender-logic.md. [FR-8, FR-9, FR-10]

@@ -143,4 +143,10 @@ separate commit.
       labelled groups, each removable in place, derived from pantry state on
       every build. No new state and no change to tick/cross or session rules.
       Equipment deliberately excluded: six rows, all visible already. A24.
+- [x] **H3 Pantry staples.** A third stored state, `staple`, for things that do
+      not get used up. Available exactly like a tick, untouched by the session
+      reset, removed only by the user. Postgres enum extended by migration with
+      a tested downgrade; no existing row reclassified. Pin control and badge on
+      the row, own group in the selection panel. A25, FR-6, FR-7 and FR-20
+      updated.
 

@@ -975,3 +975,160 @@ def test_a20_nutrition_still_comes_from_the_ingredients(client):
         assert response.json()["per_serving"] == detail["per_serving"], detail["key"]
         checked += 1
     assert checked >= 110
+
+
+# --------------------------- A25, pantry staples ---------------------------
+
+def test_a25_a_staple_counts_as_available_like_a_tick(client, auth, catalog):
+    """A25: the recommender cannot tell a staple from a tick."""
+    headers, _ = auth
+    client.put("/me/profile", json={**PROFILE, "dietary_preference": "non_veg"}, headers=headers)
+    for name in ALL_EQUIPMENT:
+        set_equipment(client, headers, catalog, name, "tick")
+    for name in BASIC_PANTRY:
+        set_ingredient(client, headers, catalog, name, "tick")
+    with_ticks = recommend(client, headers)
+
+    # Same pantry, every item a staple instead.
+    for name in BASIC_PANTRY:
+        set_ingredient(client, headers, catalog, name, "staple")
+    with_staples = recommend(client, headers)
+
+    assert [d["key"] for d in with_staples["dishes"]] == [
+        d["key"] for d in with_ticks["dishes"]
+    ]
+    assert [d["match_ratio"] for d in with_staples["dishes"]] == [
+        d["match_ratio"] for d in with_ticks["dishes"]
+    ]
+    assert with_staples["gap_filler"] == with_ticks["gap_filler"]
+
+
+def test_a25_a_staple_survives_a_new_session_and_a_tick_does_not(client, auth, catalog):
+    """A25, the whole point: the reset takes ticks and leaves staples."""
+    ingredients, _ = catalog
+    headers, _ = auth
+    set_ingredient(client, headers, catalog, "Tomato", "tick")
+    set_ingredient(client, headers, catalog, "Turmeric", "staple")
+    set_ingredient(client, headers, catalog, "Peanuts", "cross")
+
+    response = client.post("/me/session/start", headers=headers)
+    assert response.status_code == 200
+    # The count reports ticks only, so a staple must not be included in it.
+    assert response.json()["cleared_ingredient_ticks"] == 1
+
+    states = {
+        row["ingredient_id"]: row["state"]
+        for row in client.get("/me/pantry", headers=headers).json()["ingredients"]
+    }
+    assert ingredients["Tomato"] not in states, "a tick must not survive the reset"
+    assert states[ingredients["Turmeric"]] == "staple"
+    assert states[ingredients["Peanuts"]] == "cross"
+
+
+def test_a25_a_staple_survives_a_real_login(client, catalog):
+    """A4 says a login starts a new session. A staple has to outlive that."""
+    ingredients, _ = catalog
+    email = f"{uuid.uuid4().hex[:10]}@example.com"
+    signup = client.post("/auth/signup", json={"email": email, "password": "secret123"})
+    headers = {"Authorization": f"Bearer {signup.json()['token']}"}
+
+    set_ingredient(client, headers, catalog, "Tomato", "tick")
+    set_ingredient(client, headers, catalog, "Salt", "staple")
+    set_ingredient(client, headers, catalog, "Peanuts", "cross")
+
+    login = client.post("/auth/login", json={"email": email, "password": "secret123"})
+    headers = {"Authorization": f"Bearer {login.json()['token']}"}
+    client.post("/me/session/start", headers=headers)
+
+    states = {
+        row["ingredient_id"]: row["state"]
+        for row in client.get("/me/pantry", headers=headers).json()["ingredients"]
+    }
+    assert ingredients["Tomato"] not in states
+    assert states[ingredients["Salt"]] == "staple"
+    assert states[ingredients["Peanuts"]] == "cross"
+
+
+def test_a25_a_staple_is_removed_only_by_the_user(client, auth, catalog):
+    """Demoting and clearing both work, and neither happens on its own."""
+    ingredients, _ = catalog
+    headers, _ = auth
+    set_ingredient(client, headers, catalog, "Olive oil", "staple")
+
+    # Two session boundaries change nothing.
+    client.post("/me/session/start", headers=headers)
+    client.post("/me/session/start", headers=headers)
+    states = {
+        row["ingredient_id"]: row["state"]
+        for row in client.get("/me/pantry", headers=headers).json()["ingredients"]
+    }
+    assert states[ingredients["Olive oil"]] == "staple"
+
+    # Demote to a plain tick, then it is transient again.
+    set_ingredient(client, headers, catalog, "Olive oil", "tick")
+    client.post("/me/session/start", headers=headers)
+    after = {
+        row["ingredient_id"]: row["state"]
+        for row in client.get("/me/pantry", headers=headers).json()["ingredients"]
+    }
+    assert ingredients["Olive oil"] not in after
+
+
+def test_a25_a_staple_can_be_crossed_and_stops_being_available(client, auth, catalog):
+    """Crossing an allergen must win even when it was a staple."""
+    headers, _ = auth
+    client.put("/me/profile", json={**PROFILE, "dietary_preference": "non_veg"}, headers=headers)
+    for name in ALL_EQUIPMENT:
+        set_equipment(client, headers, catalog, name, "tick")
+    for name in BASIC_PANTRY:
+        set_ingredient(client, headers, catalog, name, "staple")
+    before = {d["key"] for d in recommend(client, headers)["dishes"]}
+    set_ingredient(client, headers, catalog, "Peanuts", "staple")
+    set_ingredient(client, headers, catalog, "Peanuts", "cross")
+    ingredients, _ = catalog
+    for dish in recommend(client, headers)["dishes"]:
+        detail = client.get(f"/recipes/{dish['id']}").json()
+        assert ingredients["Peanuts"] not in {i["id"] for i in detail["ingredients"]}
+    assert before  # the fixture really did leave something feasible
+
+
+def test_a25_surprise_me_draws_from_staples_too(client, auth, catalog):
+    """The surprise pick reads the same availability the list reads."""
+    headers, _ = auth
+    client.put("/me/profile", json={**PROFILE, "dietary_preference": "non_veg"}, headers=headers)
+    for name in ALL_EQUIPMENT:
+        set_equipment(client, headers, catalog, name, "tick")
+    for name in BASIC_PANTRY:
+        set_ingredient(client, headers, catalog, name, "staple")
+
+    feasible = {d["key"] for d in recommend(client, headers)["dishes"]}
+    assert feasible
+    for _ in range(10):
+        dish = surprise(client, headers)
+        assert dish is not None
+        assert dish["key"] in feasible
+
+
+def test_a25_staple_is_accepted_on_equipment_too(client, auth, catalog):
+    """The state vocabulary is shared by both tables, so neither rejects it."""
+    _, equipment = catalog
+    headers, _ = auth
+    assert set_equipment(client, headers, catalog, "oven", "staple").status_code == 200
+    client.post("/me/session/start", headers=headers)
+    states = {
+        row["equipment_id"]: row["state"]
+        for row in client.get("/me/pantry", headers=headers).json()["equipment"]
+    }
+    assert states[equipment["oven"]] == "staple"
+
+
+def test_a25_an_unknown_state_is_rejected(client, auth, catalog):
+    """The vocabulary stays controlled. A typo must not become a stored state."""
+    ingredients, _ = catalog
+    headers, _ = auth
+    response = client.put(
+        f"/me/pantry/ingredient/{ingredients['Salt']}",
+        json={"state": "stapel"},
+        headers=headers,
+    )
+    assert response.status_code in (400, 422)

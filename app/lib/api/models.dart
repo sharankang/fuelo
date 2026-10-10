@@ -49,7 +49,7 @@ class Targets {
       );
 }
 
-/// The catalog items the user has ticked and crossed, split and sorted.
+/// The catalog items the user has ticked, kept as staples, and crossed.
 ///
 /// A view of pantry state, nothing more. It reads the same map the rows read
 /// and writes nothing, so the tick and cross rules, including that ticks clear
@@ -57,16 +57,23 @@ class Targets {
 ///
 /// Items the user has not touched are absent from both lists, which is what
 /// makes this a summary rather than a second copy of the catalog.
-({List<CatalogItem> ticked, List<CatalogItem> crossed}) splitBySelection(
+({
+  List<CatalogItem> ticked,
+  List<CatalogItem> staples,
+  List<CatalogItem> crossed,
+}) splitBySelection(
   List<CatalogItem> catalog,
   Map<int, PantryState> states,
 ) {
   final ticked = <CatalogItem>[];
+  final staples = <CatalogItem>[];
   final crossed = <CatalogItem>[];
   for (final item in catalog) {
     switch (states[item.id]) {
       case PantryState.tick:
         ticked.add(item);
+      case PantryState.staple:
+        staples.add(item);
       case PantryState.cross:
         crossed.add(item);
       case PantryState.unset:
@@ -77,8 +84,9 @@ class Targets {
   // Alphabetical, because the catalog order is by category and a summary read
   // on its own has no category headings to anchor that order to.
   ticked.sort((a, b) => a.name.compareTo(b.name));
+  staples.sort((a, b) => a.name.compareTo(b.name));
   crossed.sort((a, b) => a.name.compareTo(b.name));
-  return (ticked: ticked, crossed: crossed);
+  return (ticked: ticked, staples: staples, crossed: crossed);
 }
 
 /// Which nutrient the progress chart is plotting.
@@ -241,19 +249,33 @@ bool dietAllows(String? preference, String? itemCategory) {
 
 /// Three states, matching the pantry contract. "unset" means the backend holds
 /// no row for the item at all.
-enum PantryState { unset, tick, cross }
+/// What the user has said about a pantry item.
+///
+/// tick and staple both mean "I have this". They differ only in how long that
+/// lasts: a tick is cleared when a new session starts, a staple is not. cross
+/// means "never suggest this" and also persists. unset is the absence of a row.
+enum PantryState { unset, tick, staple, cross }
 
 PantryState pantryStateFrom(String value) => switch (value) {
       'tick' => PantryState.tick,
+      'staple' => PantryState.staple,
       'cross' => PantryState.cross,
       _ => PantryState.unset,
     };
 
 String pantryStateTo(PantryState state) => switch (state) {
       PantryState.tick => 'tick',
+      PantryState.staple => 'staple',
       PantryState.cross => 'cross',
       PantryState.unset => 'unset',
     };
+
+/// Whether this state means the user has the item to cook with.
+///
+/// The same rule the backend applies (PantryState.is_available). Written once
+/// here so no screen has to remember that a staple counts as a tick.
+bool isAvailable(PantryState state) =>
+    state == PantryState.tick || state == PantryState.staple;
 
 class Pantry {
   const Pantry({required this.ingredients, required this.equipment});

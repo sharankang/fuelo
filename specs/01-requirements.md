@@ -30,13 +30,18 @@ Each requirement has an ID and acceptance criteria (AC) in Given/When/Then form.
 ## Pantry and constraints
 - **FR-5 Catalogs.** The app shows fixed lists of ingredients and equipment; the user does not type ingredient names.
   - AC: Given the pantry screen, when opened, then ingredient and equipment lists load from the catalog endpoints.
-- **FR-6 Tick/cross.** The user ticks (have) or crosses (exclude) ingredients and equipment.
+- **FR-6 Tick/staple/cross.** The user ticks (have now), pins as a staple (always have), or crosses (exclude) ingredients and equipment.
   - AC: Given an item, when ticked, then its state is stored as "tick".
+  - AC: Given an item, when pinned, then its state is stored as "staple".
   - AC: Given an item, when crossed, then its state is stored as "cross".
-- **FR-7 Persistence rules (per docs/data-model.md).** Crosses persist across sessions; ticks clear at the start of a new session; the user removes a cross manually.
+- **FR-7 Persistence rules (per docs/data-model.md).** Crosses and staples persist across sessions; ticks clear at the start of a new session; the user removes a cross or a staple manually.
   - AC: Given an item crossed in one session, when a new session starts, then it is still crossed.
   - AC: Given an item ticked in one session, when a new session starts, then it is no longer ticked.
+  - AC: Given an item kept as a staple, when a new session starts, then it is still a staple.
   - AC: Given a crossed item, when the user removes the cross, then it becomes unset.
+- **FR-20 Staples count as available.** A staple is as good as a tick to anything that asks what the user can cook with.
+  - AC: Given a pantry of staples, when recommendations are generated, then the result is identical to the same pantry ticked, including match ratios and the gap filler.
+  - AC: Given a staple, when the user later crosses the same item, then the exclusion wins and the item is not available.
 
 ## Recommender
 - **FR-8 Feasibility filter (per docs/recommender-logic.md).** Only feasible dishes are recommended.

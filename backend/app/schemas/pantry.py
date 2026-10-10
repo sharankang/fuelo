@@ -1,8 +1,8 @@
 """Pantry request and response models.
 
-The wire vocabulary has three states while the database stores only two. "unset"
+The wire vocabulary has four states while the database stores three. "unset"
 means no row exists, so setting an item to "unset" deletes its row rather than
-storing a third enum value. See docs/data-model.md.
+storing a fourth enum value. See docs/data-model.md.
 """
 
 import enum
@@ -12,6 +12,7 @@ from pydantic import BaseModel
 
 class PantryStateIn(str, enum.Enum):
     tick = "tick"
+    staple = "staple"
     cross = "cross"
     unset = "unset"
 
@@ -36,5 +37,7 @@ class PantryOut(BaseModel):
 
 
 class SessionStartOut(BaseModel):
+    """Counts of what the reset removed. Staples and crosses are never in it."""
+
     cleared_ingredient_ticks: int
     cleared_equipment_ticks: int

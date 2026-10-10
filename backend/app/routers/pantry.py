@@ -1,10 +1,17 @@
-"""Pantry state: tick, cross, and the session reset.
+"""Pantry state: tick, staple, cross, and the session reset.
 
-Tick and cross are asymmetric on purpose (docs/data-model.md):
-  tick  = "I have it now", transient, cleared when a new session starts, because
-          the ingredient may have been used up.
-  cross = "exclude this", persistent, because it usually encodes an allergy or a
-          missing appliance. Only the user clears it.
+The three are asymmetric on purpose (docs/data-model.md):
+  tick   = "I have it now", transient, cleared when a new session starts,
+           because the ingredient may have been used up.
+  staple = "I always have this", persistent. Available exactly like a tick and
+           untouched by the reset, for the things a tick models badly: salt,
+           oil, spices, jars. Only the user removes it.
+  cross  = "exclude this", persistent, because it usually encodes an allergy or
+           a missing appliance. Only the user clears it.
+
+The reset deletes rows whose state is tick and nothing else, so staples and
+crosses survive by construction rather than by a second rule that could drift
+from this one.
 
 Session boundary: an explicit POST /me/session/start, which the app calls once on
 launch. 02-api.md allows either that or an inferred boundary and asks which is
@@ -108,7 +115,8 @@ def set_equipment_state(
 def start_session(
     user: User = Depends(get_current_user), db: Session = Depends(get_db)
 ) -> SessionStartOut:
-    """Begin a new session: drop every tick, keep every cross (FR-7, A3, A4)."""
+    """Begin a new session: drop every tick, keep staples and crosses
+    (FR-7, A3, A4, A25)."""
     ingredients = db.execute(
         delete(UserPantry).where(
             UserPantry.user_id == user.id, UserPantry.state == PantryState.tick

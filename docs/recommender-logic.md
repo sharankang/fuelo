@@ -12,8 +12,8 @@ links: [data-model.md, nutrition-rules.md, equipment-tagging.md]
 **Deterministic. No ML, no LLM, no vector search.** It is constraint filtering + scoring over Postgres.
 
 ## Inputs
-- User's ticked ingredients (have), crossed ingredients (exclude; includes allergies).
-- User's available equipment (ticked) and unavailable/crossed equipment.
+- User's available ingredients, meaning ticked (have now) or kept as a staple (always have). The two differ only in how long they last, which is not a question the recommender asks; both read through one `is_available` rule. Crossed ingredients are excluded, and a cross beats a staple.
+- User's available equipment (ticked or stapled) and unavailable/crossed equipment.
 - Dietary preference.
 - Remaining daily budget (targets minus what's already logged today) from [nutrition-rules.md](nutrition-rules.md).
 
