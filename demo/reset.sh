@@ -18,7 +18,7 @@ set -euo pipefail
 
 cd "$(dirname "$0")/.."
 
-EMAIL="demo@fuelo.app"
+EMAIL="abc@example.com"
 
 if ! curl -fsS --max-time 5 http://localhost:8010/ >/dev/null 2>&1; then
   echo "Backend is not up. Start it with: docker compose up -d"

@@ -34,8 +34,8 @@ import sys
 import urllib.error
 import urllib.request
 
-EMAIL = "demo@fuelo.app"
-PASSWORD = "FueloDemo2026"
+EMAIL = "abc@example.com"
+PASSWORD = "abc123!@#"
 
 # 30 year old, 180 cm, 75 kg, moderately active, maintaining weight.
 # Chosen because it lands on 2682 kcal with protein exactly 120 g and fat

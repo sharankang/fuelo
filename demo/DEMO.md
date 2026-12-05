@@ -34,8 +34,8 @@ Log in when the app opens:
 
 | | |
 | --- | --- |
-| **Email** | `demo@fuelo.app` |
-| **Password** | `FueloDemo2026` |
+| **Email** | `abc@example.com` |
+| **Password** | `abc123!@#` |
 
 ```bash
 # 4. NOW seed the demo state, after the login
